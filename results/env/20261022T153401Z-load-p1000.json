@@ -1,0 +1,27 @@
+{
+  "timestamp": "20261022T153401Z",
+  "label": "load-p1000",
+  "host": {
+    "macos": "27.0.1 (26A434)",
+    "model": "Mac16,7",
+    "cpu": "Apple M4 Pro",
+    "p_cores": 10,
+    "e_cores": 4,
+    "ram_bytes": 51539607552,
+    "power_source": "AC Power",
+    "powermode": "0",
+    "thermal": "Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded ",
+    "loadavg": "{ 4.74 4.38 5.35 }"
+  },
+  "docker": {
+    "desktop": "Docker Desktop 4.95.0 (242831)",
+    "engine": "29.8.2",
+    "vm_cpus": 14,
+    "vm_mem_bytes": 25422753792,
+    "kernel": "7.0.14-linuxkit"
+  },
+  "other_containers": [
+    "nexreach-postgres",
+    "postgres"
+  ]
+}

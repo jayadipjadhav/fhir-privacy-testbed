@@ -1,0 +1,141 @@
+# FHIRBENCH testbed — single Compose project for all variants.
+#   V0: postgres + hapi (+ keycloak for token issuance only)
+#   V1: V0 + gateway (profile "gateway", ACCESS_CHECKER=permissive, RUN_MODE=DEV)
+#   Later: V2 = gateway image with inline-checker plugin; V3/V4 add profile "opa"; V5 overrides HAPI_IMAGE.
+# Use scripts/stack.sh rather than calling docker compose directly (it selects the dataset volume,
+# variant env file and start order). Design choices are numbered in docs/DECISIONS.md.
+#
+# Deliberately NO Docker healthchecks on measured services (D-HYG-4): HAPI's healthcheck forks a JVM
+# that would inherit JAVA_TOOL_OPTIONS (-Xms4g, AlwaysPreTouch) on every interval. Readiness is polled
+# from outside by scripts/stack.sh instead.
+
+name: fhirbench
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "20m", max-file: "3" }
+
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE}
+    command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf"]
+    environment:
+      POSTGRES_USER: hapi
+      POSTGRES_PASSWORD: hapi
+      POSTGRES_DB: hapi
+    volumes:
+      - pg_${DATASET:?DATASET must be set}:/var/lib/postgresql/data
+      - ./postgres/postgresql.conf:/etc/postgresql/postgresql.conf:ro
+    shm_size: 1g   # parallel VACUUM needs a DSM segment >= maintenance_work_mem (256MB); 256m failed on p5000 (D-PG-4)
+    cpuset: "${CPUSET_POSTGRES}"
+    cpus: 3
+    mem_limit: 4g
+    memswap_limit: 4g
+    ports: ["127.0.0.1:${POSTGRES_PORT}:5432"]
+    logging: *logging
+
+  hapi:
+    image: ${HAPI_IMAGE}
+    depends_on: [postgres]
+    # Appended to the image's exec-form ENTRYPOINT; replaces the bundled application.yaml with the
+    # vendored, diffable copy (compose/hapi/application.yaml vs application.upstream.yaml).
+    command: ["--spring.config.location=file:///configs/application.yaml"]
+    environment:
+      JAVA_TOOL_OPTIONS: >-
+        -Xms4g -Xmx4g -XX:+AlwaysPreTouch -XX:+UseG1GC
+        -Xlog:gc*,safepoint:file=/gclogs/hapi-gc-%t.log:time,uptime,level,tags:filecount=10,filesize=50m
+    volumes:
+      - ./hapi/application.yaml:/configs/application.yaml:ro
+      - ../results/gc:/gclogs
+    cpuset: "${CPUSET_HAPI}"
+    cpus: 4
+    mem_limit: 6g
+    memswap_limit: 6g
+    ports: ["127.0.0.1:${HAPI_PORT}:8080"]
+    logging: *logging
+
+  keycloak:
+    # Identity provider. Not in the measured path: tokens are fetched before each run (D-KC-*).
+    image: ${KEYCLOAK_IMAGE}
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HOSTNAME: http://keycloak:8080      # fixes the token "iss" regardless of the URL used
+      KC_HEALTH_ENABLED: "true"
+    volumes:
+      - ./keycloak/realm-fhirbench.json:/opt/keycloak/data/import/realm-fhirbench.json:ro
+    cpuset: "${CPUSET_SYSTEM}"
+    cpus: 1
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    ports: ["127.0.0.1:${KEYCLOAK_PORT}:8080"]
+    logging: *logging
+
+  gateway:
+    profiles: [gateway]
+    image: ${GATEWAY_IMAGE}
+    build:
+      context: ./gateway
+      args:
+        MAVEN_IMAGE: ${MAVEN_IMAGE}
+        RUNTIME_IMAGE: ${JRE_IMAGE}
+        GATEWAY_REPO: ${GATEWAY_REPO}
+        GATEWAY_COMMIT: ${GATEWAY_COMMIT}
+    environment:
+      PROXY_TO: http://hapi:8080/fhir
+      TOKEN_ISSUER: http://keycloak:8080/realms/fhirbench
+      BACKEND_TYPE: HAPI
+      ACCESS_CHECKER: ${GATEWAY_ACCESS_CHECKER}
+      RUN_MODE: ${GATEWAY_RUN_MODE}
+      ALLOWED_QUERIES_FILE: ""
+      AUDIT_EVENT_ACTIONS_CONFIG: ""          # audit off: it would write AuditEvents into HAPI (D-GW-4)
+      JAVA_TOOL_OPTIONS: >-
+        -Xms1g -Xmx1g -XX:+AlwaysPreTouch -XX:+UseG1GC
+        -Xlog:gc*,safepoint:file=/gclogs/gateway-gc-%t.log:time,uptime,level,tags:filecount=10,filesize=50m
+        -Dlogging.level.com.google.fhir.gateway=WARN
+    volumes:
+      - ../results/gc:/gclogs
+    depends_on: [hapi, keycloak]
+    cpuset: "${CPUSET_GATEWAY}"
+    cpus: 2
+    mem_limit: 2g
+    memswap_limit: 2g
+    ports: ["127.0.0.1:${GATEWAY_PORT}:8080"]
+    logging: *logging
+
+  # ---------------- tools (never started by `up`; run with `docker compose run`) ----------------
+  k6:
+    profiles: [tools]
+    image: ${K6_IMAGE}
+    volumes:
+      - ../k6:/k6:ro
+      - ../data:/data:ro
+      - ../results:/results
+    working_dir: /k6
+    cpuset: "${CPUSET_K6}"
+    cpus: 2
+    mem_limit: 1g
+    memswap_limit: 1g
+    logging: *logging
+
+  synthea:
+    # Data generation only; not pinned (not measured). Java 21 JRE satisfies Synthea's JDK>=17.
+    profiles: [tools]
+    image: ${JRE_IMAGE}
+    volumes:
+      - ../data:/data
+      - ./synthea:/config:ro
+    working_dir: /data
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xmx6g"
+    entrypoint: ["java", "-jar", "/data/tools/${SYNTHEA_JAR}"]
+    mem_limit: 8g
+    logging: *logging
+
+volumes:
+  # External so `docker compose down -v` can never delete a loaded dataset (D-DATA-4).
+  # Created by `scripts/stack.sh volumes`.
+  pg_p100: { external: true, name: fhirbench_pg_p100 }
+  pg_p1000: { external: true, name: fhirbench_pg_p1000 }
+  pg_p5000: { external: true, name: fhirbench_pg_p5000 }

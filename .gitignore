@@ -1,0 +1,8 @@
+# Generated / large / local
+data/
+results/gc/
+results/**/raw/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store

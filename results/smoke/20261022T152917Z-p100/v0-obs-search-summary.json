@@ -1,0 +1,22 @@
+{
+  "variant": "v0",
+  "workload": "obs-search",
+  "dataset": "p100",
+  "seed": 42,
+  "user": "clinician1",
+  "base": "http://hapi:8080/fhir",
+  "requests": 4322,
+  "rps": 144,
+  "failed_rate": 0,
+  "checks_rate": 1,
+  "latency_ms": {
+    "max": 51.51,
+    "avg": 6.63,
+    "min": 3.99,
+    "med": 6.31,
+    "p(90)": 8.27,
+    "p(95)": 9.11,
+    "p(99)": 12.05
+  },
+  "thresholds_ok": true
+}

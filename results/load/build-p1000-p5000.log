@@ -1,0 +1,184 @@
+== Synthea v4.0.0: N=1000 seed=42 clinicianSeed=42 refdate=20260101 -> data/synthea/p1000
+{
+  "generate_seconds": 86.9,
+  "files": 1002,
+  "patient_bundles": 1000,
+  "resources_total": 575970,
+  "set_sha256": "d090bf160c3bb34fc27d9d71826078b0d04d008f8fb6a10ffdd89e3966235473",
+  "top_types": {
+    "Observation": 220585,
+    "Procedure": 58903,
+    "DiagnosticReport": 55714,
+    "Claim": 51310,
+    "ExplanationOfBenefit": 51310,
+    "DocumentReference": 30608,
+    "Encounter": 30608,
+    "MedicationRequest": 20702,
+    "Condition": 20617,
+    "Immunization": 7023,
+    "Medication": 5483,
+    "MedicationAdministration": 5483
+  }
+}
+host state -> results/env/20261022T153401Z-load-p1000.json
+WARN: non-testbed containers running:
+  - nexreach-postgres
+  - postgres
+ Container fhirbench-postgres-1 Creating 
+ Container fhirbench-postgres-1 Created 
+ Container fhirbench-postgres-1 Starting 
+ Container fhirbench-postgres-1 Started 
+ Container fhirbench-keycloak-1 Running 
+ Container fhirbench-hapi-1 Creating 
+ Container fhirbench-hapi-1 Created 
+ Container fhirbench-hapi-1 Starting 
+ Container fhirbench-hapi-1 Started 
+waiting for postgres . ready in 1s
+waiting for keycloak  ready in 0s
+waiting for hapi ........ ready in 17s
+== up: v0 / p1000
+== load p1000: 1 hospital, 1 practitioner, 1000 patient bundles; workers=4; volume=fhirbench_pg_p1000
+  hospital     hospitalInformation1792683149497.json: 1563 entries in 5.263s ok
+  practitioner practitionerInformation1792683149497.json: 1562 entries in 3.08s ok
+  patients 50/1000  elapsed     9.5s  eta   180.9s
+  patients 100/1000  elapsed    18.0s  eta   162.4s
+  patients 150/1000  elapsed    29.3s  eta   165.8s
+  patients 200/1000  elapsed    44.0s  eta   176.1s
+  patients 250/1000  elapsed    56.2s  eta   168.7s
+  patients 300/1000  elapsed    65.2s  eta   152.1s
+  patients 350/1000  elapsed    74.2s  eta   137.9s
+  patients 400/1000  elapsed    87.2s  eta   130.7s
+  patients 450/1000  elapsed    95.7s  eta   117.0s
+  patients 500/1000  elapsed   101.1s  eta   101.1s
+  patients 550/1000  elapsed   108.0s  eta    88.4s
+  patients 600/1000  elapsed   117.8s  eta    78.5s
+  patients 650/1000  elapsed   130.5s  eta    70.2s
+  patients 700/1000  elapsed   141.0s  eta    60.4s
+  patients 750/1000  elapsed   149.6s  eta    49.9s
+  patients 800/1000  elapsed   156.8s  eta    39.2s
+  patients 850/1000  elapsed   169.5s  eta    29.9s
+  patients 900/1000  elapsed   181.8s  eta    20.2s
+  patients 950/1000  elapsed   188.7s  eta     9.9s
+  patients 1000/1000  elapsed   196.7s  eta     0.0s
+== post-load: counts, VACUUM ANALYZE, size
+{
+  "seconds": {
+    "hospital": 5.27,
+    "practitioner": 3.09,
+    "patients": 196.67,
+    "load_total": 205.03,
+    "vacuum_analyze": 6.78
+  },
+  "failed_bundles": 0,
+  "entries_per_second": 2809.2,
+  "counts_fhir": {
+    "Patient": 1000,
+    "Observation": 220585,
+    "Encounter": 30608,
+    "Organization": 781,
+    "Practitioner": 781,
+    "Location": 782
+  },
+  "db_size_pretty": "5373 MB",
+  "projection_patient_phase_seconds": {
+    "p1000": 197.0,
+    "p5000": 983.0
+  },
+  "patient_count_matches_N": true
+}
+1000 patient ids -> data/ids/p1000.json
+backup data/backups/p1000.dump (257M) in 17s
+== Synthea v4.0.0: N=5000 seed=42 clinicianSeed=42 refdate=20260101 -> data/synthea/p5000
+{
+  "generate_seconds": 418.2,
+  "files": 5002,
+  "patient_bundles": 5000,
+  "resources_total": 3275046,
+  "set_sha256": "dc227bed137576125d27440b4d55c5b8c1b0674f6bf9287239c54e88d0977e28",
+  "top_types": {
+    "Observation": 1278008,
+    "Procedure": 329166,
+    "DiagnosticReport": 313327,
+    "Claim": 293180,
+    "ExplanationOfBenefit": 293180,
+    "DocumentReference": 170441,
+    "Encounter": 170441,
+    "MedicationRequest": 122739,
+    "Condition": 110186,
+    "Medication": 38504,
+    "MedicationAdministration": 38504,
+    "Immunization": 35330
+  }
+}
+host state -> results/env/20261022T154544Z-load-p5000.json
+WARN: non-testbed containers running:
+  - nexreach-postgres
+  - postgres
+ Container fhirbench-postgres-1 Creating 
+ Container fhirbench-postgres-1 Created 
+ Container fhirbench-postgres-1 Starting 
+ Container fhirbench-postgres-1 Started 
+ Container fhirbench-keycloak-1 Running 
+ Container fhirbench-hapi-1 Creating 
+ Container fhirbench-hapi-1 Created 
+ Container fhirbench-hapi-1 Starting 
+ Container fhirbench-hapi-1 Started 
+waiting for postgres . ready in 2s
+waiting for keycloak  ready in 0s
+waiting for hapi ........ ready in 17s
+== up: v0 / p5000
+== load p5000: 1 hospital, 1 practitioner, 5000 patient bundles; workers=4; volume=fhirbench_pg_p5000
+  hospital     hospitalInformation1792683495723.json: 2075 entries in 4.552s ok
+  practitioner practitionerInformation1792683495723.json: 2074 entries in 3.186s ok
+  patients 250/5000  elapsed    53.9s  eta  1024.5s
+  patients 500/5000  elapsed   115.1s  eta  1035.5s
+  patients 750/5000  elapsed   168.9s  eta   956.9s
+  patients 1000/5000  elapsed   242.3s  eta   969.2s
+  patients 1250/5000  elapsed   291.2s  eta   873.7s
+  patients 1500/5000  elapsed   337.8s  eta   788.3s
+  patients 1750/5000  elapsed   394.6s  eta   732.8s
+  patients 2000/5000  elapsed   456.3s  eta   684.4s
+  patients 2250/5000  elapsed   517.4s  eta   632.3s
+  patients 2500/5000  elapsed   558.9s  eta   558.9s
+  patients 2750/5000  elapsed   623.4s  eta   510.0s
+  patients 3000/5000  elapsed   685.4s  eta   456.9s
+  patients 3250/5000  elapsed   747.5s  eta   402.5s
+  patients 3500/5000  elapsed   805.8s  eta   345.3s
+  patients 3750/5000  elapsed   895.7s  eta   298.6s
+  patients 4000/5000  elapsed   971.7s  eta   242.9s
+  patients 4250/5000  elapsed  1044.3s  eta   184.3s
+  patients 4500/5000  elapsed  1135.7s  eta   126.2s
+  patients 4750/5000  elapsed  1223.0s  eta    64.4s
+  patients 5000/5000  elapsed  1289.5s  eta     0.0s
+== post-load: counts, VACUUM ANALYZE, size
+Traceback (most recent call last):
+  File "/Users/jayadip.jadhav/Documents/msc/fhir-privacy-testbed/scripts/load_dataset.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/Users/jayadip.jadhav/Documents/msc/fhir-privacy-testbed/scripts/load_dataset.py", line 150, in main
+    psql("VACUUM ANALYZE")
+    ~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/jayadip.jadhav/Documents/msc/fhir-privacy-testbed/scripts/load_dataset.py", line 50, in psql
+    return subprocess.run(["docker", "exec", PG, "psql", "-U", "hapi", "-d", "hapi", "-Atc", sql],
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          check=True, capture_output=True, text=True).stdout.strip()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['docker', 'exec', 'fhirbench-postgres-1', 'psql', '-U', 'hapi', '-d', 'hapi', '-Atc', 'VACUUM ANALYZE']' returned non-zero exit status 1.
+ Container fhirbench-postgres-1 Creating 
+ Container fhirbench-postgres-1 Created 
+ Container fhirbench-postgres-1 Starting 
+ Container fhirbench-postgres-1 Started 
+ Container fhirbench-keycloak-1 Running 
+ Container fhirbench-hapi-1 Creating 
+ Container fhirbench-hapi-1 Created 
+ Container fhirbench-hapi-1 Starting 
+ Container fhirbench-hapi-1 Started 
+ Container fhirbench-gateway-1 Creating 
+ Container fhirbench-gateway-1 Created 
+ Container fhirbench-gateway-1 Starting 
+ Container fhirbench-gateway-1 Started 
+== up: v1 / p100
+BUILD_EXIT=1

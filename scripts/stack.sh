@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+# Single entry point for the FHIRBENCH stack.
+#   stack.sh volumes                 create the external dataset volumes (idempotent)
+#   stack.sh up <v0|v1> <p100|p1000|p5000>
+#                                    (re)start measured services fresh for that variant + dataset
+#   stack.sh down                    stop/remove all containers (volumes are never removed)
+#   stack.sh status                  show containers, pinning and limits
+#   stack.sh compose <variant> <dataset> <args...>   raw docker compose passthrough
+# Start order and readiness polling replace Docker healthchecks (D-HYG-4).
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+DATASETS=(p100 p1000 p5000)
+set -a; source "$ROOT/compose/.env"; set +a
+
+dc() {  # dc <variant> <dataset> <compose args...>
+  local variant=$1 dataset=$2; shift 2
+  DATASET="$dataset" docker compose \
+    --env-file "$ROOT/compose/.env" --env-file "$ROOT/compose/variants/${variant}.env" \
+    -f "$ROOT/compose/compose.yaml" "$@"
+}
+
+check_args() {
+  [[ -f "$ROOT/compose/variants/$1.env" ]] || { echo "unknown variant: $1" >&2; exit 2; }
+  [[ " ${DATASETS[*]} " == *" $2 "* ]] || { echo "unknown dataset: $2" >&2; exit 2; }
+  docker volume inspect "fhirbench_pg_$2" >/dev/null 2>&1 || { echo "volume fhirbench_pg_$2 missing: run '$0 volumes'" >&2; exit 2; }
+}
+
+wait_http() {  # wait_http <name> <url> <timeout_s>
+  local name=$1 url=$2 timeout=$3 t0=$SECONDS
+  printf "waiting for %s " "$name"
+  until curl -fsS -o /dev/null "$url" 2>/dev/null; do
+    (( SECONDS - t0 > timeout )) && { echo " TIMEOUT after ${timeout}s ($url)"; return 1; }
+    printf "."; sleep 2
+  done
+  echo " ready in $((SECONDS - t0))s"
+}
+
+wait_pg() {
+  local t0=$SECONDS
+  printf "waiting for postgres "
+  until docker exec fhirbench-postgres-1 pg_isready -q -U hapi -d hapi 2>/dev/null; do
+    (( SECONDS - t0 > 120 )) && { echo " TIMEOUT"; return 1; }
+    printf "."; sleep 1
+  done
+  echo " ready in $((SECONDS - t0))s"
+}
+
+cmd_volumes() {
+  for d in "${DATASETS[@]}"; do
+    if docker volume inspect "fhirbench_pg_$d" >/dev/null 2>&1; then
+      echo "exists:  fhirbench_pg_$d"
+    else
+      docker volume create --label fhirbench.dataset="$d" "fhirbench_pg_$d" >/dev/null && echo "created: fhirbench_pg_$d"
+    fi
+  done
+}
+
+cmd_up() {
+  local variant=$1 dataset=$2
+  check_args "$variant" "$dataset"
+  mkdir -p "$ROOT/results/gc"
+  echo "== stack up: variant=$variant dataset=$dataset"
+  # Measured services always start fresh (containers restarted between runs, scope.md §4).
+  dc "$variant" "$dataset" --profile gateway rm -sf gateway hapi postgres >/dev/null 2>&1 || true
+  dc "$variant" "$dataset" up -d postgres;  wait_pg
+  dc "$variant" "$dataset" up -d keycloak   # kept running across runs; not measured
+  wait_http keycloak "http://127.0.0.1:${KEYCLOAK_PORT}/realms/fhirbench" 180
+  dc "$variant" "$dataset" up -d --no-deps hapi
+  wait_http hapi "http://127.0.0.1:${HAPI_PORT}/fhir/metadata" 300
+  if [[ "$variant" != "v0" ]]; then
+    dc "$variant" "$dataset" up -d --no-deps gateway
+    wait_http gateway "http://127.0.0.1:${GATEWAY_PORT}/fhir/metadata" 180
+  fi
+  echo "== up: $variant / $dataset"
+}
+
+cmd_down() {
+  dc v1 "${DATASET:-p100}" --profile gateway --profile tools down --remove-orphans   # never -v
+}
+
+cmd_status() {
+  docker ps --filter label=com.docker.compose.project=fhirbench \
+    --format '{{.Names}}\t{{.Status}}' | sort
+  for c in $(docker ps --filter label=com.docker.compose.project=fhirbench --format '{{.Names}}'); do
+    docker inspect "$c" --format '{{.Name}} cpuset={{.HostConfig.CpusetCpus}} nanocpus={{.HostConfig.NanoCpus}} mem={{.HostConfig.Memory}} swap={{.HostConfig.MemorySwap}} image={{.Config.Image}}'
+  done
+}
+
+case "${1:-}" in
+  volumes) cmd_volumes ;;
+  up)      [[ $# -eq 3 ]] || { echo "usage: $0 up <variant> <dataset>"; exit 2; }; cmd_up "$2" "$3" ;;
+  down)    cmd_down ;;
+  status)  cmd_status ;;
+  compose) shift; v=$1 d=$2; shift 2; dc "$v" "$d" "$@" ;;
+  *) sed -n '2,9p' "$0"; exit 2 ;;
+esac

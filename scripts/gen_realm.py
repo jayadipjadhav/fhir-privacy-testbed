@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Generate compose/keycloak/realm-fhirbench.json (Keycloak 26.x realm import).
+
+Token claims follow IHE IUA rev 2.5 (JWT IUA extension), nested under `extensions.ihe_iua`:
+  subject_role            array of FHIR Coding  (local code system, see ROLE_SYSTEM)
+  purpose_of_use          array of FHIR Coding  (HL7 v3-ActReason: TREAT / HRESCH / ...)
+  subject_organization_id string (URI)
+Realm roles are also emitted in the standard `realm_access.roles` claim.
+
+Organisation values are PROVISIONAL until the p100 organisation analysis (plan: decision point after
+p100); only `subject_organization_id` will change. Re-run this script after editing USERS.
+Decision references: docs/DECISIONS.md D-KC-*.
+"""
+import json
+import pathlib
+
+REALM = "fhirbench"
+CLIENT_ID = "fhirbench-k6"
+ROLE_SYSTEM = "urn:fhirbench:role"                       # local code system (D-KC-5)
+POU_SYSTEM = "http://terminology.hl7.org/CodeSystem/v3-ActReason"
+ORG_PROVISIONAL_A = "urn:fhirbench:org:provisional-A"
+ORG_PROVISIONAL_R = "urn:fhirbench:org:provisional-research"
+
+# username, realm role, purpose-of-use code, organisation, which base rule it exercises
+USERS = [
+    ("clinician1",      "clinician",    "TREAT",  ORG_PROVISIONAL_A, "allow (R7)"),
+    ("researcher1",     "researcher",   "HRESCH", ORG_PROVISIONAL_R, "allow + redact (R9/R10)"),
+    ("clinician-hresch", "clinician",   "HRESCH", ORG_PROVISIONAL_A, "deny: purpose/role mismatch (R4)"),
+    ("clinician-hmarkt", "clinician",   "HMARKT", ORG_PROVISIONAL_A, "deny: purpose not TREAT/HRESCH (R3)"),
+    ("receptionist1",   "receptionist", "TREAT",  ORG_PROVISIONAL_A, "deny: role not clinician/researcher (R2)"),
+]
+PASSWORD = "fhirbench-test"   # test-only credential, documented in DECISIONS (D-KC-3)
+
+ATTRS = ["iua_subject_role", "iua_purpose_of_use", "iua_subject_organization_id"]
+
+
+def coding(system, code):
+    return [{"system": system, "code": code}]
+
+
+def user_profile():
+    perm_user = {"view": ["admin", "user"], "edit": ["admin", "user"]}
+    perm_admin = {"view": ["admin"], "edit": ["admin"]}
+    attributes = [
+        {"name": "username", "displayName": "${username}", "permissions": perm_user, "multivalued": False,
+         "validations": {"length": {"min": 3, "max": 255}, "username-prohibited-characters": {},
+                         "up-username-not-idn-homograph": {}}},
+        {"name": "email", "displayName": "${email}", "permissions": perm_user, "multivalued": False,
+         "validations": {"email": {}, "length": {"max": 255}}},
+        {"name": "firstName", "displayName": "${firstName}", "permissions": perm_user, "multivalued": False,
+         "validations": {"length": {"max": 255}, "person-name-prohibited-characters": {}}},
+        {"name": "lastName", "displayName": "${lastName}", "permissions": perm_user, "multivalued": False,
+         "validations": {"length": {"max": 255}, "person-name-prohibited-characters": {}}},
+    ] + [{"name": a, "displayName": a, "permissions": perm_admin, "multivalued": False} for a in ATTRS]
+    return {"attributes": attributes,
+            "groups": [{"name": "user-metadata", "displayHeader": "User metadata",
+                        "displayDescription": "Attributes, which refer to user metadata"}]}
+
+
+def attr_mapper(attr, claim):
+    return {"name": claim, "protocol": "openid-connect", "protocolMapper": "oidc-usermodel-attribute-mapper",
+            "consentRequired": False,
+            "config": {"user.attribute": attr, "claim.name": claim, "jsonType.label": "JSON"
+                       if attr != "iua_subject_organization_id" else "String",
+                       "access.token.claim": "true", "id.token.claim": "false",
+                       "userinfo.token.claim": "false", "introspection.token.claim": "true",
+                       "multivalued": "false"}}
+
+
+def realm():
+    roles = sorted({u[1] for u in USERS})
+    users = []
+    for username, role, pou, org, _ in USERS:
+        users.append({
+            "username": username, "enabled": True, "emailVerified": True,
+            "email": f"{username}@fhirbench.test", "firstName": username, "lastName": "Test",
+            "credentials": [{"type": "password", "value": PASSWORD, "temporary": False}],
+            "realmRoles": [role],
+            "attributes": {
+                "iua_subject_role": [json.dumps(coding(ROLE_SYSTEM, role))],
+                "iua_purpose_of_use": [json.dumps(coding(POU_SYSTEM, pou))],
+                "iua_subject_organization_id": [org],
+            },
+        })
+    return {
+        "realm": REALM, "enabled": True, "sslRequired": "none",
+        "accessTokenLifespan": 3600,                  # D-KC-4: no expiry inside a run
+        "defaultSignatureAlgorithm": "RS256",         # FHIR Info Gateway accepts RS256 only
+        "organizationsEnabled": False,                # avoid built-in `organization` claim
+        "roles": {"realm": [{"name": r} for r in roles]},
+        "users": users,
+        "clients": [{
+            "clientId": CLIENT_ID, "enabled": True, "publicClient": True,
+            "directAccessGrantsEnabled": True,        # D-KC-3: password grant, test only
+            "standardFlowEnabled": False, "implicitFlowEnabled": False,
+            "serviceAccountsEnabled": False, "fullScopeAllowed": True,
+            "protocol": "openid-connect",
+            "protocolMappers": [
+                attr_mapper("iua_subject_role", "extensions.ihe_iua.subject_role"),
+                attr_mapper("iua_purpose_of_use", "extensions.ihe_iua.purpose_of_use"),
+                attr_mapper("iua_subject_organization_id", "extensions.ihe_iua.subject_organization_id"),
+            ],
+        }],
+        "components": {"org.keycloak.userprofile.UserProfileProvider": [{
+            "providerId": "declarative-user-profile",
+            "config": {"kc.user.profile.config": [json.dumps(user_profile())]},
+        }]},
+    }
+
+
+if __name__ == "__main__":
+    out = pathlib.Path(__file__).resolve().parent.parent / "compose/keycloak/realm-fhirbench.json"
+    out.write_text(json.dumps(realm(), indent=2) + "\n")
+    print(f"wrote {out}")
+    for u in USERS:
+        print(f"  {u[0]:<17} role={u[1]:<12} pou={u[2]:<6} -> {u[4]}")

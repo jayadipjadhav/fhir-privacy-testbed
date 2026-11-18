@@ -1,0 +1,923 @@
+{
+  "patients": 100,
+  "organisations_in_hospital_bundle": 247,
+  "organisation_types": {
+    "prov": 247
+  },
+  "distinct_orgs_per_patient": {
+    "min": 1,
+    "p25": 2,
+    "median": 3.0,
+    "p75": 4,
+    "max": 5,
+    "mean": 3.01
+  },
+  "distinct_orgs_per_patient_histogram": {
+    "1": 1,
+    "2": 31,
+    "3": 41,
+    "4": 20,
+    "5": 7
+  },
+  "dominant_org_share": {
+    "min": 0.353,
+    "p25": 0.543,
+    "median": 0.6,
+    "p75": 0.714,
+    "max": 1.0,
+    "mean": 0.628
+  },
+  "patients_with_dominant_share_ge": {
+    "0.5": 88,
+    "0.75": 22,
+    "0.9": 2
+  },
+  "organisations_that_are_dominant_for_some_patient": 77,
+  "top_dominant_orgs": [
+    {
+      "org": "89171335-b9c0-3326-98d6-a837d432b9fd",
+      "name": "WHITTIER REHABILTATION HOSPITAL",
+      "type": "prov",
+      "patients_dominant": 3,
+      "patients_any": 4
+    },
+    {
+      "org": "2836d9ac-c6a6-39d1-8f13-fdf0fc8928f4",
+      "name": "TEWKSBURY HOSPITAL",
+      "type": "prov",
+      "patients_dominant": 3,
+      "patients_any": 4
+    },
+    {
+      "org": "6cf8a214-8d57-3267-85e5-7719e15cd63e",
+      "name": "LEMUEL SHATTUCK HOSPITAL",
+      "type": "prov",
+      "patients_dominant": 3,
+      "patients_any": 4
+    },
+    {
+      "org": "3b021cb6-4745-3d9d-8436-230055f770bd",
+      "name": "BETH ISRAEL DEACONESS HOSPITAL-NEEDHAM, INC.",
+      "type": "prov",
+      "patients_dominant": 3,
+      "patients_any": 3
+    },
+    {
+      "org": "dd3307db-114c-3f11-be44-a9eef6bb3fc5",
+      "name": "LYNN COMMUNITY HEALTH",
+      "type": "prov",
+      "patients_dominant": 2,
+      "patients_any": 3
+    },
+    {
+      "org": "217cb6f6-e822-3831-9d9d-ffa104971042",
+      "name": "ENCOMPASS HEALTH REHABILITATION HOSP OF NEW ENGLAN",
+      "type": "prov",
+      "patients_dominant": 2,
+      "patients_any": 2
+    },
+    {
+      "org": "a6964d47-8af0-3df2-b99d-d8414eb1cfa3",
+      "name": "ARBOUR-FULLER HOSPITAL",
+      "type": "prov",
+      "patients_dominant": 2,
+      "patients_any": 2
+    },
+    {
+      "org": "6170552c-4d27-3e64-8068-64a380f1837d",
+      "name": "WP ACQUISITION SUB LLC",
+      "type": "prov",
+      "patients_dominant": 2,
+      "patients_any": 2
+    },
+    {
+      "org": "845fbd9b-2d1c-39a8-8261-28ae40e4fab2",
+      "name": "MILFORD REGIONAL MEDICAL CENTER",
+      "type": "prov",
+      "patients_dominant": 2,
+      "patients_any": 3
+    },
+    {
+      "org": "5fcff9db-16e4-3e56-aa78-abbc16338097",
+      "name": "THE LOWELL GENERAL HOSPITAL",
+      "type": "prov",
+      "patients_dominant": 2,
+      "patients_any": 2
+    },
+    {
+      "org": "0fedae9f-701f-3317-9b2f-69aea2202cdc",
+      "name": "BOSTON MEDICAL CENTER CORPORATION-",
+      "type": "prov",
+      "patients_dominant": 2,
+      "patients_any": 3
+    },
+    {
+      "org": "6aae7a31-90df-3455-ad8d-81f8cf2d21e8",
+      "name": "BROCKTON HOSPITAL, INC.",
+      "type": "prov",
+      "patients_dominant": 2,
+      "patients_any": 3
+    },
+    {
+      "org": "352f2e3b-0708-3eb4-9f7e-e73a685bf379",
+      "name": "MARLBOROUGH HOSPITAL CORP",
+      "type": "prov",
+      "patients_dominant": 2,
+      "patients_any": 2
+    },
+    {
+      "org": "91808f17-7583-32a3-aa55-23b131b327c7",
+      "name": "SOUTH SHORE CENTER FOR WELLNESS LTD",
+      "type": "prov",
+      "patients_dominant": 2,
+      "patients_any": 2
+    },
+    {
+      "org": "497f39dd-280e-3d58-af5b-c5e3a3a09b10",
+      "name": "CAPE COD HOSPITAL INC",
+      "type": "prov",
+      "patients_dominant": 2,
+      "patients_any": 3
+    }
+  ],
+  "encounter_class_by_org_type": {
+    "prov": {
+      "AMB": 2465,
+      "EMER": 105,
+      "IMP": 54,
+      "HH": 9,
+      "VR": 12
+    }
+  },
+  "observations_total": 20038,
+  "observation_categories": {
+    "laboratory": 12624,
+    "vital-signs": 4937,
+    "survey": 1620,
+    "social-history": 665,
+    "exam": 102,
+    "procedure": 49,
+    "imaging": 35,
+    "therapy": 6
+  },
+  "observation_distinct_codes": 161,
+  "sensitive_candidates_keyword": [
+    {
+      "system": "http://loinc.org",
+      "code": "72166-2",
+      "display": "Tobacco smoking status",
+      "count": 644
+    },
+    {
+      "system": "http://loinc.org",
+      "code": "55758-7",
+      "display": "Patient Health Questionnaire 2 item (PHQ-2) total score [Reported]",
+      "count": 342
+    },
+    {
+      "system": "http://loinc.org",
+      "code": "70274-6",
+      "display": "Generalized anxiety disorder 7 item (GAD-7) total score [Reported.PHQ]",
+      "count": 241
+    },
+    {
+      "system": "http://loinc.org",
+      "code": "82667-7",
+      "display": "Total score [DAST-10]",
+      "count": 143
+    },
+    {
+      "system": "http://loinc.org",
+      "code": "75626-2",
+      "display": "Total score [AUDIT-C]",
+      "count": 124
+    },
+    {
+      "system": "http://loinc.org",
+      "code": "89204-2",
+      "display": "Patient Health Questionnaire-9: Modified for Teens total score [Reported.PHQ.Teen]",
+      "count": 65
+    },
+    {
+      "system": "http://loinc.org",
+      "code": "82810-3",
+      "display": "Pregnancy status",
+      "count": 21
+    },
+    {
+      "system": "http://loinc.org",
+      "code": "44261-6",
+      "display": "Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]",
+      "count": 17
+    },
+    {
+      "system": "http://loinc.org",
+      "code": "65750-2",
+      "display": "Drugs of abuse 5 panel - Urine by Screen method",
+      "count": 2
+    }
+  ],
+  "sensitive_candidates_share": 0.0798,
+  "per_patient": [
+    {
+      "file": "Adela471_Romero158_e89af71d-4aa4-2237-e71d-6fa8e4b5af09.json",
+      "encounters": 22,
+      "distinct_orgs": 3,
+      "dominant_org": "41e2a44c-477c-3511-96f9-12c476aa3b6a",
+      "dominant_share": 0.773
+    },
+    {
+      "file": "Agnes294_Laree109_Koepp521_922fb35e-148d-9e82-7e65-bfa05e3b3515.json",
+      "encounters": 37,
+      "distinct_orgs": 4,
+      "dominant_org": "94dda4e1-7476-367a-b1f8-37ea7f61a1b7",
+      "dominant_share": 0.703
+    },
+    {
+      "file": "Alejandrina481_Boehm581_e4dffd18-650e-d1a9-f0bb-df102547605e.json",
+      "encounters": 17,
+      "distinct_orgs": 4,
+      "dominant_org": "d70d47dc-b40c-3a04-8342-35cbfe716409",
+      "dominant_share": 0.353
+    },
+    {
+      "file": "Alethia102_Beatris270_Farrell962_76a1559f-a83a-59b9-ed07-4efd4a0f1b39.json",
+      "encounters": 36,
+      "distinct_orgs": 4,
+      "dominant_org": "bf556284-7513-3620-a10e-5393183a9a87",
+      "dominant_share": 0.75
+    },
+    {
+      "file": "Angel97_Rocio28_Roberts511_62f60bdb-cc5c-8305-b98b-f2b229a55eca.json",
+      "encounters": 36,
+      "distinct_orgs": 3,
+      "dominant_org": "578b56de-fe9c-32e1-aea4-876f8bc01e9c",
+      "dominant_share": 0.778
+    },
+    {
+      "file": "Aron520_Hammes673_2de4dd0d-f665-8a2e-4c6b-997735e14ace.json",
+      "encounters": 7,
+      "distinct_orgs": 3,
+      "dominant_org": "371948e4-733a-33b6-a835-68abefdeb59f",
+      "dominant_share": 0.429
+    },
+    {
+      "file": "Blake449_Konopelski743_ce44621f-406f-233d-11a3-22cdc96f9aec.json",
+      "encounters": 12,
+      "distinct_orgs": 3,
+      "dominant_org": "dd3307db-114c-3f11-be44-a9eef6bb3fc5",
+      "dominant_share": 0.5
+    },
+    {
+      "file": "Bradly656_Zemlak964_ce2e160d-4a41-c64a-859f-2653d0ec39ad.json",
+      "encounters": 14,
+      "distinct_orgs": 2,
+      "dominant_org": "0a2252ba-33de-322f-8f0a-e5b0141f1780",
+      "dominant_share": 0.714
+    },
+    {
+      "file": "Caleb651_Wiza601_f0af24ba-22df-a2a6-ca80-9814fb6febff.json",
+      "encounters": 24,
+      "distinct_orgs": 3,
+      "dominant_org": "4bc0cc09-77e5-37f5-844d-64a6637cae54",
+      "dominant_share": 0.5
+    },
+    {
+      "file": "Carey440_Mraz590_6f45f2e9-a617-570a-8867-dec1260088bb.json",
+      "encounters": 16,
+      "distinct_orgs": 2,
+      "dominant_org": "e09d4c49-c2ef-3b0f-9a46-3719d9219306",
+      "dominant_share": 0.688
+    },
+    {
+      "file": "Chester802_Aufderhar910_080b069b-5108-46b6-ecef-6aacd3b9ef3f.json",
+      "encounters": 21,
+      "distinct_orgs": 2,
+      "dominant_org": "4fa643ae-1f58-3c2e-9f33-0ba56345ad10",
+      "dominant_share": 0.619
+    },
+    {
+      "file": "Clarinda196_Serena400_Connelly992_6fbddf55-7096-b883-7cd3-260f27953080.json",
+      "encounters": 37,
+      "distinct_orgs": 2,
+      "dominant_org": "217cb6f6-e822-3831-9d9d-ffa104971042",
+      "dominant_share": 0.811
+    },
+    {
+      "file": "Corie618_Sofia418_Cronin387_ba419d35-0dfe-8af7-347c-eebf02485a56.json",
+      "encounters": 78,
+      "distinct_orgs": 5,
+      "dominant_org": "a6964d47-8af0-3df2-b99d-d8414eb1cfa3",
+      "dominant_share": 0.641
+    },
+    {
+      "file": "Cristobal567_Montero62_c86c400e-ff88-a1e3-2e23-caa4d8311f47.json",
+      "encounters": 42,
+      "distinct_orgs": 5,
+      "dominant_org": "89171335-b9c0-3326-98d6-a837d432b9fd",
+      "dominant_share": 0.452
+    },
+    {
+      "file": "Dallas143_Jacobi462_df2f3ddb-2760-b3c7-40be-f2fbee474089.json",
+      "encounters": 23,
+      "distinct_orgs": 2,
+      "dominant_org": "d0894f6b-78d7-338d-82ad-b63de4d40014",
+      "dominant_share": 0.609
+    },
+    {
+      "file": "Dawn804_Jenkins714_a0c03c21-c7e2-54b4-175d-a01e8ba6de7b.json",
+      "encounters": 25,
+      "distinct_orgs": 2,
+      "dominant_org": "217cb6f6-e822-3831-9d9d-ffa104971042",
+      "dominant_share": 0.76
+    },
+    {
+      "file": "Demarcus108_Jones311_47d390c6-a1a2-1a80-dd1d-9722c7b24159.json",
+      "encounters": 12,
+      "distinct_orgs": 2,
+      "dominant_org": "6170552c-4d27-3e64-8068-64a380f1837d",
+      "dominant_share": 0.5
+    },
+    {
+      "file": "Dian810_Kiehn525_7c913488-8c54-7aa0-a452-83dbc3ad8377.json",
+      "encounters": 14,
+      "distinct_orgs": 4,
+      "dominant_org": "c5d5a544-0277-342f-8422-d30848a82438",
+      "dominant_share": 0.429
+    },
+    {
+      "file": "Dong972_Borer986_06fe0fa1-aba9-b4f6-6231-5f41bd42492d.json",
+      "encounters": 25,
+      "distinct_orgs": 3,
+      "dominant_org": "845fbd9b-2d1c-39a8-8261-28ae40e4fab2",
+      "dominant_share": 0.56
+    },
+    {
+      "file": "Donnetta255_Alexandria361_Fay398_dd9da64b-7b38-4f91-e75d-b1268dde60d4.json",
+      "encounters": 174,
+      "distinct_orgs": 4,
+      "dominant_org": "18a96051-91f4-3cba-af96-056ea14dfee0",
+      "dominant_share": 0.489
+    },
+    {
+      "file": "Dwana281_Zora492_Strosin214_982750f4-569b-5949-196b-60699bdda3fb.json",
+      "encounters": 18,
+      "distinct_orgs": 3,
+      "dominant_org": "5fcff9db-16e4-3e56-aa78-abbc16338097",
+      "dominant_share": 0.722
+    },
+    {
+      "file": "Edmond919_Ferry570_5c39a9da-6fb0-3cbb-0181-add875529d46.json",
+      "encounters": 17,
+      "distinct_orgs": 3,
+      "dominant_org": "a5577e5c-b886-37a0-8eee-8ff6feb7ea6b",
+      "dominant_share": 0.588
+    },
+    {
+      "file": "Eliseo499_Nader710_2c167999-289d-95fa-5c27-7d8b8d35348c.json",
+      "encounters": 17,
+      "distinct_orgs": 2,
+      "dominant_org": "79a06fd6-9f2b-35e3-9b11-0bc5ff89e17c",
+      "dominant_share": 0.882
+    },
+    {
+      "file": "Eunice461_Fay398_d3727ff2-5d7b-347f-d78c-edc4323cf890.json",
+      "encounters": 11,
+      "distinct_orgs": 4,
+      "dominant_org": "0d7ef8ee-4e45-3b40-9f2b-f558dce71574",
+      "dominant_share": 0.545
+    },
+    {
+      "file": "Evette961_Farrell962_79021b82-f370-50bb-c5a1-7333816d683f.json",
+      "encounters": 43,
+      "distinct_orgs": 4,
+      "dominant_org": "0fedae9f-701f-3317-9b2f-69aea2202cdc",
+      "dominant_share": 0.814
+    },
+    {
+      "file": "Ezekiel373_Walter473_4f083ce3-f12b-bb4b-7353-e17f0cd55b0a.json",
+      "encounters": 9,
+      "distinct_orgs": 2,
+      "dominant_org": "0a689d33-2b0d-3942-8de8-e28812e91c69",
+      "dominant_share": 0.556
+    },
+    {
+      "file": "Faustino767_Langworth352_5ba0a3f3-32f7-02b1-ec6a-8f568923954c.json",
+      "encounters": 28,
+      "distinct_orgs": 3,
+      "dominant_org": "bac9dc0c-cb0f-3fa6-aa12-819dd0fb922a",
+      "dominant_share": 0.607
+    },
+    {
+      "file": "Galen747_Koelpin146_5fb3b9bc-eba6-e693-4e05-6bd91dbea56b.json",
+      "encounters": 11,
+      "distinct_orgs": 2,
+      "dominant_org": "cbebae9e-f95e-3d2c-9712-289ea8d6aeec",
+      "dominant_share": 0.545
+    },
+    {
+      "file": "Genoveva361_Lilliam592_Windler79_4760e5e7-fa82-b084-95cb-bb4564d42496.json",
+      "encounters": 42,
+      "distinct_orgs": 3,
+      "dominant_org": "6aae7a31-90df-3455-ad8d-81f8cf2d21e8",
+      "dominant_share": 0.595
+    },
+    {
+      "file": "Gerda633_Trantow673_4e3a6f7b-ffb9-5478-ae0f-e03a42891892.json",
+      "encounters": 14,
+      "distinct_orgs": 3,
+      "dominant_org": "352f2e3b-0708-3eb4-9f7e-e73a685bf379",
+      "dominant_share": 0.714
+    },
+    {
+      "file": "Hai304_Marvin195_994d6249-48af-8064-c677-0fb58b1b59a8.json",
+      "encounters": 22,
+      "distinct_orgs": 4,
+      "dominant_org": "0be0e035-8dad-387e-bbdd-a5a469c4311f",
+      "dominant_share": 0.455
+    },
+    {
+      "file": "Hans694_Bogisich202_b329ef8d-a18b-a62f-aa37-7b5ca4504f4b.json",
+      "encounters": 17,
+      "distinct_orgs": 3,
+      "dominant_org": "dae3ee01-f383-366e-9ad6-dc92963064ea",
+      "dominant_share": 0.588
+    },
+    {
+      "file": "Hiram237_Batz141_75d6a35c-c2e1-5b9f-e7f8-6a5b05af8fc8.json",
+      "encounters": 16,
+      "distinct_orgs": 2,
+      "dominant_org": "845fbd9b-2d1c-39a8-8261-28ae40e4fab2",
+      "dominant_share": 0.688
+    },
+    {
+      "file": "Ivan258_Goodwin327_d15b23ed-02d5-3e28-efbd-2604425317c5.json",
+      "encounters": 7,
+      "distinct_orgs": 1,
+      "dominant_org": "f5ccbb53-e4a0-32e5-a693-02150497a8f4",
+      "dominant_share": 1.0
+    },
+    {
+      "file": "Ivory697_Miller503_18b101ed-6582-7193-5a1a-cac8e8de151c.json",
+      "encounters": 7,
+      "distinct_orgs": 3,
+      "dominant_org": "1d45436f-15a9-326e-a452-2e9ffc9fc5e5",
+      "dominant_share": 0.714
+    },
+    {
+      "file": "Jammie261_Madge238_Maggio310_6e6a4d89-4709-5549-d696-94a38122b047.json",
+      "encounters": 34,
+      "distinct_orgs": 3,
+      "dominant_org": "ba07b31b-bf14-39b8-be95-4c5ca5062daa",
+      "dominant_share": 0.706
+    },
+    {
+      "file": "Jefferson174_Dach178_17cb5ccc-4c1f-9747-f535-e57cd464679d.json",
+      "encounters": 24,
+      "distinct_orgs": 4,
+      "dominant_org": "afc661fd-71d9-3fc3-adf2-3fc3b5e8a140",
+      "dominant_share": 0.583
+    },
+    {
+      "file": "Jesse626_Wolf938_26aa011e-0d75-d1a3-3c5a-560a9450cc9d.json",
+      "encounters": 14,
+      "distinct_orgs": 3,
+      "dominant_org": "5fcff9db-16e4-3e56-aa78-abbc16338097",
+      "dominant_share": 0.5
+    },
+    {
+      "file": "Jessica140_Susannah249_Douglas31_d57841fa-c9e2-a3d1-0e78-09bdbe4eed66.json",
+      "encounters": 20,
+      "distinct_orgs": 3,
+      "dominant_org": "91808f17-7583-32a3-aa55-23b131b327c7",
+      "dominant_share": 0.45
+    },
+    {
+      "file": "Jody426_Hickle134_76b20010-c318-5754-8c85-983aa538522f.json",
+      "encounters": 9,
+      "distinct_orgs": 2,
+      "dominant_org": "8ce066ae-10ad-3679-9272-387e8cb21947",
+      "dominant_share": 0.667
+    },
+    {
+      "file": "Jody426_Monahan736_35b353dd-402b-571a-d67a-af0a104d0854.json",
+      "encounters": 23,
+      "distinct_orgs": 4,
+      "dominant_org": "ad82d624-72eb-3c7d-a76d-79f2668d1390",
+      "dominant_share": 0.478
+    },
+    {
+      "file": "Joesph309_Blanda868_55133401-cd51-32bc-3046-82cb0a11d3da.json",
+      "encounters": 34,
+      "distinct_orgs": 3,
+      "dominant_org": "89171335-b9c0-3326-98d6-a837d432b9fd",
+      "dominant_share": 0.559
+    },
+    {
+      "file": "Jona712_Bonnie873_Ritchie586_aa616abe-1761-0c9a-7959-07544679dafd.json",
+      "encounters": 59,
+      "distinct_orgs": 4,
+      "dominant_org": "901c2d40-1ca3-3879-9a20-c663b8adc0a9",
+      "dominant_share": 0.797
+    },
+    {
+      "file": "Jonathan639_Carroll471_c0a47dee-cc72-29ce-df5a-ea6d306c36a4.json",
+      "encounters": 10,
+      "distinct_orgs": 2,
+      "dominant_org": "fb4a08b8-57ee-382b-b3cb-43d94f1bb4c0",
+      "dominant_share": 0.7
+    },
+    {
+      "file": "Junior695_Cremin516_6550f07d-78c7-bd66-5faa-a6aa4604e490.json",
+      "encounters": 23,
+      "distinct_orgs": 2,
+      "dominant_org": "497f39dd-280e-3d58-af5b-c5e3a3a09b10",
+      "dominant_share": 0.826
+    },
+    {
+      "file": "Katherine209_Schamberger479_e632520a-2e4f-3419-c0f1-1f7b89f11d9c.json",
+      "encounters": 22,
+      "distinct_orgs": 3,
+      "dominant_org": "91808f17-7583-32a3-aa55-23b131b327c7",
+      "dominant_share": 0.5
+    },
+    {
+      "file": "Kenneth671_Ritchie586_06eb6dda-a918-928f-76cf-6bf370cf2014.json",
+      "encounters": 14,
+      "distinct_orgs": 2,
+      "dominant_org": "89171335-b9c0-3326-98d6-a837d432b9fd",
+      "dominant_share": 0.571
+    },
+    {
+      "file": "Kerry175_Dickens475_7f50d0ba-ca6b-eaa7-d4f7-50dc977f2e50.json",
+      "encounters": 29,
+      "distinct_orgs": 4,
+      "dominant_org": "05f80ed8-6a7a-3728-8b5c-c5c995c8244a",
+      "dominant_share": 0.552
+    },
+    {
+      "file": "Kizzie166_Collins926_09570ca0-77fa-de46-54b5-14ac2040a62e.json",
+      "encounters": 11,
+      "distinct_orgs": 3,
+      "dominant_org": "2836d9ac-c6a6-39d1-8f13-fdf0fc8928f4",
+      "dominant_share": 0.455
+    },
+    {
+      "file": "Krysta658_Barrows492_3236b1f8-2bc1-3e38-c539-a29407c6a206.json",
+      "encounters": 16,
+      "distinct_orgs": 2,
+      "dominant_org": "6cf8a214-8d57-3267-85e5-7719e15cd63e",
+      "dominant_share": 0.688
+    },
+    {
+      "file": "Lakesha141_Koepp521_5fd603dd-1d6a-62be-0862-67ff6e3978b5.json",
+      "encounters": 20,
+      "distinct_orgs": 3,
+      "dominant_org": "ad2dab07-4f85-3950-baaa-7c7cd2aa770c",
+      "dominant_share": 0.7
+    },
+    {
+      "file": "Laraine204_Jaskolski867_9255b577-57ec-5114-269d-ae0e5e12f290.json",
+      "encounters": 54,
+      "distinct_orgs": 3,
+      "dominant_org": "5018c664-e283-30eb-932a-529d9a19b3b5",
+      "dominant_share": 0.815
+    },
+    {
+      "file": "Larissa293_Jackeline690_Cummings51_eb5910f1-26e6-bc6f-b300-716eae678d6f.json",
+      "encounters": 36,
+      "distinct_orgs": 4,
+      "dominant_org": "6170552c-4d27-3e64-8068-64a380f1837d",
+      "dominant_share": 0.556
+    },
+    {
+      "file": "Lavette209_Kozey370_d20bc0bc-3051-ae6f-f391-ceec7ec0370f.json",
+      "encounters": 84,
+      "distinct_orgs": 3,
+      "dominant_org": "5018c664-e283-30eb-932a-529d9a19b3b5",
+      "dominant_share": 0.917
+    },
+    {
+      "file": "Lavina533_Hartmann983_7bdd30f5-7598-e44a-c32c-f928becb9d5e.json",
+      "encounters": 16,
+      "distinct_orgs": 2,
+      "dominant_org": "3b021cb6-4745-3d9d-8436-230055f770bd",
+      "dominant_share": 0.625
+    },
+    {
+      "file": "Lena684_Charlott617_Toy286_322ab5c6-5846-ac1e-38cc-48b8cb441e20.json",
+      "encounters": 14,
+      "distinct_orgs": 3,
+      "dominant_org": "69cb2157-b620-3c51-9c94-f516462d2d55",
+      "dominant_share": 0.643
+    },
+    {
+      "file": "Letty680_Stehr398_cf22cde5-48e9-1907-78ec-42abd6782fbe.json",
+      "encounters": 50,
+      "distinct_orgs": 3,
+      "dominant_org": "6cf8a214-8d57-3267-85e5-7719e15cd63e",
+      "dominant_share": 0.76
+    },
+    {
+      "file": "Lindsay928_Zieme486_46976cf7-b0bf-be20-39a5-9f425a52886d.json",
+      "encounters": 13,
+      "distinct_orgs": 2,
+      "dominant_org": "9d0e702d-50a0-3f4c-9126-0951d560fd4b",
+      "dominant_share": 0.538
+    },
+    {
+      "file": "Lois157_Ortiz186_2bbd76b7-e9a4-0597-7752-c228b9ffe6c1.json",
+      "encounters": 43,
+      "distinct_orgs": 2,
+      "dominant_org": "0fedae9f-701f-3317-9b2f-69aea2202cdc",
+      "dominant_share": 0.721
+    },
+    {
+      "file": "Loyd638_Tromp100_5efaa97c-4a6c-5f10-2c9c-8ffdefa57893.json",
+      "encounters": 8,
+      "distinct_orgs": 3,
+      "dominant_org": "4f59f709-8b84-3d27-a04b-c6b7b5544413",
+      "dominant_share": 0.625
+    },
+    {
+      "file": "Lyman173_Runte676_6aed9210-c500-4375-b0fc-3374c40b8591.json",
+      "encounters": 13,
+      "distinct_orgs": 2,
+      "dominant_org": "b53dc1b7-43b0-3c43-a73f-304165633a59",
+      "dominant_share": 0.692
+    },
+    {
+      "file": "Marcell728_Hammes673_947c82ee-1735-c9ed-8210-38cb93d8070c.json",
+      "encounters": 10,
+      "distinct_orgs": 3,
+      "dominant_org": "50c47685-8125-3c50-8311-8bd7ba9e9108",
+      "dominant_share": 0.5
+    },
+    {
+      "file": "Mariela993_Abernathy524_a203c138-c1f4-67db-655a-5138756a96c7.json",
+      "encounters": 11,
+      "distinct_orgs": 3,
+      "dominant_org": "3fea2678-1991-3390-b5f1-ebe38f28888b",
+      "dominant_share": 0.545
+    },
+    {
+      "file": "Mart\u00edn25_Cerv\u00e1ntez278_bec25def-e2ce-2fe3-4022-747293bc775e.json",
+      "encounters": 39,
+      "distinct_orgs": 5,
+      "dominant_org": "6cf8a214-8d57-3267-85e5-7719e15cd63e",
+      "dominant_share": 0.513
+    },
+    {
+      "file": "Marvin195_Weissnat378_4aaa0001-3832-cc52-e2f3-47aad08f4284.json",
+      "encounters": 21,
+      "distinct_orgs": 3,
+      "dominant_org": "2836d9ac-c6a6-39d1-8f13-fdf0fc8928f4",
+      "dominant_share": 0.81
+    },
+    {
+      "file": "Mauro926_Braun514_2d68ad16-268a-478c-1f84-d0f1976e1a46.json",
+      "encounters": 8,
+      "distinct_orgs": 2,
+      "dominant_org": "e49b692f-cccc-3cd5-93df-6db63dfc3e4a",
+      "dominant_share": 0.875
+    },
+    {
+      "file": "Mignon230_Bode78_7811dc30-8c86-8164-6c33-6b6f464745ef.json",
+      "encounters": 32,
+      "distinct_orgs": 3,
+      "dominant_org": "f8918a95-31e8-3ac4-8d12-29ca6080ebda",
+      "dominant_share": 0.656
+    },
+    {
+      "file": "Pamela954_Gilma310_Parker433_6bc4cd5d-0216-17a9-8192-ac2209957d3a.json",
+      "encounters": 17,
+      "distinct_orgs": 2,
+      "dominant_org": "40c01d75-1542-3e0b-8e5f-78d3031beba1",
+      "dominant_share": 0.588
+    },
+    {
+      "file": "Paul232_Tremblay80_9661a432-4630-2cd9-142c-386845fae837.json",
+      "encounters": 114,
+      "distinct_orgs": 4,
+      "dominant_org": "6aae7a31-90df-3455-ad8d-81f8cf2d21e8",
+      "dominant_share": 0.5
+    },
+    {
+      "file": "Peggie783_Ima629_Schuppe920_f9dd6522-9d7a-93cd-c9c9-4fe118627441.json",
+      "encounters": 22,
+      "distinct_orgs": 3,
+      "dominant_org": "b9e35b8a-9831-32d8-a6dc-d7a546c126b0",
+      "dominant_share": 0.682
+    },
+    {
+      "file": "Pok428_Kerrie266_Kuhic920_a296a2ba-b1ad-a3c5-d172-aa3dfdbcdab9.json",
+      "encounters": 13,
+      "distinct_orgs": 4,
+      "dominant_org": "09434cf4-ae0d-32ad-bc16-5ce7b0e5c12b",
+      "dominant_share": 0.538
+    },
+    {
+      "file": "Randal152_Gusikowski974_50ad813c-cbc2-47aa-eaaa-8694cbcd66c9.json",
+      "encounters": 21,
+      "distinct_orgs": 4,
+      "dominant_org": "ecadbc11-930c-3903-b706-f8ef4bc9089e",
+      "dominant_share": 0.619
+    },
+    {
+      "file": "Renaldo199_Crist667_b6a1cac9-8873-36a7-e726-4aad8a07d44d.json",
+      "encounters": 34,
+      "distinct_orgs": 4,
+      "dominant_org": "3b021cb6-4745-3d9d-8436-230055f770bd",
+      "dominant_share": 0.618
+    },
+    {
+      "file": "Ressie457_Nader710_7b06ee52-df9a-8487-0be6-dff27cc7d519.json",
+      "encounters": 11,
+      "distinct_orgs": 2,
+      "dominant_org": "a6964d47-8af0-3df2-b99d-d8414eb1cfa3",
+      "dominant_share": 0.636
+    },
+    {
+      "file": "Riley817_Spinka232_9dc02e0c-624b-81c6-4648-829d5074bf90.json",
+      "encounters": 15,
+      "distinct_orgs": 2,
+      "dominant_org": "2e8b42f8-4300-30a9-a576-d513d1021a0a",
+      "dominant_share": 0.6
+    },
+    {
+      "file": "Rod343_Grimes165_b27ee48d-2590-6e78-ee68-28a31a2b37e1.json",
+      "encounters": 31,
+      "distinct_orgs": 4,
+      "dominant_org": "0fab3c4e-a028-39a6-b15a-be5a88b6aa2a",
+      "dominant_share": 0.581
+    },
+    {
+      "file": "Rosalba160_Harris789_5e7ebf2c-22ec-a89b-53ab-38edddd81be9.json",
+      "encounters": 43,
+      "distinct_orgs": 4,
+      "dominant_org": "b8421363-9807-3b16-a146-95336eea5cfb",
+      "dominant_share": 0.581
+    },
+    {
+      "file": "Rosario163_Ortiz186_bff9d9d5-ee3d-d852-9c67-36d8361a4a4a.json",
+      "encounters": 28,
+      "distinct_orgs": 3,
+      "dominant_org": "3b021cb6-4745-3d9d-8436-230055f770bd",
+      "dominant_share": 0.5
+    },
+    {
+      "file": "Rosario163_Runolfsson901_a7b1943e-4400-ed7b-2b1f-67b40f8f36e2.json",
+      "encounters": 25,
+      "distinct_orgs": 3,
+      "dominant_org": "f8918a95-31e8-3ac4-8d12-29ca6080ebda",
+      "dominant_share": 0.52
+    },
+    {
+      "file": "Rosella686_Ryan260_Wehner319_715724a5-2018-a4ef-8f62-42ec13f9c91d.json",
+      "encounters": 29,
+      "distinct_orgs": 5,
+      "dominant_org": "b6eeaaf7-1683-3bcb-b6ee-81ce304636ef",
+      "dominant_share": 0.483
+    },
+    {
+      "file": "Roxann426_Nikolaus26_f95a6723-14a5-c4b6-78df-fa97f7ab361c.json",
+      "encounters": 30,
+      "distinct_orgs": 4,
+      "dominant_org": "63cb4d95-04a9-3a35-b5d9-f89e0377a48d",
+      "dominant_share": 0.767
+    },
+    {
+      "file": "Rubie803_Angle307_Kirlin939_8c5fa9a2-4100-1e1c-1287-7effbfe0c0d2.json",
+      "encounters": 12,
+      "distinct_orgs": 3,
+      "dominant_org": "b6eeaaf7-1683-3bcb-b6ee-81ce304636ef",
+      "dominant_share": 0.583
+    },
+    {
+      "file": "Sabra779_Hermann103_20526ee7-17ba-b863-b5f1-776defcde2e6.json",
+      "encounters": 25,
+      "distinct_orgs": 3,
+      "dominant_org": "4ffa4412-1493-3beb-b8f0-6614dde953a4",
+      "dominant_share": 0.56
+    },
+    {
+      "file": "Santa373_Gaylord332_8a378120-cbc8-8dc0-04be-44a8c807932f.json",
+      "encounters": 22,
+      "distinct_orgs": 3,
+      "dominant_org": "a2cc09de-c1e2-3126-8c09-d49f95225281",
+      "dominant_share": 0.591
+    },
+    {
+      "file": "Shalanda398_Kelsie51_Ortiz186_46ee9d82-b52c-856d-069b-5064ff052225.json",
+      "encounters": 53,
+      "distinct_orgs": 2,
+      "dominant_org": "2836d9ac-c6a6-39d1-8f13-fdf0fc8928f4",
+      "dominant_share": 0.755
+    },
+    {
+      "file": "Sharyn437_Hagenes547_c053e996-a4c4-6c02-e2b6-284227156c67.json",
+      "encounters": 16,
+      "distinct_orgs": 2,
+      "dominant_org": "d613e441-68e8-3502-8adb-3f770a1276bf",
+      "dominant_share": 0.75
+    },
+    {
+      "file": "Sharyn437_VonRueden376_c53d3c4b-b3b9-3303-5a5b-ee949726f4ca.json",
+      "encounters": 21,
+      "distinct_orgs": 2,
+      "dominant_org": "352f2e3b-0708-3eb4-9f7e-e73a685bf379",
+      "dominant_share": 0.762
+    },
+    {
+      "file": "Stuart913_Price929_a56f7570-fa42-cebe-bded-330118a4268c.json",
+      "encounters": 7,
+      "distinct_orgs": 2,
+      "dominant_org": "67cade01-dcfe-37b7-8e2c-b712d9e6fbba",
+      "dominant_share": 0.571
+    },
+    {
+      "file": "Talitha643_Bergnaum523_23c94034-f050-04d5-c5a3-2d42bf3ccc7f.json",
+      "encounters": 12,
+      "distinct_orgs": 3,
+      "dominant_org": "3d5fbf38-c781-3e04-8c7e-5a402611b7d4",
+      "dominant_share": 0.833
+    },
+    {
+      "file": "Tamie596_Herzog843_7512bbb4-b22b-0979-6edc-389e16607ac7.json",
+      "encounters": 11,
+      "distinct_orgs": 2,
+      "dominant_org": "aad05540-c9cb-3805-b3c4-f9b9d9b42b2e",
+      "dominant_share": 0.818
+    },
+    {
+      "file": "Tanner110_Mitchell808_a2fb233f-60e0-b477-cd38-af3923f792a3.json",
+      "encounters": 25,
+      "distinct_orgs": 5,
+      "dominant_org": "18b1bb7e-2f93-3253-a7ae-d19c13ffeaa1",
+      "dominant_share": 0.52
+    },
+    {
+      "file": "Tennille443_Denna536_D'Amore443_e74367bd-7385-97dc-2c7f-251b4cd9fe29.json",
+      "encounters": 35,
+      "distinct_orgs": 5,
+      "dominant_org": "18061fd5-fda8-3e2d-87f0-0f3c87211bcc",
+      "dominant_share": 0.543
+    },
+    {
+      "file": "Teri144_Hilpert278_6275db11-d13f-3576-ca29-c3f6247ac2dc.json",
+      "encounters": 13,
+      "distinct_orgs": 3,
+      "dominant_org": "67d2f85b-ddc7-3ed0-b90b-6fa5b7b8358a",
+      "dominant_share": 0.462
+    },
+    {
+      "file": "Tristan353_Reichel38_d3cb6736-0991-40ed-a220-7c714aba4c37.json",
+      "encounters": 17,
+      "distinct_orgs": 3,
+      "dominant_org": "92d919ab-8380-3fda-a5f1-838e69b819c1",
+      "dominant_share": 0.588
+    },
+    {
+      "file": "Wallace647_Effertz744_5e688e99-61b3-5c88-3f60-21df8aaced27.json",
+      "encounters": 10,
+      "distinct_orgs": 2,
+      "dominant_org": "dd3307db-114c-3f11-be44-a9eef6bb3fc5",
+      "dominant_share": 0.6
+    },
+    {
+      "file": "Wayne846_McLaughlin530_f32a088b-988b-d7d5-008b-89ea4ed1fc48.json",
+      "encounters": 11,
+      "distinct_orgs": 2,
+      "dominant_org": "c7542447-e06e-32cb-b6db-243c23a0dbc2",
+      "dominant_share": 0.545
+    },
+    {
+      "file": "Wilfredo622_Fritsch593_aee7bbe1-0c45-c028-1e62-1f4cdb30c273.json",
+      "encounters": 11,
+      "distinct_orgs": 3,
+      "dominant_org": "328f813e-4de8-3ec2-a113-43f3ddfb0b2a",
+      "dominant_share": 0.545
+    },
+    {
+      "file": "Xavier983_VonRueden376_c66e4f6a-5dd7-04e6-a6c2-b9f4122446d2.json",
+      "encounters": 68,
+      "distinct_orgs": 5,
+      "dominant_org": "497f39dd-280e-3d58-af5b-c5e3a3a09b10",
+      "dominant_share": 0.485
+    },
+    {
+      "file": "Yuk263_Hoppe518_50b95daa-11fb-fb1d-f3aa-70e2d777e5ba.json",
+      "encounters": 38,
+      "distinct_orgs": 3,
+      "dominant_org": "125eccb3-d003-34ea-9bd8-360dff059782",
+      "dominant_share": 0.816
+    },
+    {
+      "file": "Zina602_Joyce806_Hackett68_13bbd9ac-5c42-f173-5411-4e30e7da9e8d.json",
+      "encounters": 40,
+      "distinct_orgs": 3,
+      "dominant_org": "b9e35b8a-9831-32d8-a6dc-d7a546c126b0",
+      "dominant_share": 0.675
+    }
+  ]
+}

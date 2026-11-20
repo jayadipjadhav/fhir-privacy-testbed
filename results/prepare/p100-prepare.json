@@ -1,0 +1,53 @@
+{
+  "dataset": "p100",
+  "input_set_sha256": "f1a78baf215bb695b1e30f71c60b482d5507ee12d3c0e9c2bc901074bfd2f7ba",
+  "output_set_sha256": "a0ef294d493fb820e98a2eff3dd7c839e1a9a0ed57f8cee30af4eb50b837dfab",
+  "output_dir": "data/prepared/p100/fhir",
+  "decisions": [
+    "D-DATA-6",
+    "D-DATA-7",
+    "D-DATA-8",
+    "D-DATA-9"
+  ],
+  "organisations": {
+    "systems": {
+      "urn:fhirbench:org:system-a": 14,
+      "urn:fhirbench:org:system-b": 17,
+      "urn:fhirbench:org:system-c": 20,
+      "urn:fhirbench:org:system-d": 30,
+      "urn:fhirbench:org:system-e": 19
+    },
+    "providers_dominant_for_some_patient": 76,
+    "patients_with_tied_dominant_provider": 5,
+    "salt": "fhirbench-org-v1"
+  },
+  "labels": {
+    "observations_total": 20038,
+    "observations_labelled": 934,
+    "labelled_share": 0.0466,
+    "by_sensitivity_code": {
+      "MH": 665,
+      "SUD": 269
+    },
+    "by_system": {
+      "urn:fhirbench:org:system-a": 75,
+      "urn:fhirbench:org:system-b": 103,
+      "urn:fhirbench:org:system-c": 154,
+      "urn:fhirbench:org:system-d": 340,
+      "urn:fhirbench:org:system-e": 262
+    },
+    "patients_with_any_labelled": 87
+  },
+  "optout": {
+    "share": 0.05,
+    "salt": "fhirbench-optout-v1",
+    "patients": 5,
+    "by_system": {
+      "urn:fhirbench:org:system-a": 0,
+      "urn:fhirbench:org:system-b": 2,
+      "urn:fhirbench:org:system-c": 1,
+      "urn:fhirbench:org:system-d": 2,
+      "urn:fhirbench:org:system-e": 0
+    }
+  }
+}

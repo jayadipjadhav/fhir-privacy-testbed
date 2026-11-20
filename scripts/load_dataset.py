@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Load one Synthea dataset into the HAPI FHIR server currently attached to that dataset's volume.
 
-    python3 scripts/load_dataset.py p100 [--workers 4] [--src data/synthea/p100/fhir]
+    python3 scripts/load_dataset.py p100 [--workers 4] [--src data/prepared/p100/fhir]
+
+Loads the PREPARED bundles by default (scripts/prepare_dataset.py, D-DATA-7): organisations, sensitivity
+labels and opt-out Consents added. --src data/synthea/<ds>/fhir loads raw Synthea output instead.
 
 Order (Synthea wiki "FHIR-Transaction-Bundles"): hospitalInformation*.json, then
 practitionerInformation*.json (both BATCH bundles, sequential), then patient TRANSACTION bundles in
@@ -29,7 +32,7 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PG = "fhirbench-postgres-1"
-COUNT_TYPES = ["Patient", "Observation", "Encounter", "Organization", "Practitioner", "Location"]
+COUNT_TYPES = ["Patient", "Observation", "Encounter", "Organization", "Practitioner", "Location", "Consent"]
 N_BY_DS = {"p100": 100, "p1000": 1000, "p5000": 5000}
 
 
@@ -94,7 +97,9 @@ def main():
                          "phase timings (recovered from a load log whose post-load step failed)")
     a = ap.parse_args()
 
-    src = pathlib.Path(a.src) if a.src else ROOT / "data/synthea" / a.dataset / "fhir"
+    src = pathlib.Path(a.src) if a.src else ROOT / "data/prepared" / a.dataset / "fhir"
+    if not src.is_dir():
+        sys.exit(f"{src} not found: run scripts/prepare_dataset.py {a.dataset} first (D-DATA-7)")
     files = sorted(src.glob("*.json"))
     hospital = [p for p in files if p.name.startswith("hospitalInformation")]
     practitioner = [p for p in files if p.name.startswith("practitionerInformation")]

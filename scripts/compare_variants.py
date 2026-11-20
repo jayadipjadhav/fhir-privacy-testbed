@@ -17,6 +17,8 @@ import sys
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from hostctx import results_dir  # noqa: E402
 V0 = "http://127.0.0.1:18080/fhir"
 V1 = "http://127.0.0.1:18081/fhir"
 BASES = ["http://localhost:8080/fhir", "http://hapi:8080/fhir", "http://127.0.0.1:18080/fhir",
@@ -71,8 +73,7 @@ def main():
                 diffs.append((path, "content differs after normalisation"))
     result = {"dataset": a.dataset, "patients": len(sample), "requests_compared": checked,
               "observations_compared": obs_compared, "differences": len(diffs), "details": diffs[:20]}
-    out = ROOT / "results/smoke" / f"{a.dataset}-compare-v0-v1.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
+    out = results_dir("smoke") / f"{a.dataset}-compare-v0-v1.json"
     out.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({k: v for k, v in result.items() if k != "details"}), "->", out.relative_to(ROOT))
     for d in diffs[:10]:

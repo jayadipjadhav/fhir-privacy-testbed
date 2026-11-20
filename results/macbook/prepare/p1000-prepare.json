@@ -52,5 +52,6 @@
       "urn:fhirbench:org:system-d": 12,
       "urn:fhirbench:org:system-e": 12
     }
-  }
+  },
+  "output_matches_reference": true
 }

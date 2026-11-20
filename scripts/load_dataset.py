@@ -14,8 +14,8 @@ Failed bundles are NOT retried (a retried transaction could duplicate resources)
 Safety: refuses to run if the running Postgres container is not on fhirbench_pg_<dataset>, or if the
 server already contains Patients.
 
-Outputs: results/load/<dataset>-load.json, results/load/<dataset>-bundles.csv,
-         one row appended to results/load/summary.csv. Stdlib only (D-LOAD-1).
+Outputs: results/<host>/load/<dataset>-load.json, results/<host>/load/<dataset>-bundles.csv,
+         one row appended to results/<host>/load/summary.csv. Stdlib only (D-LOAD-1, D-HOST-2).
 """
 import argparse
 import concurrent.futures as cf
@@ -31,6 +31,8 @@ import urllib.error
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from hostctx import results_dir  # noqa: E402
 PG = "fhirbench-postgres-1"
 COUNT_TYPES = ["Patient", "Observation", "Encounter", "Organization", "Practitioner", "Location", "Consent"]
 N_BY_DS = {"p100": 100, "p1000": 1000, "p5000": 5000}
@@ -115,8 +117,7 @@ def main():
         sys.exit(f"ABORT: server already holds {existing} Patients (load into a fresh volume only)")
 
     stem = a.dataset + (f"-{a.tag}" if a.tag else "")
-    out_dir = ROOT / "results/load"
-    out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir = results_dir("load")
     rows, lock = [], threading.Lock()
     started = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     print(f"== load {a.dataset}: {len(hospital)} hospital, {len(practitioner)} practitioner, "

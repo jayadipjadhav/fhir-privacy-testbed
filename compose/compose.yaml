@@ -2,6 +2,8 @@
 #   V0: postgres + hapi (+ keycloak for token issuance only)
 #   V1: V0 + gateway (profile "gateway", ACCESS_CHECKER=permissive, RUN_MODE=DEV)
 #   Later: V2 = gateway image with inline-checker plugin; V3/V4 add profile "opa"; V5 overrides HAPI_IMAGE.
+# CPU pinning, memory, heaps and Postgres sizing come from the host profile compose/hosts/<host>.env, and
+# GC logs go to results/<host>/gc (D-HOST-2). scripts/host.sh supplies both.
 # Use scripts/stack.sh rather than calling docker compose directly (it selects the dataset volume,
 # variant env file and start order). Design choices are numbered in docs/DECISIONS.md.
 #
@@ -18,7 +20,10 @@ x-logging: &logging
 services:
   postgres:
     image: ${POSTGRES_IMAGE}
-    command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf"]
+    command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf",
+              "-c", "shared_buffers=${PG_SHARED_BUFFERS}", "-c", "effective_cache_size=${PG_EFFECTIVE_CACHE_SIZE}",
+              "-c", "max_worker_processes=${PG_MAX_WORKER_PROCESSES}", "-c", "max_parallel_workers=${PG_MAX_PARALLEL_WORKERS}",
+              "-c", "max_parallel_maintenance_workers=${PG_MAX_PARALLEL_MAINTENANCE_WORKERS}"]
     environment:
       POSTGRES_USER: hapi
       POSTGRES_PASSWORD: hapi
@@ -26,11 +31,11 @@ services:
     volumes:
       - pg_${DATASET:?DATASET must be set}:/var/lib/postgresql/data
       - ./postgres/postgresql.conf:/etc/postgresql/postgresql.conf:ro
-    shm_size: 1g   # parallel VACUUM needs a DSM segment >= maintenance_work_mem (256MB); 256m failed on p5000 (D-PG-4)
+    shm_size: ${SHM_POSTGRES}   # parallel VACUUM needs a DSM segment >= maintenance_work_mem (256MB); 256m failed on p5000 (D-PG-4)
     cpuset: "${CPUSET_POSTGRES}"
-    cpus: 3
-    mem_limit: 4g
-    memswap_limit: 4g
+    cpus: ${CPUS_POSTGRES}
+    mem_limit: ${MEM_POSTGRES}
+    memswap_limit: ${MEM_POSTGRES}
     ports: ["127.0.0.1:${POSTGRES_PORT}:5432"]
     logging: *logging
 
@@ -42,15 +47,15 @@ services:
     command: ["--spring.config.location=file:///configs/application.yaml"]
     environment:
       JAVA_TOOL_OPTIONS: >-
-        -Xms4g -Xmx4g -XX:+AlwaysPreTouch -XX:+UseG1GC
+        -Xms${HEAP_HAPI} -Xmx${HEAP_HAPI} -XX:+AlwaysPreTouch -XX:+UseG1GC
         -Xlog:gc*,safepoint:file=/gclogs/hapi-gc-%t.log:time,uptime,level,tags:filecount=10,filesize=50m
     volumes:
       - ./hapi/application.yaml:/configs/application.yaml:ro
-      - ../results/gc:/gclogs
+      - ../results/${HOST_ID:?HOST_ID must be set (scripts/host.sh)}/gc:/gclogs
     cpuset: "${CPUSET_HAPI}"
-    cpus: 4
-    mem_limit: 6g
-    memswap_limit: 6g
+    cpus: ${CPUS_HAPI}
+    mem_limit: ${MEM_HAPI}
+    memswap_limit: ${MEM_HAPI}
     ports: ["127.0.0.1:${HAPI_PORT}:8080"]
     logging: *logging
 
@@ -66,9 +71,9 @@ services:
     volumes:
       - ./keycloak/realm-fhirbench.json:/opt/keycloak/data/import/realm-fhirbench.json:ro
     cpuset: "${CPUSET_SYSTEM}"
-    cpus: 1
-    mem_limit: 1536m
-    memswap_limit: 1536m
+    cpus: ${CPUS_SYSTEM}
+    mem_limit: ${MEM_KEYCLOAK}
+    memswap_limit: ${MEM_KEYCLOAK}
     ports: ["127.0.0.1:${KEYCLOAK_PORT}:8080"]
     logging: *logging
 
@@ -91,16 +96,16 @@ services:
       ALLOWED_QUERIES_FILE: ""
       AUDIT_EVENT_ACTIONS_CONFIG: ""          # audit off: it would write AuditEvents into HAPI (D-GW-4)
       JAVA_TOOL_OPTIONS: >-
-        -Xms1g -Xmx1g -XX:+AlwaysPreTouch -XX:+UseG1GC
+        -Xms${HEAP_GATEWAY} -Xmx${HEAP_GATEWAY} -XX:+AlwaysPreTouch -XX:+UseG1GC
         -Xlog:gc*,safepoint:file=/gclogs/gateway-gc-%t.log:time,uptime,level,tags:filecount=10,filesize=50m
         -Dlogging.level.com.google.fhir.gateway=WARN
     volumes:
-      - ../results/gc:/gclogs
+      - ../results/${HOST_ID:?HOST_ID must be set (scripts/host.sh)}/gc:/gclogs
     depends_on: [hapi, keycloak]
     cpuset: "${CPUSET_GATEWAY}"
-    cpus: 2
-    mem_limit: 2g
-    memswap_limit: 2g
+    cpus: ${CPUS_GATEWAY}
+    mem_limit: ${MEM_GATEWAY}
+    memswap_limit: ${MEM_GATEWAY}
     ports: ["127.0.0.1:${GATEWAY_PORT}:8080"]
     logging: *logging
 
@@ -111,12 +116,12 @@ services:
     volumes:
       - ../k6:/k6:ro
       - ../data:/data:ro
-      - ../results:/results
+      - ../results/${HOST_ID:?HOST_ID must be set (scripts/host.sh)}:/results
     working_dir: /k6
     cpuset: "${CPUSET_K6}"
-    cpus: 2
-    mem_limit: 1g
-    memswap_limit: 1g
+    cpus: ${CPUS_K6}
+    mem_limit: ${MEM_K6}
+    memswap_limit: ${MEM_K6}
     logging: *logging
 
   synthea:

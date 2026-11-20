@@ -58,23 +58,26 @@ variants run the same workload on the same pinned stack.
 
 ## Quick start
 
-Requirements: Docker Desktop (VM set to 24 GB or more), Python 3, `jq`.
+Requirements: Docker (Docker Desktop on macOS, Docker Engine on Linux), Python 3.9+, `jq`, `git`, `curl`.
+The testbed runs on several machines, each with its own host profile; see [`docs/HOSTS.md`](docs/HOSTS.md).
 
 ```bash
-scripts/stack.sh volumes                 # one external volume per dataset
-scripts/generate_synthea.sh p100         # place data/tools/synthea-with-dependencies-v4.0.0.jar first
-scripts/stack.sh up v0 p100
-python3 scripts/load_dataset.py p100     # timed load: results/load/
+echo macbook > .host                     # this machine's profile: compose/hosts/<name>.env (once per machine)
+scripts/setup_host.sh                    # Synthea jar, volumes, pinned images, gateway build; readiness report
+scripts/build_dataset.sh p100            # generate -> prepare -> load -> verify -> back up (also p1000, p5000)
 scripts/run_smoke.sh p100                # V0 and V1 smoke tests plus data-equivalence check
 ```
 
 ## Layout
 
 ```
-compose/   compose.yaml, pinned .env, variant env files, HAPI/Postgres/Keycloak/Synthea config, gateway Dockerfile
+compose/   compose.yaml, pinned .env, host profiles (hosts/), variant env files, HAPI/Postgres/Keycloak/Synthea config,
+           reference dataset checksums, gateway Dockerfile
+cloud/     bootstrap for a bare-metal Linux cloud host
 scripts/   stack control, data generation/loading, tokens, smoke test, analysis
 k6/        load scripts (seeded request sequence)
 data/      generated data, tokens, backups (gitignored)
-results/   load timings, smoke results, host-state records
-docs/      DECISIONS.md, VALIDITY.md, DEMO.md
+results/   one folder per host (results/<host>/): host-state records, load timings, preprocessing, smoke results;
+           results/analysis/ holds host-independent dataset analyses
+docs/      DECISIONS.md, VALIDITY.md, HOSTS.md, DEMO.md
 ```

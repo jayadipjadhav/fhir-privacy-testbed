@@ -11,7 +11,7 @@ on any mismatch.
 Outputs:
   data/policy/<ds>/patient-org.json   {"dataset", "patients": {"<server id>": "<org URI>"}}
   data/policy/<ds>/optout.json        {"dataset", "patient_ids": ["<server id>", ...]}
-  results/prepare/<ds>-policy-export.json   counts, checks and sha256 of both files
+  results/<host>/prepare/<ds>-policy-export.json   counts, checks and sha256 of both files
 Stdlib only.
 """
 import argparse
@@ -26,6 +26,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from prepare_dataset import (CONFIDENTIALITY, N_BY_DS, ORG_ID_SYSTEM, SYNTHEA_ID,  # noqa: E402
                              SYSTEM_LETTERS, system_uri)
+from hostctx import results_dir  # noqa: E402
 
 BASE = "http://127.0.0.1:18080/fhir"
 
@@ -54,7 +55,7 @@ def main():
     a = ap.parse_args()
     ds = a.dataset
     expected = json.loads((ROOT / "data/prepared" / ds / "expected.json").read_text())["patients"]
-    manifest = json.loads((ROOT / "results/prepare" / f"{ds}-prepare.json").read_text())
+    manifest = json.loads((results_dir("prepare") / f"{ds}-prepare.json").read_text())
     problems = []
 
     # health systems: server id -> URI
@@ -113,7 +114,7 @@ def main():
         "patients_per_system": {u: sum(v == u for v in patient_org.values()) for u in map(system_uri, SYSTEM_LETTERS)},
         "files_sha256": sha, "problems": problems,
     }
-    dest = ROOT / "results/prepare" / f"{ds}-policy-export.json"
+    dest = results_dir("prepare") / f"{ds}-policy-export.json"
     dest.write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps({k: v for k, v in summary.items() if k != "problems"}, indent=2))
     for p in problems[:20]:

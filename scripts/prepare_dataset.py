@@ -3,8 +3,9 @@
 
     python3 -I scripts/prepare_dataset.py p100      # data/synthea/p100/fhir -> data/prepared/p100/fhir
 
-Reads the generated bundles (refuses unless their set checksum equals the one recorded at generation) and
-writes modified copies; the originals are never changed. Three additions:
+Reads the generated bundles (refuses unless their set checksum equals the reference in
+compose/synthea/reference-checksums.json, D-HOST-5) and writes modified copies; the originals are never changed.
+The output checksum is compared with the reference too, so every host loads byte-identical data. Three additions:
 
   1. Organisations (D-DATA-6): five health-system Organizations in an extra batch bundle
      (hospitalInformation_fhirbench_systems.json, loaded in the hospital phase). Each Synthea provider is
@@ -21,7 +22,7 @@ Outputs:
   data/prepared/<ds>/fhir/*.json     bundles to load (same file names, plus the systems bundle)
   data/prepared/<ds>/expected.json   per patient (Synthea id): system, opted_out, labelled Observations;
                                      export_policy_data.py checks the loaded server against it
-  results/prepare/<ds>-prepare.json  parameters, counts and checksums (evidence for the thesis)
+  results/<host>/prepare/<ds>-prepare.json  parameters, counts and checksums (evidence for the thesis)
 Stdlib only. Deterministic: same input -> byte-identical output (checksum recorded).
 """
 import argparse
@@ -35,6 +36,7 @@ from collections import Counter
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from bundle_stats import checksum_line, is_reference_bundle, set_sha256  # noqa: E402
+from hostctx import reference, results_dir  # noqa: E402
 
 N_BY_DS = {"p100": 100, "p1000": 1000, "p5000": 5000}
 SYNTHEA_ID = "https://github.com/synthetichealth/synthea"
@@ -153,7 +155,7 @@ def main():
         sys.exit(f"expected {n_expected} patient bundles in {src}, found {len(patient_files)}")
 
     # -- pass 1: verify the input is the recorded generation output; find each patient's dominant provider
-    gen = json.loads((ROOT / "results/load" / f"{ds}-generate.json").read_text())
+    ref = reference()[ds]
     sha_lines, patients = [], {}
     for p in files:
         raw = p.read_bytes()
@@ -173,8 +175,9 @@ def main():
                             "tie": sum(v == top for v in enc.values()) > 1,
                             "system": system_of_provider(dominant)}
     input_sha = set_sha256(sha_lines)
-    if input_sha != gen["set_sha256"]:
-        sys.exit(f"ABORT: input set_sha256 {input_sha} != recorded {gen['set_sha256']} (results/load/{ds}-generate.json)")
+    if input_sha != ref["generated_set_sha256"]:
+        sys.exit(f"ABORT: input set_sha256 {input_sha} != reference {ref['generated_set_sha256']} "
+                 "(compose/synthea/reference-checksums.json)")
 
     ranked = sorted(patients.values(), key=lambda x: (salted_hash(OPTOUT_SALT, x["synthea_id"]), x["synthea_id"]))
     n_optout = round(OPTOUT_SHARE * n_expected)
@@ -252,10 +255,13 @@ def main():
                           for k in SYSTEM_LETTERS},
         },
     }
-    dest = ROOT / "results/prepare" / f"{ds}-prepare.json"
-    dest.parent.mkdir(parents=True, exist_ok=True)
+    manifest["output_matches_reference"] = manifest["output_set_sha256"] == ref.get("prepared_set_sha256")
+    dest = results_dir("prepare") / f"{ds}-prepare.json"
     dest.write_text(json.dumps(manifest, indent=2) + "\n")
     print(json.dumps(manifest, indent=2))
+    if not manifest["output_matches_reference"]:
+        sys.exit(f"FAIL: output set_sha256 differs from the reference {ref.get('prepared_set_sha256')}: this host would "
+                 "load different data than the others (output kept for inspection)")
     print(f"-> {out.relative_to(ROOT)}  ({len(files) + 1} files)  manifest {dest.relative_to(ROOT)}")
 
 

@@ -1,0 +1,18 @@
+{
+  "_about": "Dataset checksums every host must reproduce (D-HOST-5). generated = Synthea output set (scripts/bundle_stats.py set_sha256); prepared = scripts/prepare_dataset.py output_set_sha256. Recorded on the MacBook: generation 2026-10-22, preprocessing 2026-11-19.",
+  "p100": {
+    "patients": 100,
+    "generated_set_sha256": "f1a78baf215bb695b1e30f71c60b482d5507ee12d3c0e9c2bc901074bfd2f7ba",
+    "prepared_set_sha256": "a0ef294d493fb820e98a2eff3dd7c839e1a9a0ed57f8cee30af4eb50b837dfab"
+  },
+  "p1000": {
+    "patients": 1000,
+    "generated_set_sha256": "d090bf160c3bb34fc27d9d71826078b0d04d008f8fb6a10ffdd89e3966235473",
+    "prepared_set_sha256": "a049df81cf56db6b3603a120d4eff9a5665170e094c0a67b6183b3e6a2550ade"
+  },
+  "p5000": {
+    "patients": 5000,
+    "generated_set_sha256": "dc227bed137576125d27440b4d55c5b8c1b0674f6bf9287239c54e88d0977e28",
+    "prepared_set_sha256": "91f75e7486a0622642f202e0b2fe01944c8f77b5cdd85d1b81080dbf8451ce9c"
+  }
+}

@@ -1,6 +1,7 @@
 # Generated / large / local
+.host
 data/
-results/gc/
+results/*/gc/
 results/**/raw/
 __pycache__/
 *.pyc

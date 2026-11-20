@@ -8,7 +8,7 @@
 #   scripts/demo.sh results  # step 5: smoke results V0 vs V1, data equivalence, load times
 #   scripts/demo.sh stop     # after the meeting (dataset volumes are kept)
 set -euo pipefail
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+source "$(dirname "${BASH_SOURCE[0]}")/host.sh"   # ROOT, RESULTS_REL (D-HOST-2)
 cd "$ROOT"
 H=$'\033[1;36m'; N=$'\033[0m'
 say() { echo; echo "${H}== $*${N}"; }
@@ -37,23 +37,23 @@ case "${1:-}" in
     say "All test users (allowed and to-be-denied cases for later variants)"
     jq -r '.users | to_entries[] | "  \(.key): role=\(.value.claims.realm_roles[0]) purpose=\(.value.claims.purpose_of_use[0])"' data/tokens/tokens.json ;;
   k6)
-    out="results/smoke/demo-$(date +%Y%m%dT%H%M%S)"; mkdir -p "$out"
+    stamp="demo-$(date +%Y%m%dT%H%M%S)"; mkdir -p "$RESULTS_REL/smoke/$stamp"
     say "k6: 1 virtual user, 30 s, Observation search by patient, through the gateway (V1)"
-    scripts/stack.sh compose v1 p100 run --rm --no-deps k6 run --quiet \
+    scripts/stack.sh compose v1 p100 run --rm --no-deps k6 run --quiet --no-usage-report \
       -e VARIANT=v1 -e TARGET_BASE=http://gateway:8080/fhir -e DATASET=p100 \
-      -e WORKLOAD=obs-search -e OUT_DIR="/$out" /k6/smoke.js 2>&1 | grep -E "^v1 " ;;
+      -e WORKLOAD=obs-search -e OUT_DIR="/results/smoke/$stamp" /k6/smoke.js 2>&1 | grep -E "^v1 " ;;
   results)
-    s=$(ls -d results/smoke/2026*-p100 | tail -1)
+    s=$(ls -d "$RESULTS_REL"/smoke/2026*-p100 | tail -1)
     say "Smoke test, 1 user x 30 s per cell ($s)"
     printf "  %-8s %-14s %9s %10s %10s %7s\n" variant workload requests median p95 errors
     for f in "$s"/v0-patient-read "$s"/v1-patient-read "$s"/v0-obs-search "$s"/v1-obs-search; do
       jq -r '"  \(.variant|.[0:8]|ascii_upcase)       \(.workload)\t\(.requests)\t\(.latency_ms.med) ms\t\(.latency_ms["p(95)"]) ms\t\(.failed_rate)"' "$f-summary.json"
     done | column -t -s $'\t'
     say "Do V0 and V1 return the same data?"
-    jq -r '"  \(.requests_compared) requests, \(.observations_compared) Observations compared -> \(.differences) differences"' results/smoke/p100-compare-v0-v1.json
+    jq -r '"  \(.requests_compared) requests, \(.observations_compared) Observations compared -> \(.differences) differences"' "$RESULTS_REL/smoke/p100-compare-v0-v1.json"
     say "Dataset load times (Synthea, one Postgres volume per dataset)"
     awk -F, 'NR==1{printf "  %-8s %10s %9s %13s %10s\n","dataset","load","patients","observations","db size";next}
-      {printf "  %-8s %9.1fs %9s %13s %8.1f GB\n",$2,$5,$8,$9,$11/1e9}' results/load/summary.csv ;;
+      {printf "  %-8s %9.1fs %9s %13s %8.1f GB\n",$2,$5,$8,$9,$11/1e9}' "$RESULTS_REL/load/summary.csv" ;;
   stop)
     scripts/stack.sh down ;;
   *) sed -n '2,9p' "$0"; exit 2 ;;

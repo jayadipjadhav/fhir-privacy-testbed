@@ -7,18 +7,11 @@
 #   stack.sh status                  show containers, pinning and limits
 #   stack.sh compose <variant> <dataset> <args...>   raw docker compose passthrough
 # Start order and readiness polling replace Docker healthchecks (D-HYG-4).
+# The host profile (compose/hosts/<host>.env) is chosen by .host or $FHIRBENCH_HOST (scripts/host.sh).
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+source "$(dirname "${BASH_SOURCE[0]}")/host.sh"   # ROOT, HOST_ID, RESULTS, env, dc() (D-HOST-2)
 DATASETS=(p100 p1000 p5000)
-set -a; source "$ROOT/compose/.env"; set +a
-
-dc() {  # dc <variant> <dataset> <compose args...>
-  local variant=$1 dataset=$2; shift 2
-  DATASET="$dataset" docker compose \
-    --env-file "$ROOT/compose/.env" --env-file "$ROOT/compose/variants/${variant}.env" \
-    -f "$ROOT/compose/compose.yaml" "$@"
-}
 
 check_args() {
   [[ -f "$ROOT/compose/variants/$1.env" ]] || { echo "unknown variant: $1" >&2; exit 2; }
@@ -59,8 +52,8 @@ cmd_volumes() {
 cmd_up() {
   local variant=$1 dataset=$2
   check_args "$variant" "$dataset"
-  mkdir -p "$ROOT/results/gc"
-  echo "== stack up: variant=$variant dataset=$dataset"
+  mkdir -p "$RESULTS/gc"
+  echo "== stack up: host=$HOST_ID variant=$variant dataset=$dataset"
   # Measured services always start fresh (containers restarted between runs, scope.md §4).
   dc "$variant" "$dataset" --profile gateway rm -sf gateway hapi postgres >/dev/null 2>&1 || true
   dc "$variant" "$dataset" up -d postgres;  wait_pg
@@ -72,7 +65,7 @@ cmd_up() {
     dc "$variant" "$dataset" up -d --no-deps gateway
     wait_http gateway "http://127.0.0.1:${GATEWAY_PORT}/fhir/metadata" 180
   fi
-  echo "== up: $variant / $dataset"
+  echo "== up: $variant / $dataset on $HOST_ID"
 }
 
 cmd_down() {

@@ -8,6 +8,9 @@
 # compose/.env and the host profile exported; function dc <variant> <dataset> <compose args...>.
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# Commands run over SSH get a minimal PATH (macOS sshd: /usr/bin:/bin:/usr/sbin:/sbin, without Docker in
+# /usr/local/bin). Append the standard locations so scripts behave the same in a terminal, over SSH, and on Linux.
+export PATH="$PATH:/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 HOST_ID="${FHIRBENCH_HOST:-$(cat "$ROOT/.host" 2>/dev/null || true)}"
 HOST_ID="${HOST_ID//[[:space:]]/}"
 if [[ -z "$HOST_ID" ]]; then

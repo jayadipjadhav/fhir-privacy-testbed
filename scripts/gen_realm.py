@@ -7,27 +7,35 @@ Token claims follow IHE IUA rev 2.5 (JWT IUA extension), nested under `extension
   subject_organization_id string (URI)
 Realm roles are also emitted in the standard `realm_access.roles` claim.
 
-Organisation values are PROVISIONAL until the p100 organisation analysis (plan: decision point after
-p100); only `subject_organization_id` will change. Re-run this script after editing USERS.
-Decision references: docs/DECISIONS.md D-KC-*.
+Users (D-KC-8, D-KC-9): one clinician (TREAT) and one researcher (HRESCH) per health system of D-DATA-6, plus the
+deny-path users, who belong to system A. `subject_organization_id` is the system's identifier URI, taken from
+prepare_dataset.py (single source of truth), so enforcers compare the claim with the patient's organisation directly.
+Re-run this script after editing USERS. Decision references: docs/DECISIONS.md D-KC-*.
 """
 import json
 import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from prepare_dataset import SYSTEM_LETTERS, system_uri  # noqa: E402
 
 REALM = "fhirbench"
 CLIENT_ID = "fhirbench-k6"
 ROLE_SYSTEM = "urn:fhirbench:role"                       # local code system (D-KC-5)
 POU_SYSTEM = "http://terminology.hl7.org/CodeSystem/v3-ActReason"
-ORG_PROVISIONAL_A = "urn:fhirbench:org:provisional-A"
-ORG_PROVISIONAL_R = "urn:fhirbench:org:provisional-research"
+ORG_DENY_PATH = system_uri("A")
 
 # username, realm role, purpose-of-use code, organisation, which base rule it exercises
 USERS = [
-    ("clinician1",      "clinician",    "TREAT",  ORG_PROVISIONAL_A, "allow (R7)"),
-    ("researcher1",     "researcher",   "HRESCH", ORG_PROVISIONAL_R, "allow + redact (R9/R10)"),
-    ("clinician-hresch", "clinician",   "HRESCH", ORG_PROVISIONAL_A, "deny: purpose/role mismatch (R4)"),
-    ("clinician-hmarkt", "clinician",   "HMARKT", ORG_PROVISIONAL_A, "deny: purpose not TREAT/HRESCH (R3)"),
-    ("receptionist1",   "receptionist", "TREAT",  ORG_PROVISIONAL_A, "deny: role not clinician/researcher (R2)"),
+    (f"clinician-{x.lower()}", "clinician", "TREAT", system_uri(x),
+     "allow (R7) for own-organisation patients; deny (R8) for others") for x in SYSTEM_LETTERS
+] + [
+    (f"researcher-{x.lower()}", "researcher", "HRESCH", system_uri(x), "allow + redact (R9/R10)")
+    for x in SYSTEM_LETTERS
+] + [
+    ("clinician-hresch", "clinician",    "HRESCH", ORG_DENY_PATH, "deny: purpose/role mismatch (R4)"),
+    ("clinician-hmarkt", "clinician",    "HMARKT", ORG_DENY_PATH, "deny: purpose not TREAT/HRESCH (R3)"),
+    ("receptionist1",    "receptionist", "TREAT",  ORG_DENY_PATH, "deny: role not clinician/researcher (R2)"),
 ]
 PASSWORD = "fhirbench-test"   # test-only credential, documented in DECISIONS (D-KC-3)
 

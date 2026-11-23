@@ -12,7 +12,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/host.sh"   # ROOT, RESULTS_REL (D-HOST-2)
 cd "$ROOT"
 H=$'\033[1;36m'; N=$'\033[0m'
 say() { echo; echo "${H}== $*${N}"; }
-token() { jq -r '.users.clinician1.access_token' data/tokens/tokens.json; }
+token() { jq -r '.users["clinician-a"].access_token' data/tokens/tokens.json; }
 PID=1989
 
 case "${1:-}" in
@@ -32,8 +32,8 @@ case "${1:-}" in
     say "V1: through the gateway, with a Keycloak token"
     curl -s -H "Authorization: Bearer $(token)" http://127.0.0.1:18081/fhir/Patient/$PID | jq '{resourceType, id, name: .name[0]}' ;;
   token)
-    say "Claims in clinician1's access token (IHE IUA format; purpose of use = HL7 v3-ActReason)"
-    jq '.users.clinician1 | {issuer: .claims.iss, roles: .claims.realm_roles, ihe_iua: .iua_extension}' data/tokens/tokens.json
+    say "Claims in clinician-a's access token (IHE IUA format; purpose of use = HL7 v3-ActReason)"
+    jq '.users["clinician-a"] | {issuer: .claims.iss, roles: .claims.realm_roles, ihe_iua: .iua_extension}' data/tokens/tokens.json
     say "All test users (allowed and to-be-denied cases for later variants)"
     jq -r '.users | to_entries[] | "  \(.key): role=\(.value.claims.realm_roles[0]) purpose=\(.value.claims.purpose_of_use[0])"' data/tokens/tokens.json ;;
   k6)

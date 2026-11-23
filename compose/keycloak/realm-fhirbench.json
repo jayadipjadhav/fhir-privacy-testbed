@@ -20,11 +20,11 @@
   },
   "users": [
     {
-      "username": "clinician1",
+      "username": "clinician-a",
       "enabled": true,
       "emailVerified": true,
-      "email": "clinician1@fhirbench.test",
-      "firstName": "clinician1",
+      "email": "clinician-a@fhirbench.test",
+      "firstName": "clinician-a",
       "lastName": "Test",
       "credentials": [
         {
@@ -44,16 +44,132 @@
           "[{\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActReason\", \"code\": \"TREAT\"}]"
         ],
         "iua_subject_organization_id": [
-          "urn:fhirbench:org:provisional-A"
+          "urn:fhirbench:org:system-a"
         ]
       }
     },
     {
-      "username": "researcher1",
+      "username": "clinician-b",
       "enabled": true,
       "emailVerified": true,
-      "email": "researcher1@fhirbench.test",
-      "firstName": "researcher1",
+      "email": "clinician-b@fhirbench.test",
+      "firstName": "clinician-b",
+      "lastName": "Test",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "fhirbench-test",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "clinician"
+      ],
+      "attributes": {
+        "iua_subject_role": [
+          "[{\"system\": \"urn:fhirbench:role\", \"code\": \"clinician\"}]"
+        ],
+        "iua_purpose_of_use": [
+          "[{\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActReason\", \"code\": \"TREAT\"}]"
+        ],
+        "iua_subject_organization_id": [
+          "urn:fhirbench:org:system-b"
+        ]
+      }
+    },
+    {
+      "username": "clinician-c",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "clinician-c@fhirbench.test",
+      "firstName": "clinician-c",
+      "lastName": "Test",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "fhirbench-test",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "clinician"
+      ],
+      "attributes": {
+        "iua_subject_role": [
+          "[{\"system\": \"urn:fhirbench:role\", \"code\": \"clinician\"}]"
+        ],
+        "iua_purpose_of_use": [
+          "[{\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActReason\", \"code\": \"TREAT\"}]"
+        ],
+        "iua_subject_organization_id": [
+          "urn:fhirbench:org:system-c"
+        ]
+      }
+    },
+    {
+      "username": "clinician-d",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "clinician-d@fhirbench.test",
+      "firstName": "clinician-d",
+      "lastName": "Test",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "fhirbench-test",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "clinician"
+      ],
+      "attributes": {
+        "iua_subject_role": [
+          "[{\"system\": \"urn:fhirbench:role\", \"code\": \"clinician\"}]"
+        ],
+        "iua_purpose_of_use": [
+          "[{\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActReason\", \"code\": \"TREAT\"}]"
+        ],
+        "iua_subject_organization_id": [
+          "urn:fhirbench:org:system-d"
+        ]
+      }
+    },
+    {
+      "username": "clinician-e",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "clinician-e@fhirbench.test",
+      "firstName": "clinician-e",
+      "lastName": "Test",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "fhirbench-test",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "clinician"
+      ],
+      "attributes": {
+        "iua_subject_role": [
+          "[{\"system\": \"urn:fhirbench:role\", \"code\": \"clinician\"}]"
+        ],
+        "iua_purpose_of_use": [
+          "[{\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActReason\", \"code\": \"TREAT\"}]"
+        ],
+        "iua_subject_organization_id": [
+          "urn:fhirbench:org:system-e"
+        ]
+      }
+    },
+    {
+      "username": "researcher-a",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "researcher-a@fhirbench.test",
+      "firstName": "researcher-a",
       "lastName": "Test",
       "credentials": [
         {
@@ -73,7 +189,123 @@
           "[{\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActReason\", \"code\": \"HRESCH\"}]"
         ],
         "iua_subject_organization_id": [
-          "urn:fhirbench:org:provisional-research"
+          "urn:fhirbench:org:system-a"
+        ]
+      }
+    },
+    {
+      "username": "researcher-b",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "researcher-b@fhirbench.test",
+      "firstName": "researcher-b",
+      "lastName": "Test",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "fhirbench-test",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "researcher"
+      ],
+      "attributes": {
+        "iua_subject_role": [
+          "[{\"system\": \"urn:fhirbench:role\", \"code\": \"researcher\"}]"
+        ],
+        "iua_purpose_of_use": [
+          "[{\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActReason\", \"code\": \"HRESCH\"}]"
+        ],
+        "iua_subject_organization_id": [
+          "urn:fhirbench:org:system-b"
+        ]
+      }
+    },
+    {
+      "username": "researcher-c",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "researcher-c@fhirbench.test",
+      "firstName": "researcher-c",
+      "lastName": "Test",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "fhirbench-test",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "researcher"
+      ],
+      "attributes": {
+        "iua_subject_role": [
+          "[{\"system\": \"urn:fhirbench:role\", \"code\": \"researcher\"}]"
+        ],
+        "iua_purpose_of_use": [
+          "[{\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActReason\", \"code\": \"HRESCH\"}]"
+        ],
+        "iua_subject_organization_id": [
+          "urn:fhirbench:org:system-c"
+        ]
+      }
+    },
+    {
+      "username": "researcher-d",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "researcher-d@fhirbench.test",
+      "firstName": "researcher-d",
+      "lastName": "Test",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "fhirbench-test",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "researcher"
+      ],
+      "attributes": {
+        "iua_subject_role": [
+          "[{\"system\": \"urn:fhirbench:role\", \"code\": \"researcher\"}]"
+        ],
+        "iua_purpose_of_use": [
+          "[{\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActReason\", \"code\": \"HRESCH\"}]"
+        ],
+        "iua_subject_organization_id": [
+          "urn:fhirbench:org:system-d"
+        ]
+      }
+    },
+    {
+      "username": "researcher-e",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "researcher-e@fhirbench.test",
+      "firstName": "researcher-e",
+      "lastName": "Test",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "fhirbench-test",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "researcher"
+      ],
+      "attributes": {
+        "iua_subject_role": [
+          "[{\"system\": \"urn:fhirbench:role\", \"code\": \"researcher\"}]"
+        ],
+        "iua_purpose_of_use": [
+          "[{\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActReason\", \"code\": \"HRESCH\"}]"
+        ],
+        "iua_subject_organization_id": [
+          "urn:fhirbench:org:system-e"
         ]
       }
     },
@@ -102,7 +334,7 @@
           "[{\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActReason\", \"code\": \"HRESCH\"}]"
         ],
         "iua_subject_organization_id": [
-          "urn:fhirbench:org:provisional-A"
+          "urn:fhirbench:org:system-a"
         ]
       }
     },
@@ -131,7 +363,7 @@
           "[{\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActReason\", \"code\": \"HMARKT\"}]"
         ],
         "iua_subject_organization_id": [
-          "urn:fhirbench:org:provisional-A"
+          "urn:fhirbench:org:system-a"
         ]
       }
     },
@@ -160,7 +392,7 @@
           "[{\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActReason\", \"code\": \"TREAT\"}]"
         ],
         "iua_subject_organization_id": [
-          "urn:fhirbench:org:provisional-A"
+          "urn:fhirbench:org:system-a"
         ]
       }
     }

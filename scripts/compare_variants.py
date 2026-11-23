@@ -51,7 +51,7 @@ def main():
     ap.add_argument("--seed", type=int, default=42)
     a = ap.parse_args()
     ids = json.loads((ROOT / "data/ids" / f"{a.dataset}.json").read_text())["patient_ids"]
-    token = json.loads((ROOT / "data/tokens/tokens.json").read_text())["users"]["clinician1"]["access_token"]
+    token = json.loads((ROOT / "data/tokens/tokens.json").read_text())["users"]["clinician-a"]["access_token"]
     sample = random.Random(a.seed).sample(ids, min(a.n, len(ids)))
 
     checked, diffs, obs_compared = 0, [], 0

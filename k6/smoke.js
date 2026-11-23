@@ -12,7 +12,7 @@ const BASE = __ENV.TARGET_BASE;
 const WORKLOAD = __ENV.WORKLOAD;
 const DATASET = __ENV.DATASET || "p100";
 const SEED = parseInt(__ENV.SEED || "42", 10);
-const USER = __ENV.TOKEN_USER || "clinician1";
+const USER = __ENV.TOKEN_USER || "clinician-a";
 const OBS_COUNT = 20; // = HAPI default page size
 
 const ids = new SharedArray("ids", () => JSON.parse(open(`/data/ids/${DATASET}.json`)).patient_ids);

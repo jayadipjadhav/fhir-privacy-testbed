@@ -1,0 +1,72 @@
+{
+  "dataset": "p1000",
+  "tag": "",
+  "post_only_recovered_timings": false,
+  "started_utc": "2026-11-22T23:41:34+00:00",
+  "workers": 4,
+  "volume": "fhirbench_pg_p1000",
+  "bundles": {
+    "hospital": 2,
+    "practitioner": 1,
+    "patient": 1000
+  },
+  "failed_bundles": 0,
+  "failed_files": [],
+  "seconds": {
+    "hospital": 3.41,
+    "practitioner": 2.33,
+    "patients": 240.3,
+    "load_total": 246.04,
+    "vacuum_analyze": 5.37
+  },
+  "entries_loaded": 577189,
+  "entries_per_second": 2345.9,
+  "patient_bundle_seconds": {
+    "mean": 0.946,
+    "max": 20.792
+  },
+  "counts_fhir": {
+    "Patient": 1000,
+    "Observation": 218620,
+    "Encounter": 31368,
+    "Organization": 783,
+    "Practitioner": 778,
+    "Location": 779,
+    "Consent": 50
+  },
+  "counts_sql_hfj_resource": {
+    "AllergyIntolerance": 1178,
+    "CarePlan": 2279,
+    "CareTeam": 2279,
+    "Claim": 51644,
+    "Condition": 20551,
+    "Consent": 50,
+    "Device": 1038,
+    "DiagnosticReport": 56112,
+    "DocumentReference": 31368,
+    "Encounter": 31368,
+    "ExplanationOfBenefit": 51644,
+    "ImagingStudy": 916,
+    "Immunization": 8054,
+    "Location": 779,
+    "Medication": 5665,
+    "MedicationAdministration": 5665,
+    "MedicationRequest": 20276,
+    "Observation": 218620,
+    "Organization": 783,
+    "Patient": 1000,
+    "Practitioner": 778,
+    "PractitionerRole": 778,
+    "Procedure": 58348,
+    "Provenance": 1000,
+    "SupplyDelivery": 5016
+  },
+  "db_size_bytes": 5646859287,
+  "db_size_pretty": "5385 MB",
+  "pgdata_volume_kb": 9732408,
+  "projection_patient_phase_seconds": {
+    "p1000": 240.0,
+    "p5000": 1202.0
+  },
+  "patient_count_matches_N": true
+}

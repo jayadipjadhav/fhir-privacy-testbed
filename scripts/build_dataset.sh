@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Generate and prepare (if needed), load, export policy data, and back up one dataset into its own volume.
+# Generate and prepare (if needed), load, export policy data, back up, and compact WAL for one dataset in its own volume.
 #   build_dataset.sh <p100|p1000|p5000> [workers]
 #   PRUNE=1 build_dataset.sh ...   low-disk hosts (Mac mini, D-HOST-3): delete data/synthea/<ds> once the prepared
 #                                  copy matches the reference checksum, and data/prepared/<ds> once the load is
@@ -22,6 +22,7 @@ mkdir -p "$ROOT/data/backups"
 t0=$SECONDS
 docker exec fhirbench-postgres-1 pg_dump -U hapi -d hapi -Fc > "$ROOT/data/backups/$ds.dump"
 echo "backup data/backups/$ds.dump ($(du -h "$ROOT/data/backups/$ds.dump" | cut -f1)) in $((SECONDS - t0))s"
+"$ROOT/scripts/compact_wal.sh"   # D-PG-5: same pg_wal size on every host after the load
 if [[ "${PRUNE:-0}" == 1 ]]; then
   rm -rf "$ROOT/data/prepared/$ds"; echo "pruned data/prepared/$ds (loaded, verified and backed up)"
 fi

@@ -1,0 +1,57 @@
+{
+  "dataset": "p1000",
+  "input_set_sha256": "2f348cc52691c722788accff5d3dfcadcd8bffb6b05fc263a48c7bd261b1f81e",
+  "output_set_sha256": "13715610f6fb9b0d3f88a9d0cbbc6d59c021b7c02100c483bfa75707ecc0ce6d",
+  "output_dir": "data/prepared/p1000/fhir",
+  "decisions": [
+    "D-DATA-6",
+    "D-DATA-7",
+    "D-DATA-8",
+    "D-DATA-9"
+  ],
+  "organisations": {
+    "systems": {
+      "urn:fhirbench:org:system-a": 167,
+      "urn:fhirbench:org:system-b": 185,
+      "urn:fhirbench:org:system-c": 193,
+      "urn:fhirbench:org:system-d": 206,
+      "urn:fhirbench:org:system-e": 249
+    },
+    "providers_dominant_for_some_patient": 292,
+    "patients_with_tied_dominant_provider": 55,
+    "salt": "fhirbench-org-v1"
+  },
+  "labels": {
+    "observations_total": 218620,
+    "observations_labelled": 8993,
+    "labelled_share": 0.0411,
+    "by_sensitivity_code": {
+      "HIV": 41,
+      "MH": 6269,
+      "SDV": 13,
+      "SEX": 13,
+      "SUD": 2657
+    },
+    "by_system": {
+      "urn:fhirbench:org:system-a": 1374,
+      "urn:fhirbench:org:system-b": 1702,
+      "urn:fhirbench:org:system-c": 2095,
+      "urn:fhirbench:org:system-d": 1704,
+      "urn:fhirbench:org:system-e": 2118
+    },
+    "patients_with_any_labelled": 852
+  },
+  "optout": {
+    "share": 0.05,
+    "salt": "fhirbench-optout-v1",
+    "patients": 50,
+    "by_system": {
+      "urn:fhirbench:org:system-a": 7,
+      "urn:fhirbench:org:system-b": 13,
+      "urn:fhirbench:org:system-c": 6,
+      "urn:fhirbench:org:system-d": 12,
+      "urn:fhirbench:org:system-e": 12
+    }
+  },
+  "output_matches_reference": false
+}

@@ -1,0 +1,196 @@
+ Image fhirbench/fhir-gateway:0.5.0-54721bc Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.01kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.67kB done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 1.3s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 0B / 13.93MB 0.2s
+#4 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 2.10MB / 13.93MB 0.3s
+#4 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 4.19MB / 13.93MB 0.5s
+#4 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 6.29MB / 13.93MB 0.6s
+#4 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 9.44MB / 13.93MB 0.8s
+#4 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 13.93MB / 13.93MB 0.9s
+#4 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 13.93MB / 13.93MB 0.9s done
+#4 extracting sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 0.1s done
+#4 DONE 1.0s
+
+#5 [internal] load metadata for docker.io/library/maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+#5 ...
+
+#6 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.12.1_1-jre@sha256:227118764cccd3c3294617061aaa93a08309c63a395eefa83e6b35032992ea99
+#6 DONE 0.6s
+
+#5 [internal] load metadata for docker.io/library/maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+#5 DONE 1.2s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [build 2/4] ADD https://github.com/ohs-foundation/fhir-gateway.git#54721bcd57b9c9af7f2e1c794db16d48cae306b8 /app
+#8 DONE 0.0s
+
+#9 [build 1/4] FROM docker.io/library/maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+#9 resolve docker.io/library/maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584 done
+#9 sha256:cb363c1a2bf016b80abe354556d8268b7a76e230c351298583fe565151a9dba5 154B / 154B 0.1s done
+#9 sha256:dac6aecb37808d403d4b1e4d19b10c8ccee401090b1efc24deb011a8d03c44a7 354B / 354B 0.2s done
+#9 sha256:cf3094dd75567816198836b597eb5e0dea4cf60f563b05d2549bd320dadcce68 0B / 846B 0.2s
+#9 sha256:bb3a0f99eabbef528bcd55d33f472db68a355cc4699888416b5ad348b1e8d0fb 0B / 9.36MB 0.2s
+#9 sha256:cf3094dd75567816198836b597eb5e0dea4cf60f563b05d2549bd320dadcce68 846B / 846B 0.3s done
+#9 sha256:b515ec74f4e67d84fb09e8575081a3fe2e1de2312f5c87498fd30650e7a46321 0B / 25.00MB 0.2s
+#9 sha256:ee61ff9b7b5ffa4feae5a7dec779ad7c13c3a448c9d04659e811b70a0560dcc8 2.46kB / 2.46kB 0.2s done
+#9 sha256:fa6832a42b4266fc0d62819d3060c02b875ce1b0ad32eac13fc9fbcfd295871d 159B / 159B 0.1s done
+#9 sha256:11c0c2c7dc0d4190ed78e1982856d25230397c871d01fae24f5f4940bf8ea567 0B / 144.66MB 0.2s
+#9 sha256:bb3a0f99eabbef528bcd55d33f472db68a355cc4699888416b5ad348b1e8d0fb 2.10MB / 9.36MB 0.6s
+#9 sha256:edd6ec6656abdc3161b9d6adbeb466bed802f2d67481b41fc307601fae98f8b2 0B / 24.15MB 0.2s
+#9 sha256:bb3a0f99eabbef528bcd55d33f472db68a355cc4699888416b5ad348b1e8d0fb 4.19MB / 9.36MB 0.8s
+#9 ...
+
+#8 [build 2/4] ADD https://github.com/ohs-foundation/fhir-gateway.git#54721bcd57b9c9af7f2e1c794db16d48cae306b8 /app
+#8 0.016 Initialized empty Git repository in /var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/197/fs/
+#8 0.018 fatal: Not a valid object name 54721bcd57b9c9af7f2e1c794db16d48cae306b8^{commit}
+#8 0.938 From https://github.com/ohs-foundation/fhir-gateway
+#8 0.938  * branch            54721bcd57b9c9af7f2e1c794db16d48cae306b8 -> FETCH_HEAD
+#8 0.938  * [new tag]         0.1.1      -> 0.1.1
+#8 0.938  * [new tag]         0.2.0      -> 0.2.0
+#8 0.938  * [new tag]         0.3.0      -> 0.3.0
+#8 0.938  * [new tag]         0.3.1      -> 0.3.1
+#8 0.938  * [new tag]         0.3.2      -> 0.3.2
+#8 0.938  * [new tag]         0.4.0      -> 0.4.0
+#8 0.938  * [new tag]         0.5.0      -> 0.5.0
+#8 0.939 54721bcd57b9c9af7f2e1c794db16d48cae306b8
+#8 DONE 1.0s
+
+#9 [build 1/4] FROM docker.io/library/maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+#9 sha256:bb3a0f99eabbef528bcd55d33f472db68a355cc4699888416b5ad348b1e8d0fb 5.24MB / 9.36MB 0.9s
+#9 sha256:bb3a0f99eabbef528bcd55d33f472db68a355cc4699888416b5ad348b1e8d0fb 9.36MB / 9.36MB 1.1s done
+#9 sha256:b515ec74f4e67d84fb09e8575081a3fe2e1de2312f5c87498fd30650e7a46321 2.10MB / 25.00MB 0.9s
+#9 ...
+
+#10 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre@sha256:227118764cccd3c3294617061aaa93a08309c63a395eefa83e6b35032992ea99
+#10 resolve docker.io/library/eclipse-temurin:21.0.12.1_1-jre@sha256:227118764cccd3c3294617061aaa93a08309c63a395eefa83e6b35032992ea99 done
+#10 extracting sha256:00dbf11534ae4abda99e035d0e681f5254da63d2f778eaed69f1e5f6be9a6092 0.5s done
+#10 extracting sha256:e8eae6888566fa953bb1c57088f997a22020e240963959b195cbe865109eabd9 done
+#10 extracting sha256:9bed5c298c55f553d0726079848b37a5cbc56f764d150ff5ce1ccbb27a9bcdc4 0.2s done
+#10 extracting sha256:bf42c0e7af495d6d31fb1776a3649af76e4f58fd4fb715fabfe9d2cc766d4036 0.4s done
+#10 extracting sha256:73d7511213b9d9634c253ef8cdd6d8de0844cd87150b05370fcf648f29f8ad30 done
+#10 extracting sha256:5b345474eca76b320f9140446aa0d3a2b9c2f11928bda8408423754292f48f1f done
+#10 DONE 1.2s
+
+#9 [build 1/4] FROM docker.io/library/maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+#9 sha256:8a38824eedc553ba80cf1eb7df278a003340f7409fd4b9002bce07db8840a9a2 0B / 28.94MB 0.2s
+#9 sha256:b515ec74f4e67d84fb09e8575081a3fe2e1de2312f5c87498fd30650e7a46321 4.19MB / 25.00MB 1.4s
+#9 sha256:8a38824eedc553ba80cf1eb7df278a003340f7409fd4b9002bce07db8840a9a2 3.15MB / 28.94MB 0.5s
+#9 sha256:8a38824eedc553ba80cf1eb7df278a003340f7409fd4b9002bce07db8840a9a2 5.24MB / 28.94MB 0.6s
+#9 sha256:8a38824eedc553ba80cf1eb7df278a003340f7409fd4b9002bce07db8840a9a2 7.34MB / 28.94MB 0.8s
+#9 sha256:b515ec74f4e67d84fb09e8575081a3fe2e1de2312f5c87498fd30650e7a46321 6.29MB / 25.00MB 1.8s
+#9 sha256:edd6ec6656abdc3161b9d6adbeb466bed802f2d67481b41fc307601fae98f8b2 2.10MB / 24.15MB 1.5s
+#9 sha256:8a38824eedc553ba80cf1eb7df278a003340f7409fd4b9002bce07db8840a9a2 9.44MB / 28.94MB 0.9s
+#9 sha256:8a38824eedc553ba80cf1eb7df278a003340f7409fd4b9002bce07db8840a9a2 12.58MB / 28.94MB 1.2s
+#9 sha256:b515ec74f4e67d84fb09e8575081a3fe2e1de2312f5c87498fd30650e7a46321 8.39MB / 25.00MB 2.3s
+#9 sha256:8a38824eedc553ba80cf1eb7df278a003340f7409fd4b9002bce07db8840a9a2 14.68MB / 28.94MB 1.4s
+#9 sha256:8a38824eedc553ba80cf1eb7df278a003340f7409fd4b9002bce07db8840a9a2 16.78MB / 28.94MB 1.5s
+#9 sha256:8a38824eedc553ba80cf1eb7df278a003340f7409fd4b9002bce07db8840a9a2 18.87MB / 28.94MB 1.7s
+#9 sha256:b515ec74f4e67d84fb09e8575081a3fe2e1de2312f5c87498fd30650e7a46321 10.49MB / 25.00MB 2.7s
+#9 sha256:8a38824eedc553ba80cf1eb7df278a003340f7409fd4b9002bce07db8840a9a2 20.97MB / 28.94MB 1.8s
+#9 sha256:8a38824eedc553ba80cf1eb7df278a003340f7409fd4b9002bce07db8840a9a2 23.07MB / 28.94MB 2.0s
+#9 sha256:b515ec74f4e67d84fb09e8575081a3fe2e1de2312f5c87498fd30650e7a46321 12.58MB / 25.00MB 3.0s
+#9 sha256:edd6ec6656abdc3161b9d6adbeb466bed802f2d67481b41fc307601fae98f8b2 4.19MB / 24.15MB 2.7s
+#9 sha256:8a38824eedc553ba80cf1eb7df278a003340f7409fd4b9002bce07db8840a9a2 25.17MB / 28.94MB 2.1s
+#9 sha256:8a38824eedc553ba80cf1eb7df278a003340f7409fd4b9002bce07db8840a9a2 28.94MB / 28.94MB 2.4s done
+#9 sha256:b515ec74f4e67d84fb09e8575081a3fe2e1de2312f5c87498fd30650e7a46321 14.68MB / 25.00MB 3.5s
+#9 extracting sha256:8a38824eedc553ba80cf1eb7df278a003340f7409fd4b9002bce07db8840a9a2
+#9 sha256:b515ec74f4e67d84fb09e8575081a3fe2e1de2312f5c87498fd30650e7a46321 16.78MB / 25.00MB 3.6s
+#9 sha256:edd6ec6656abdc3161b9d6adbeb466bed802f2d67481b41fc307601fae98f8b2 6.29MB / 24.15MB 3.3s
+#9 sha256:b515ec74f4e67d84fb09e8575081a3fe2e1de2312f5c87498fd30650e7a46321 18.87MB / 25.00MB 3.8s
+#9 extracting sha256:8a38824eedc553ba80cf1eb7df278a003340f7409fd4b9002bce07db8840a9a2 0.4s done
+#9 sha256:11c0c2c7dc0d4190ed78e1982856d25230397c871d01fae24f5f4940bf8ea567 7.34MB / 144.66MB 3.6s
+#9 sha256:b515ec74f4e67d84fb09e8575081a3fe2e1de2312f5c87498fd30650e7a46321 20.97MB / 25.00MB 3.9s
+#9 sha256:b515ec74f4e67d84fb09e8575081a3fe2e1de2312f5c87498fd30650e7a46321 25.00MB / 25.00MB 4.2s done
+#9 sha256:edd6ec6656abdc3161b9d6adbeb466bed802f2d67481b41fc307601fae98f8b2 8.39MB / 24.15MB 3.8s
+#9 sha256:edd6ec6656abdc3161b9d6adbeb466bed802f2d67481b41fc307601fae98f8b2 11.53MB / 24.15MB 4.1s
+#9 sha256:11c0c2c7dc0d4190ed78e1982856d25230397c871d01fae24f5f4940bf8ea567 15.73MB / 144.66MB 4.5s
+#9 sha256:edd6ec6656abdc3161b9d6adbeb466bed802f2d67481b41fc307601fae98f8b2 13.63MB / 24.15MB 4.4s
+#9 sha256:edd6ec6656abdc3161b9d6adbeb466bed802f2d67481b41fc307601fae98f8b2 15.73MB / 24.15MB 4.5s
+#9 sha256:edd6ec6656abdc3161b9d6adbeb466bed802f2d67481b41fc307601fae98f8b2 17.83MB / 24.15MB 4.7s
+#9 sha256:edd6ec6656abdc3161b9d6adbeb466bed802f2d67481b41fc307601fae98f8b2 19.92MB / 24.15MB 5.0s
+#9 sha256:11c0c2c7dc0d4190ed78e1982856d25230397c871d01fae24f5f4940bf8ea567 23.07MB / 144.66MB 5.3s
+#9 sha256:edd6ec6656abdc3161b9d6adbeb466bed802f2d67481b41fc307601fae98f8b2 24.15MB / 24.15MB 5.3s done
+#9 extracting sha256:edd6ec6656abdc3161b9d6adbeb466bed802f2d67481b41fc307601fae98f8b2
+#9 extracting sha256:edd6ec6656abdc3161b9d6adbeb466bed802f2d67481b41fc307601fae98f8b2 0.3s done
+#9 sha256:11c0c2c7dc0d4190ed78e1982856d25230397c871d01fae24f5f4940bf8ea567 31.46MB / 144.66MB 5.7s
+#9 sha256:11c0c2c7dc0d4190ed78e1982856d25230397c871d01fae24f5f4940bf8ea567 40.89MB / 144.66MB 6.2s
+#9 sha256:11c0c2c7dc0d4190ed78e1982856d25230397c871d01fae24f5f4940bf8ea567 49.28MB / 144.66MB 6.5s
+#9 sha256:11c0c2c7dc0d4190ed78e1982856d25230397c871d01fae24f5f4940bf8ea567 56.62MB / 144.66MB 6.8s
+#9 sha256:11c0c2c7dc0d4190ed78e1982856d25230397c871d01fae24f5f4940bf8ea567 65.01MB / 144.66MB 7.1s
+#9 sha256:11c0c2c7dc0d4190ed78e1982856d25230397c871d01fae24f5f4940bf8ea567 73.40MB / 144.66MB 7.4s
+#9 sha256:11c0c2c7dc0d4190ed78e1982856d25230397c871d01fae24f5f4940bf8ea567 81.79MB / 144.66MB 7.7s
+#9 sha256:11c0c2c7dc0d4190ed78e1982856d25230397c871d01fae24f5f4940bf8ea567 90.18MB / 144.66MB 8.0s
+#9 sha256:11c0c2c7dc0d4190ed78e1982856d25230397c871d01fae24f5f4940bf8ea567 97.52MB / 144.66MB 8.3s
+#9 sha256:11c0c2c7dc0d4190ed78e1982856d25230397c871d01fae24f5f4940bf8ea567 106.95MB / 144.66MB 8.6s
+#9 sha256:11c0c2c7dc0d4190ed78e1982856d25230397c871d01fae24f5f4940bf8ea567 115.34MB / 144.66MB 8.9s
+#9 sha256:11c0c2c7dc0d4190ed78e1982856d25230397c871d01fae24f5f4940bf8ea567 122.68MB / 144.66MB 9.2s
+#9 sha256:11c0c2c7dc0d4190ed78e1982856d25230397c871d01fae24f5f4940bf8ea567 131.07MB / 144.66MB 9.5s
+#9 sha256:11c0c2c7dc0d4190ed78e1982856d25230397c871d01fae24f5f4940bf8ea567 142.61MB / 144.66MB 9.9s
+#9 sha256:11c0c2c7dc0d4190ed78e1982856d25230397c871d01fae24f5f4940bf8ea567 144.66MB / 144.66MB 10.0s done
+#9 extracting sha256:11c0c2c7dc0d4190ed78e1982856d25230397c871d01fae24f5f4940bf8ea567
+#9 extracting sha256:11c0c2c7dc0d4190ed78e1982856d25230397c871d01fae24f5f4940bf8ea567 0.8s done
+#9 DONE 11.3s
+
+#9 [build 1/4] FROM docker.io/library/maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+#9 extracting sha256:fa6832a42b4266fc0d62819d3060c02b875ce1b0ad32eac13fc9fbcfd295871d done
+#9 extracting sha256:ee61ff9b7b5ffa4feae5a7dec779ad7c13c3a448c9d04659e811b70a0560dcc8 done
+#9 extracting sha256:b515ec74f4e67d84fb09e8575081a3fe2e1de2312f5c87498fd30650e7a46321
+#9 extracting sha256:b515ec74f4e67d84fb09e8575081a3fe2e1de2312f5c87498fd30650e7a46321 0.3s done
+#9 DONE 11.6s
+
+#9 [build 1/4] FROM docker.io/library/maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+#9 extracting sha256:bb3a0f99eabbef528bcd55d33f472db68a355cc4699888416b5ad348b1e8d0fb 0.0s done
+#9 extracting sha256:cf3094dd75567816198836b597eb5e0dea4cf60f563b05d2549bd320dadcce68 done
+#9 extracting sha256:dac6aecb37808d403d4b1e4d19b10c8ccee401090b1efc24deb011a8d03c44a7 done
+#9 extracting sha256:cb363c1a2bf016b80abe354556d8268b7a76e230c351298583fe565151a9dba5 done
+#9 DONE 11.6s
+
+#11 [build 2/4] ADD https://github.com/ohs-foundation/fhir-gateway.git#54721bcd57b9c9af7f2e1c794db16d48cae306b8 /app
+#11 DONE 0.4s
+
+#12 [build 3/4] WORKDIR /app
+#12 DONE 0.0s
+
+#13 [build 4/4] RUN --mount=type=cache,target=/root/.m2     mvn --batch-mode -q package -pl exec -am       -DskipTests -Dspotless.check.skip=true -Dspotless.apply.skip=true       -Dlicense.skip=true -Djacoco.skip=true  && ls -l exec/target/fhir-gateway-exec.jar  && sha256sum exec/target/fhir-gateway-exec.jar > /fhir-gateway-exec.jar.sha256
+#13 58.94 -rw-r--r-- 1 root root 250663715 Nov 22 22:04 exec/target/fhir-gateway-exec.jar
+#13 DONE 59.2s
+
+#14 [stage-1 2/4] COPY --from=build /app/exec/target/fhir-gateway-exec.jar /opt/gateway/fhir-gateway-exec.jar
+#14 DONE 0.1s
+
+#15 [stage-1 3/4] COPY --from=build /fhir-gateway-exec.jar.sha256 /opt/gateway/
+#15 DONE 0.0s
+
+#16 [stage-1 4/4] RUN useradd --system --uid 10001 gateway
+#16 0.064 useradd warning: gateway's uid 10001 is greater than SYS_UID_MAX 999
+#16 DONE 0.1s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 3.0s done
+#17 exporting manifest sha256:e4603cd90dd4a810df2a4c10a5a2fd3f03bbd5acc8544c25b2e103ae9c9d83bf done
+#17 exporting config sha256:8a7a3639324bf6ea5f90e215e5436d395b9020d5754aea2781b991af08cda552 done
+#17 exporting attestation manifest sha256:6760bcee6a2209e5514c6608e0c034dd9aa5a11d34f40c5ed1ee18d7d44cb7e4 done
+#17 exporting manifest list sha256:144c40cdb84179bade3f173ebcf9d36543b92bb5ae16eec8537bc9bef6e1847f done
+#17 naming to docker.io/fhirbench/fhir-gateway:0.5.0-54721bc done
+#17 unpacking to docker.io/fhirbench/fhir-gateway:0.5.0-54721bc
+#17 unpacking to docker.io/fhirbench/fhir-gateway:0.5.0-54721bc 0.7s done
+#17 DONE 3.7s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+ Image fhirbench/fhir-gateway:0.5.0-54721bc Built 

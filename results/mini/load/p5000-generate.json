@@ -1,0 +1,56 @@
+{
+  "dataset": "p5000",
+  "subdir": "p5000",
+  "N": "5000",
+  "seed": "42",
+  "clinician_seed": "42",
+  "reference_date": "20260101",
+  "end_date": "20260101",
+  "synthea": "v4.0.0",
+  "jar_sha256": "ed43c20ad40ba5c3bc724503a5af032715fe3c491620b766148e7c2361e6ecc1",
+  "generate_seconds": 362.4,
+  "files": 5002,
+  "reference_bundles": [
+    "hospitalInformation1767225600000.json",
+    "practitionerInformation1767225600000.json"
+  ],
+  "patient_bundles": 5000,
+  "bytes_total": 9673954305,
+  "resources_total": 3251982,
+  "resource_types": {
+    "AllergyIntolerance": 5151,
+    "CarePlan": 11639,
+    "CareTeam": 11639,
+    "Claim": 291779,
+    "Condition": 109633,
+    "Device": 6018,
+    "DiagnosticReport": 313072,
+    "DocumentReference": 172799,
+    "Encounter": 172799,
+    "ExplanationOfBenefit": 291779,
+    "ImagingStudy": 5136,
+    "Immunization": 40717,
+    "Location": 1034,
+    "Medication": 37820,
+    "MedicationAdministration": 37820,
+    "MedicationRequest": 118980,
+    "Observation": 1258174,
+    "Organization": 1033,
+    "Patient": 5000,
+    "Practitioner": 1033,
+    "PractitionerRole": 1033,
+    "Procedure": 323758,
+    "Provenance": 5000,
+    "SupplyDelivery": 29136
+  },
+  "observations_per_patient": {
+    "min": 10,
+    "median": 85.0,
+    "mean": 251.6,
+    "max": 8377
+  },
+  "set_sha256": "679fd9b206748277522a562bfaf11ce34c2b30a82219263ced2663ad04873f86",
+  "metadata_files_excluded": [
+    "2026_11_22T22_50_49Z_5000_Massachusetts_ddfed2a9_0ee9_4235_8709_cf374ddb8295.json"
+  ]
+}

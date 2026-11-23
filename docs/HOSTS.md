@@ -42,14 +42,26 @@ data), loads it, checks every patient's organisation and opt-out in the server, 
 
 The original host; its October setup is the `macbook` profile, unchanged.
 - **Docker Desktop: turn off automatic updates** (Settings > Software updates). It updated itself from 4.95.0 to
-  4.99.0 between October and November. `compose/.env` now expects 4.99.0 / Engine 29.9.3.
+  4.99.0 between October and November. `compose/.env` now expects
+  4.100.0 / Engine 29.9.3 (D-HOST-6): update the MacBook to 4.100.0, then turn updates off.
 - Before a batch: on mains power, other containers stopped, other apps closed. `host_check.sh` warns about each.
   To stop every non-testbed container:
   `docker ps --format '{{.Names}}' | grep -v '^fhirbench-' | xargs -r docker stop`
 
+**Regenerating after the end-date pin (2026-11-22, D-DATA-1).** The MacBook's October datasets were generated before
+the end date was pinned and are superseded. On the MacBook, after updating Docker Desktop to 4.100.0:
+```bash
+git pull && scripts/stack.sh down
+rm -rf data/synthea data/prepared data/backups        # old October data; all of it regenerates
+for d in p100 p1000 p5000; do docker volume rm fhirbench_pg_$d; done
+scripts/setup_host.sh                                 # recreates the volumes; expect READY
+for d in p100 p1000 p5000; do scripts/build_dataset.sh $d || break; done
+```
+Every build must print `OK: <ds> matches the reference checksum` and end with a backup line.
+
 ## Mac mini (`mini`)
 
-1. **Docker Desktop 4.99.0** (same as the MacBook; older versions are linked from Docker's release notes). Settings:
+1. **Docker Desktop 4.100.0** (D-HOST-6; older versions are linked from Docker's release notes). Settings:
    - Resources: CPUs **10**, Memory **16 GB**, Swap minimum, Virtual disk limit **≥ 80 GB**.
    - Software updates: **automatic updates off**.
 2. **macOS:** System Settings > Energy: prevent automatic sleep, wake for network access off. Spotlight > Search
@@ -114,8 +126,8 @@ Fill in when each host is set up (raw evidence in `results/<host>/env/`).
 
 | Check | macbook | mini | cloud |
 |---|---|---|---|
-| Datasets match reference checksums | generated yes (Oct); prepared yes (Nov) | | |
-| Docker version as expected | 4.99.0 / 29.9.3 (auto-updated; now off?) | | |
+| Datasets match reference checksums | old October data, superseded (D-DATA-1); regenerate | reference recorded here 2026-11-22 (pinned end date) | |
+| Docker version as expected | 4.99.0 / 29.9.3 (auto-updated; to update to 4.100.0) | 4.100.0 / 29.9.3, kernel 7.0.14 (2026-11-22) | |
 | CPU pinning enforced (`cpuset.cpus.effective`) | yes (Oct, VALIDITY.md) | | |
 | Swap off in containers (`memory.swap.max`=0) | yes (Oct) | | |
 | Frequency governor fixed | not possible (T1) | not possible (T1) | |

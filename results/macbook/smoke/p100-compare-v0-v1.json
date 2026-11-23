@@ -2,7 +2,7 @@
   "dataset": "p100",
   "patients": 20,
   "requests_compared": 40,
-  "observations_compared": 400,
+  "observations_compared": 393,
   "differences": 0,
   "details": []
 }

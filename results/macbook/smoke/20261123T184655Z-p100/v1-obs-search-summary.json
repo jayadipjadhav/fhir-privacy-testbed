@@ -1,0 +1,22 @@
+{
+  "variant": "v1",
+  "workload": "obs-search",
+  "dataset": "p100",
+  "seed": 42,
+  "user": "clinician-a",
+  "base": "http://gateway:8080/fhir",
+  "requests": 3237,
+  "rps": 107.9,
+  "failed_rate": 0,
+  "checks_rate": 1,
+  "latency_ms": {
+    "p(99)": 17.78,
+    "max": 147.07,
+    "avg": 8.85,
+    "min": 5.35,
+    "med": 8.43,
+    "p(90)": 11.04,
+    "p(95)": 12.47
+  },
+  "thresholds_ok": true
+}

@@ -1,0 +1,1678 @@
+{
+ "variant": "v2",
+ "dataset": "p100",
+ "policy": "10-low",
+ "patients": {
+  "own:a": "3196",
+  "own:b": "3619",
+  "own:c": "3926",
+  "own:d": "1987",
+  "own:e": "1986",
+  "optout": "27547",
+  "labelled": "10449"
+ },
+ "requests": 184,
+ "failures": 0,
+ "by_expected": {
+  "401": 2,
+  "allow": 140,
+  "deny": 42
+ },
+ "filtered_requests": 0,
+ "results": [
+  {
+   "user": "clinician-a",
+   "patient": "own:a",
+   "request": "Patient/3196",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-a",
+   "patient": "own:a",
+   "request": "Observation?patient=3196&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-a",
+   "patient": "own:b",
+   "request": "Patient/3619",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-a",
+   "patient": "own:b",
+   "request": "Observation?patient=3619&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-a",
+   "patient": "own:c",
+   "request": "Patient/3926",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-a",
+   "patient": "own:c",
+   "request": "Observation?patient=3926&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-a",
+   "patient": "own:d",
+   "request": "Patient/1987",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-a",
+   "patient": "own:d",
+   "request": "Observation?patient=1987&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-a",
+   "patient": "own:e",
+   "request": "Patient/1986",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-a",
+   "patient": "own:e",
+   "request": "Observation?patient=1986&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-a",
+   "patient": "optout",
+   "request": "Patient/27547",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-a",
+   "patient": "optout",
+   "request": "Observation?patient=27547&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-a",
+   "patient": "labelled",
+   "request": "Patient/10449",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-a",
+   "patient": "labelled",
+   "request": "Observation?patient=10449&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-b",
+   "patient": "own:a",
+   "request": "Patient/3196",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-b",
+   "patient": "own:a",
+   "request": "Observation?patient=3196&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-b",
+   "patient": "own:b",
+   "request": "Patient/3619",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-b",
+   "patient": "own:b",
+   "request": "Observation?patient=3619&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-b",
+   "patient": "own:c",
+   "request": "Patient/3926",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-b",
+   "patient": "own:c",
+   "request": "Observation?patient=3926&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-b",
+   "patient": "own:d",
+   "request": "Patient/1987",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-b",
+   "patient": "own:d",
+   "request": "Observation?patient=1987&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-b",
+   "patient": "own:e",
+   "request": "Patient/1986",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-b",
+   "patient": "own:e",
+   "request": "Observation?patient=1986&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-b",
+   "patient": "optout",
+   "request": "Patient/27547",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-b",
+   "patient": "optout",
+   "request": "Observation?patient=27547&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-b",
+   "patient": "labelled",
+   "request": "Patient/10449",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-b",
+   "patient": "labelled",
+   "request": "Observation?patient=10449&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-c",
+   "patient": "own:a",
+   "request": "Patient/3196",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-c",
+   "patient": "own:a",
+   "request": "Observation?patient=3196&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-c",
+   "patient": "own:b",
+   "request": "Patient/3619",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-c",
+   "patient": "own:b",
+   "request": "Observation?patient=3619&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-c",
+   "patient": "own:c",
+   "request": "Patient/3926",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-c",
+   "patient": "own:c",
+   "request": "Observation?patient=3926&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-c",
+   "patient": "own:d",
+   "request": "Patient/1987",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-c",
+   "patient": "own:d",
+   "request": "Observation?patient=1987&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-c",
+   "patient": "own:e",
+   "request": "Patient/1986",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-c",
+   "patient": "own:e",
+   "request": "Observation?patient=1986&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-c",
+   "patient": "optout",
+   "request": "Patient/27547",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-c",
+   "patient": "optout",
+   "request": "Observation?patient=27547&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-c",
+   "patient": "labelled",
+   "request": "Patient/10449",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-c",
+   "patient": "labelled",
+   "request": "Observation?patient=10449&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-d",
+   "patient": "own:a",
+   "request": "Patient/3196",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-d",
+   "patient": "own:a",
+   "request": "Observation?patient=3196&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-d",
+   "patient": "own:b",
+   "request": "Patient/3619",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-d",
+   "patient": "own:b",
+   "request": "Observation?patient=3619&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-d",
+   "patient": "own:c",
+   "request": "Patient/3926",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-d",
+   "patient": "own:c",
+   "request": "Observation?patient=3926&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-d",
+   "patient": "own:d",
+   "request": "Patient/1987",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-d",
+   "patient": "own:d",
+   "request": "Observation?patient=1987&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-d",
+   "patient": "own:e",
+   "request": "Patient/1986",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-d",
+   "patient": "own:e",
+   "request": "Observation?patient=1986&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-d",
+   "patient": "optout",
+   "request": "Patient/27547",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-d",
+   "patient": "optout",
+   "request": "Observation?patient=27547&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-d",
+   "patient": "labelled",
+   "request": "Patient/10449",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-d",
+   "patient": "labelled",
+   "request": "Observation?patient=10449&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-e",
+   "patient": "own:a",
+   "request": "Patient/3196",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-e",
+   "patient": "own:a",
+   "request": "Observation?patient=3196&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-e",
+   "patient": "own:b",
+   "request": "Patient/3619",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-e",
+   "patient": "own:b",
+   "request": "Observation?patient=3619&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-e",
+   "patient": "own:c",
+   "request": "Patient/3926",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-e",
+   "patient": "own:c",
+   "request": "Observation?patient=3926&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-e",
+   "patient": "own:d",
+   "request": "Patient/1987",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-e",
+   "patient": "own:d",
+   "request": "Observation?patient=1987&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-e",
+   "patient": "own:e",
+   "request": "Patient/1986",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-e",
+   "patient": "own:e",
+   "request": "Observation?patient=1986&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-e",
+   "patient": "optout",
+   "request": "Patient/27547",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-e",
+   "patient": "optout",
+   "request": "Observation?patient=27547&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-e",
+   "patient": "labelled",
+   "request": "Patient/10449",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-e",
+   "patient": "labelled",
+   "request": "Observation?patient=10449&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-a",
+   "patient": "own:a",
+   "request": "Patient/3196",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-a",
+   "patient": "own:a",
+   "request": "Observation?patient=3196&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-a",
+   "patient": "own:b",
+   "request": "Patient/3619",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-a",
+   "patient": "own:b",
+   "request": "Observation?patient=3619&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-a",
+   "patient": "own:c",
+   "request": "Patient/3926",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-a",
+   "patient": "own:c",
+   "request": "Observation?patient=3926&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-a",
+   "patient": "own:d",
+   "request": "Patient/1987",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-a",
+   "patient": "own:d",
+   "request": "Observation?patient=1987&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-a",
+   "patient": "own:e",
+   "request": "Patient/1986",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-a",
+   "patient": "own:e",
+   "request": "Observation?patient=1986&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-a",
+   "patient": "optout",
+   "request": "Patient/27547",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-a",
+   "patient": "optout",
+   "request": "Observation?patient=27547&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-a",
+   "patient": "labelled",
+   "request": "Patient/10449",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-a",
+   "patient": "labelled",
+   "request": "Observation?patient=10449&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-b",
+   "patient": "own:a",
+   "request": "Patient/3196",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-b",
+   "patient": "own:a",
+   "request": "Observation?patient=3196&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-b",
+   "patient": "own:b",
+   "request": "Patient/3619",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-b",
+   "patient": "own:b",
+   "request": "Observation?patient=3619&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-b",
+   "patient": "own:c",
+   "request": "Patient/3926",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-b",
+   "patient": "own:c",
+   "request": "Observation?patient=3926&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-b",
+   "patient": "own:d",
+   "request": "Patient/1987",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-b",
+   "patient": "own:d",
+   "request": "Observation?patient=1987&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-b",
+   "patient": "own:e",
+   "request": "Patient/1986",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-b",
+   "patient": "own:e",
+   "request": "Observation?patient=1986&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-b",
+   "patient": "optout",
+   "request": "Patient/27547",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-b",
+   "patient": "optout",
+   "request": "Observation?patient=27547&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-b",
+   "patient": "labelled",
+   "request": "Patient/10449",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-b",
+   "patient": "labelled",
+   "request": "Observation?patient=10449&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-c",
+   "patient": "own:a",
+   "request": "Patient/3196",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-c",
+   "patient": "own:a",
+   "request": "Observation?patient=3196&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-c",
+   "patient": "own:b",
+   "request": "Patient/3619",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-c",
+   "patient": "own:b",
+   "request": "Observation?patient=3619&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-c",
+   "patient": "own:c",
+   "request": "Patient/3926",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-c",
+   "patient": "own:c",
+   "request": "Observation?patient=3926&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-c",
+   "patient": "own:d",
+   "request": "Patient/1987",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-c",
+   "patient": "own:d",
+   "request": "Observation?patient=1987&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-c",
+   "patient": "own:e",
+   "request": "Patient/1986",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-c",
+   "patient": "own:e",
+   "request": "Observation?patient=1986&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-c",
+   "patient": "optout",
+   "request": "Patient/27547",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-c",
+   "patient": "optout",
+   "request": "Observation?patient=27547&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-c",
+   "patient": "labelled",
+   "request": "Patient/10449",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-c",
+   "patient": "labelled",
+   "request": "Observation?patient=10449&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-d",
+   "patient": "own:a",
+   "request": "Patient/3196",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-d",
+   "patient": "own:a",
+   "request": "Observation?patient=3196&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-d",
+   "patient": "own:b",
+   "request": "Patient/3619",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-d",
+   "patient": "own:b",
+   "request": "Observation?patient=3619&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-d",
+   "patient": "own:c",
+   "request": "Patient/3926",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-d",
+   "patient": "own:c",
+   "request": "Observation?patient=3926&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-d",
+   "patient": "own:d",
+   "request": "Patient/1987",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-d",
+   "patient": "own:d",
+   "request": "Observation?patient=1987&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-d",
+   "patient": "own:e",
+   "request": "Patient/1986",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-d",
+   "patient": "own:e",
+   "request": "Observation?patient=1986&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-d",
+   "patient": "optout",
+   "request": "Patient/27547",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-d",
+   "patient": "optout",
+   "request": "Observation?patient=27547&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-d",
+   "patient": "labelled",
+   "request": "Patient/10449",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-d",
+   "patient": "labelled",
+   "request": "Observation?patient=10449&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-e",
+   "patient": "own:a",
+   "request": "Patient/3196",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-e",
+   "patient": "own:a",
+   "request": "Observation?patient=3196&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-e",
+   "patient": "own:b",
+   "request": "Patient/3619",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-e",
+   "patient": "own:b",
+   "request": "Observation?patient=3619&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-e",
+   "patient": "own:c",
+   "request": "Patient/3926",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-e",
+   "patient": "own:c",
+   "request": "Observation?patient=3926&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-e",
+   "patient": "own:d",
+   "request": "Patient/1987",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-e",
+   "patient": "own:d",
+   "request": "Observation?patient=1987&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-e",
+   "patient": "own:e",
+   "request": "Patient/1986",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-e",
+   "patient": "own:e",
+   "request": "Observation?patient=1986&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-e",
+   "patient": "optout",
+   "request": "Patient/27547",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-e",
+   "patient": "optout",
+   "request": "Observation?patient=27547&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-e",
+   "patient": "labelled",
+   "request": "Patient/10449",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "researcher-e",
+   "patient": "labelled",
+   "request": "Observation?patient=10449&_count=20",
+   "expected": "allow",
+   "obligations": [],
+   "status": 200,
+   "ok": true
+  },
+  {
+   "user": "clinician-hresch",
+   "patient": "own:a",
+   "request": "Patient/3196",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hresch",
+   "patient": "own:a",
+   "request": "Observation?patient=3196&_count=20",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hresch",
+   "patient": "own:b",
+   "request": "Patient/3619",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hresch",
+   "patient": "own:b",
+   "request": "Observation?patient=3619&_count=20",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hresch",
+   "patient": "own:c",
+   "request": "Patient/3926",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hresch",
+   "patient": "own:c",
+   "request": "Observation?patient=3926&_count=20",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hresch",
+   "patient": "own:d",
+   "request": "Patient/1987",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hresch",
+   "patient": "own:d",
+   "request": "Observation?patient=1987&_count=20",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hresch",
+   "patient": "own:e",
+   "request": "Patient/1986",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hresch",
+   "patient": "own:e",
+   "request": "Observation?patient=1986&_count=20",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hresch",
+   "patient": "optout",
+   "request": "Patient/27547",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hresch",
+   "patient": "optout",
+   "request": "Observation?patient=27547&_count=20",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hresch",
+   "patient": "labelled",
+   "request": "Patient/10449",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hresch",
+   "patient": "labelled",
+   "request": "Observation?patient=10449&_count=20",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hmarkt",
+   "patient": "own:a",
+   "request": "Patient/3196",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hmarkt",
+   "patient": "own:a",
+   "request": "Observation?patient=3196&_count=20",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hmarkt",
+   "patient": "own:b",
+   "request": "Patient/3619",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hmarkt",
+   "patient": "own:b",
+   "request": "Observation?patient=3619&_count=20",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hmarkt",
+   "patient": "own:c",
+   "request": "Patient/3926",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hmarkt",
+   "patient": "own:c",
+   "request": "Observation?patient=3926&_count=20",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hmarkt",
+   "patient": "own:d",
+   "request": "Patient/1987",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hmarkt",
+   "patient": "own:d",
+   "request": "Observation?patient=1987&_count=20",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hmarkt",
+   "patient": "own:e",
+   "request": "Patient/1986",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hmarkt",
+   "patient": "own:e",
+   "request": "Observation?patient=1986&_count=20",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hmarkt",
+   "patient": "optout",
+   "request": "Patient/27547",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hmarkt",
+   "patient": "optout",
+   "request": "Observation?patient=27547&_count=20",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hmarkt",
+   "patient": "labelled",
+   "request": "Patient/10449",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "clinician-hmarkt",
+   "patient": "labelled",
+   "request": "Observation?patient=10449&_count=20",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "receptionist1",
+   "patient": "own:a",
+   "request": "Patient/3196",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "receptionist1",
+   "patient": "own:a",
+   "request": "Observation?patient=3196&_count=20",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "receptionist1",
+   "patient": "own:b",
+   "request": "Patient/3619",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "receptionist1",
+   "patient": "own:b",
+   "request": "Observation?patient=3619&_count=20",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "receptionist1",
+   "patient": "own:c",
+   "request": "Patient/3926",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "receptionist1",
+   "patient": "own:c",
+   "request": "Observation?patient=3926&_count=20",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "receptionist1",
+   "patient": "own:d",
+   "request": "Patient/1987",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "receptionist1",
+   "patient": "own:d",
+   "request": "Observation?patient=1987&_count=20",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "receptionist1",
+   "patient": "own:e",
+   "request": "Patient/1986",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "receptionist1",
+   "patient": "own:e",
+   "request": "Observation?patient=1986&_count=20",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "receptionist1",
+   "patient": "optout",
+   "request": "Patient/27547",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "receptionist1",
+   "patient": "optout",
+   "request": "Observation?patient=27547&_count=20",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "receptionist1",
+   "patient": "labelled",
+   "request": "Patient/10449",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "receptionist1",
+   "patient": "labelled",
+   "request": "Observation?patient=10449&_count=20",
+   "expected": "deny",
+   "obligations": [],
+   "status": 403,
+   "ok": true
+  },
+  {
+   "user": "R1 no token",
+   "patient": "own:a",
+   "request": "Patient/3196",
+   "expected": "401",
+   "status": 401,
+   "ok": true
+  },
+  {
+   "user": "R1 broken signature",
+   "patient": "own:a",
+   "request": "Patient/3196",
+   "expected": "401",
+   "status": 401,
+   "ok": true
+  }
+ ]
+}

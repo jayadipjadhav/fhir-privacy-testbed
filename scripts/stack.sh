@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Single entry point for the FHIRBENCH stack.
 #   stack.sh volumes                 create the external dataset volumes (idempotent)
-#   stack.sh up <v0|v1> <p100|p1000|p5000>
-#                                    (re)start measured services fresh for that variant + dataset
+#   stack.sh up <v0|v1|v2> <p100|p1000|p5000> [policy]
+#                                    (re)start measured services fresh for that variant + dataset; policy is
+#                                    <size>-<complexity> from compose/policies (default 10-medium; enforcing variants)
 #   stack.sh down                    stop/remove all containers (volumes are never removed)
 #   stack.sh status                  show containers, pinning and limits
 #   stack.sh compose <variant> <dataset> <args...>   raw docker compose passthrough
@@ -51,7 +52,10 @@ cmd_volumes() {
 
 cmd_up() {
   local variant=$1 dataset=$2
+  export POLICY=${3:-10-medium}
   check_args "$variant" "$dataset"
+  [[ -f "$ROOT/compose/policies/$POLICY/rules.json" ]] || { echo "unknown policy: $POLICY" >&2; exit 2; }
+  [[ -f "$ROOT/data/policy/$dataset/patient-org.json" ]] || { echo "no policy data for $dataset (build_dataset.sh)" >&2; exit 2; }
   mkdir -p "$RESULTS/gc"
   echo "== stack up: host=$HOST_ID variant=$variant dataset=$dataset"
   # Measured services always start fresh (containers restarted between runs, scope.md §4).
@@ -65,7 +69,7 @@ cmd_up() {
     dc "$variant" "$dataset" up -d --no-deps gateway
     wait_http gateway "http://127.0.0.1:${GATEWAY_PORT}/fhir/metadata" 180
   fi
-  echo "== up: $variant / $dataset on $HOST_ID"
+  echo "== up: $variant / $dataset / policy $POLICY on $HOST_ID"
 }
 
 cmd_down() {
@@ -82,7 +86,7 @@ cmd_status() {
 
 case "${1:-}" in
   volumes) cmd_volumes ;;
-  up)      [[ $# -eq 3 ]] || { echo "usage: $0 up <variant> <dataset>"; exit 2; }; cmd_up "$2" "$3" ;;
+  up)      [[ $# -eq 3 || $# -eq 4 ]] || { echo "usage: $0 up <variant> <dataset> [policy]"; exit 2; }; cmd_up "$2" "$3" "${4:-}" ;;
   down)    cmd_down ;;
   status)  cmd_status ;;
   compose) shift; v=$1 d=$2; shift 2; dc "$v" "$d" "$@" ;;

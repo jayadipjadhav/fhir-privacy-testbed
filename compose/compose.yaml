@@ -84,7 +84,8 @@ services:
     profiles: [gateway]
     image: ${GATEWAY_IMAGE}
     build:
-      context: ./gateway
+      context: .                      # compose/: the build-time policy check needs compose/policies (D-GW-8)
+      dockerfile: gateway/Dockerfile
       args:
         MAVEN_IMAGE: ${MAVEN_IMAGE}
         RUNTIME_IMAGE: ${JRE_IMAGE}
@@ -94,16 +95,23 @@ services:
       PROXY_TO: http://hapi:8080/fhir
       TOKEN_ISSUER: http://keycloak:8080/realms/fhirbench
       BACKEND_TYPE: HAPI
-      ACCESS_CHECKER: ${GATEWAY_ACCESS_CHECKER}
-      RUN_MODE: ${GATEWAY_RUN_MODE}
+      # from compose/variants/<variant>.env only; empty (V0, which runs no gateway) makes the gateway refuse to start
+      ACCESS_CHECKER: ${GATEWAY_ACCESS_CHECKER:-}
+      RUN_MODE: ${GATEWAY_RUN_MODE:-}
       ALLOWED_QUERIES_FILE: ""
       AUDIT_EVENT_ACTIONS_CONFIG: ""          # audit off: it would write AuditEvents into HAPI (D-GW-4)
+      # V2 checker (D-GW-8); loaded only when ACCESS_CHECKER=fhirbench, so V1 ignores these
+      FHIRBENCH_POLICY_DIR: /policies/${POLICY:-10-medium}
+      FHIRBENCH_POLICY_DATA_DIR: /policy-data
+      FHIRBENCH_APPLY_REDACTION: ${GATEWAY_APPLY_REDACTION:-false}
       JAVA_TOOL_OPTIONS: >-
         -Xms${HEAP_GATEWAY} -Xmx${HEAP_GATEWAY} -XX:+AlwaysPreTouch -XX:+UseG1GC
         -Xlog:gc*,safepoint:file=/gclogs/gateway-gc-%t.log:time,uptime,level,tags:filecount=10,filesize=50m
         -Dlogging.level.com.google.fhir.gateway=WARN
     volumes:
       - ../results/${HOST_ID:?HOST_ID must be set (scripts/host.sh)}/gc:/gclogs
+      - ./policies:/policies:ro                       # generated policies (D-POL-5)
+      - ../data/policy/${DATASET}:/policy-data:ro     # patient organisation + opt-out (D-POL-1, D-POL-3)
     depends_on: [hapi, keycloak]
     cpuset: "${CPUSET_GATEWAY}"
     cpus: ${CPUS_GATEWAY}

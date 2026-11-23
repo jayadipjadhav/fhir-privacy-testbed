@@ -124,6 +124,13 @@ class GeneratedPolicies(unittest.TestCase):
                 self.assertEqual(json.loads((ROOT / f"compose/policies/{key}/rules.json").read_text()), rj)
                 self.assertEqual((ROOT / f"compose/policies/{key}/policy.rego").read_text(), rego)
 
+    def test_exported_java_cases_are_current(self):
+        """compose/gateway/fhirbench/policy-cases.json (checked in the gateway build) must match these cases."""
+        sys.path.insert(0, str(ROOT / "tests"))
+        import export_policy_cases
+        on_disk = json.loads(export_policy_cases.OUT.read_text())
+        self.assertEqual(on_disk, json.loads(json.dumps(export_policy_cases.build())))
+
 
 if __name__ == "__main__":
     print(f"{len(CASES)} cases x {len(SIZES) * len(COMPLEXITIES)} policies")

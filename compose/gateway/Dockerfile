@@ -4,6 +4,9 @@
 # would run under emulation on Apple Silicon, so we build natively. Build steps mirror the upstream
 # Dockerfile at the same commit, minus the network-dependent node/npm install (only needed for the
 # spotless formatting check, which we skip) and the test run.
+# Our V2 checker (D-GW-8) is compiled into the same jar: its sources are copied into upstream's plugins module
+# before the build, so V1-V4 run one identical binary and differ only in configuration. Upstream code is unchanged.
+# Build context is compose/ (so the build-time policy check can see compose/policies).
 
 ARG MAVEN_IMAGE
 ARG RUNTIME_IMAGE
@@ -14,12 +17,21 @@ ARG GATEWAY_COMMIT
 # BuildKit git source: checks out exactly this commit SHA.
 ADD ${GATEWAY_REPO}#${GATEWAY_COMMIT} /app
 WORKDIR /app
+COPY gateway/fhirbench/src/ /app/plugins/src/main/java/
 RUN --mount=type=cache,target=/root/.m2 \
     mvn --batch-mode -q package -pl exec -am \
       -DskipTests -Dspotless.check.skip=true -Dspotless.apply.skip=true \
       -Dlicense.skip=true -Djacoco.skip=true \
  && ls -l exec/target/fhir-gateway-exec.jar \
  && sha256sum exec/target/fhir-gateway-exec.jar > /fhir-gateway-exec.jar.sha256
+# Build-time check (D-POL-5): the Java policy engine must reproduce the Python reference for every exported case
+# and every generated policy, or the image is not built.
+COPY gateway/fhirbench/policy-cases.json /check/policy-cases.json
+COPY policies/ /check/policies/
+RUN --mount=type=cache,target=/root/.m2 \
+    mvn --batch-mode -q -pl plugins dependency:build-classpath -Dmdep.outputFile=/check/cp.txt \
+ && java -cp "plugins/target/classes:$(cat /check/cp.txt)" \
+      com.google.fhir.gateway.plugin.fhirbench.PolicyCasesCheck /check/policy-cases.json /check/policies
 
 FROM ${RUNTIME_IMAGE}
 ARG GATEWAY_COMMIT

@@ -126,7 +126,7 @@ Fill in when each host is set up (raw evidence in `results/<host>/env/`).
 
 | Check | macbook | mini | cloud |
 |---|---|---|---|
-| Datasets match reference checksums | old October data, superseded (D-DATA-1); regenerate | reference recorded here 2026-11-22 (pinned end date) | |
+| Datasets match reference checksums | yes, generated and prepared, all three (2026-11-23) | reference recorded here 2026-11-22 (pinned end date) | |
 | Docker version as expected | 4.99.0 / 29.9.3 (auto-updated; to update to 4.100.0) | 4.100.0 / 29.9.3, kernel 7.0.14 (2026-11-22) | |
 | CPU pinning enforced (`cpuset.cpus.effective`) | yes (Oct, VALIDITY.md) | | |
 | Swap off in containers (`memory.swap.max`=0) | yes (Oct) | | |

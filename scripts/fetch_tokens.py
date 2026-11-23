@@ -14,6 +14,7 @@ import json
 import pathlib
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -40,8 +41,14 @@ def main():
     for username, role, pou, org, _ in USERS:
         body = urllib.parse.urlencode({"grant_type": "password", "client_id": CLIENT_ID,
                                        "username": username, "password": PASSWORD}).encode()
-        with urllib.request.urlopen(urllib.request.Request(url, data=body), timeout=30) as r:
-            tok = json.loads(r.read())["access_token"]
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, data=body), timeout=30) as r:
+                tok = json.loads(r.read())["access_token"]
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode(errors="replace")[:200]
+            sys.exit(f"TOKEN FETCH FAILED for {username}: HTTP {e.code} {detail}\n"
+                     "  If the user is unknown, Keycloak is running an older realm: run scripts/stack.sh down, "
+                     "then start the stack again (D-KC-10).")
         c = decode_payload(tok)
         iua = c.get("extensions", {}).get("ihe_iua", {})
         got = {

@@ -27,7 +27,9 @@ export ROOT HOST_ID HOST_ENV RESULTS RESULTS_REL
 
 dc() {  # dc <variant> <dataset> <compose args...>
   local variant=$1 dataset=$2; shift 2
-  DATASET="$dataset" HOST_ID="$HOST_ID" docker compose \
+  # REALM_SHA labels the Keycloak container, so compose recreates it (and it re-imports the realm) whenever the
+  # realm file changes; otherwise a restarted container keeps its old realm (D-KC-10).
+  DATASET="$dataset" HOST_ID="$HOST_ID" REALM_SHA="$(sha256_file "$ROOT/compose/keycloak/realm-fhirbench.json")" docker compose \
     --env-file "$ROOT/compose/.env" --env-file "$HOST_ENV" --env-file "$ROOT/compose/variants/${variant}.env" \
     -f "$ROOT/compose/compose.yaml" "$@"
 }

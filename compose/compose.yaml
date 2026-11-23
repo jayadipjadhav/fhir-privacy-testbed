@@ -70,6 +70,9 @@ services:
       KC_HEALTH_ENABLED: "true"
     volumes:
       - ./keycloak/realm-fhirbench.json:/opt/keycloak/data/import/realm-fhirbench.json:ro
+    labels:
+      # set by scripts/host.sh; a new realm file changes the label, so compose recreates Keycloak (D-KC-10)
+      fhirbench.realm_sha256: "${REALM_SHA:?run compose through scripts/stack.sh}"
     cpuset: "${CPUSET_SYSTEM}"
     cpus: ${CPUS_SYSTEM}
     mem_limit: ${MEM_KEYCLOAK}

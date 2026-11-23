@@ -1,0 +1,23 @@
+{
+  "dataset": "p1000",
+  "decisions": [
+    "D-POL-1",
+    "D-POL-3"
+  ],
+  "prepared_output_set_sha256": "13715610f6fb9b0d3f88a9d0cbbc6d59c021b7c02100c483bfa75707ecc0ce6d",
+  "patients": 1000,
+  "optout": 50,
+  "restricted_observations": 8993,
+  "patients_per_system": {
+    "urn:fhirbench:org:system-a": 167,
+    "urn:fhirbench:org:system-b": 185,
+    "urn:fhirbench:org:system-c": 193,
+    "urn:fhirbench:org:system-d": 206,
+    "urn:fhirbench:org:system-e": 249
+  },
+  "files_sha256": {
+    "patient-org.json": "d86f5080ebad3668f33277ae8ca544a1cbf68de90ca99cd3c15042814c18b391",
+    "optout.json": "cb191ba57ea4d3b04355d0e7dc7ed84e2589b1d8c8d500961040c26cd7264d8b"
+  },
+  "problems": []
+}

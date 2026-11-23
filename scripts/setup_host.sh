@@ -40,13 +40,13 @@ for var in POSTGRES_IMAGE HAPI_IMAGE KEYCLOAK_IMAGE K6_IMAGE JRE_IMAGE OPA_IMAGE
   if ! docker image inspect "$img" >/dev/null 2>&1 && ! $check_only; then docker pull -q "$img" >/dev/null; fi
   docker image inspect "$img" >/dev/null 2>&1 && ok "$var" || bad "$var ($img)"
 done
-if ! docker image inspect "$GATEWAY_IMAGE" >/dev/null 2>&1 && ! $check_only; then
+if ! gateway_image_current && ! $check_only; then   # missing, or built from other inputs (D-GW-9)
   mkdir -p "$RESULTS/build"
   dc v1 p100 build gateway > "$RESULTS/build/gateway-build.log" 2>&1 || { echo "gateway build failed: $RESULTS_REL/build/gateway-build.log" >&2; exit 1; }
 fi
-if docker image inspect "$GATEWAY_IMAGE" >/dev/null 2>&1; then
+if gateway_image_current; then
   ok "GATEWAY_IMAGE $GATEWAY_IMAGE (jar $(docker run --rm --entrypoint cat "$GATEWAY_IMAGE" /opt/gateway/fhir-gateway-exec.jar.sha256 | cut -c1-12)…)"
-else bad "GATEWAY_IMAGE $GATEWAY_IMAGE (built from source)"; fi
+else bad "GATEWAY_IMAGE $GATEWAY_IMAGE (missing or stale: built from source by scripts/setup_host.sh)"; fi
 
 echo "== Docker resources vs profile (full record: scripts/host_check.sh)"
 "$ROOT/scripts/host_check.sh" "setup" | sed 's/^/  /'

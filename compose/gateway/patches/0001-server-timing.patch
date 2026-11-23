@@ -1,0 +1,136 @@
+diff --git a/server/src/main/java/com/google/fhir/gateway/BearerAuthorizationInterceptor.java b/server/src/main/java/com/google/fhir/gateway/BearerAuthorizationInterceptor.java
+index 9a17556..dc329a3 100755
+--- a/server/src/main/java/com/google/fhir/gateway/BearerAuthorizationInterceptor.java
++++ b/server/src/main/java/com/google/fhir/gateway/BearerAuthorizationInterceptor.java
+@@ -99,7 +99,45 @@ public class BearerAuthorizationInterceptor {
+     logger.info("Created proxy to the FHIR store " + this.fhirClient.getBaseUrl());
+   }
+ 
++  /**
++   * fhirbench (D-GW-9): per-request component times, sent as a Server-Timing header (W3C Server
++   * Timing). tok = bearer token verification, dec = access checker creation + checkAccess, up =
++   * upstream call until the FHIR store's response headers arrive, post = postProcess (includes
++   * reading the upstream body when post-processing is active). Values are milliseconds.
++   */
++  static final class Timing {
++    long tok = -1;
++    long dec = -1;
++    long up = -1;
++    long post = -1;
++
++    String header() {
++      StringBuilder b = new StringBuilder();
++      append(b, "tok", tok);
++      append(b, "dec", dec);
++      append(b, "up", up);
++      append(b, "post", post);
++      return b.toString();
++    }
++
++    private static void append(StringBuilder b, String name, long nanos) {
++      if (nanos < 0) {
++        return;
++      }
++      if (b.length() > 0) {
++        b.append(", ");
++      }
++      b.append(name).append(";dur=").append(String.format(Locale.ROOT, "%.3f", nanos / 1e6));
++    }
++  }
++
++  static final String SERVER_TIMING_HEADER = "Server-Timing";
++
+   private AuthorizationDto checkAuthorization(RequestDetails requestDetails) {
++    return checkAuthorization(requestDetails, new Timing());
++  }
++
++  private AuthorizationDto checkAuthorization(RequestDetails requestDetails, Timing timing) {
+     if (METADATA_PATH.equals(requestDetails.getRequestPath())) {
+       // No further check is required; provide CapabilityStatement with security information.
+       // Note this is potentially an expensive resource to produce because of its size and parsings.
+@@ -120,7 +158,13 @@ public class BearerAuthorizationInterceptor {
+       ExceptionUtil.throwRuntimeExceptionAndLog(
+           logger, "No Authorization header provided!", AuthenticationException.class);
+     }
+-    DecodedJWT decodedJwt = tokenVerifier.decodeAndVerifyBearerToken(authHeader);
++    long t0 = System.nanoTime();
++    DecodedJWT decodedJwt;
++    try {
++      decodedJwt = tokenVerifier.decodeAndVerifyBearerToken(authHeader);
++    } finally {
++      timing.tok = System.nanoTime() - t0; // also when verification fails (401)
++    }
+     FhirContext fhirContext = server.getFhirContext();
+     AccessDecision allowedQueriesDecision = allowedQueriesChecker.checkAccess(requestDetailsReader);
+     if (allowedQueriesDecision.canAccess()) {
+@@ -129,6 +173,7 @@ public class BearerAuthorizationInterceptor {
+           .accessDecision(allowedQueriesDecision)
+           .build();
+     }
++    long t1 = System.nanoTime();
+     PatientFinderImp patientFinder = PatientFinderImp.getInstance(fhirContext);
+     AccessChecker accessChecker =
+         accessFactory.create(decodedJwt, fhirClient, fhirContext, patientFinder);
+@@ -137,7 +182,12 @@ public class BearerAuthorizationInterceptor {
+           logger, "Cannot create an AccessChecker!", AuthenticationException.class);
+     }
+ 
+-    AccessDecision outcome = accessChecker.checkAccess(requestDetailsReader);
++    AccessDecision outcome;
++    try {
++      outcome = accessChecker.checkAccess(requestDetailsReader);
++    } finally {
++      timing.dec = System.nanoTime() - t1;
++    }
+     if (!outcome.canAccess()) {
+       ExceptionUtil.throwRuntimeExceptionAndLog(
+           logger,
+@@ -166,12 +216,25 @@ public class BearerAuthorizationInterceptor {
+ 
+     Date periodStartTime = new Date();
+ 
+-    AuthorizationDto authorizationDto = checkAuthorization(requestDetails);
++    Timing timing = new Timing();
++    AuthorizationDto authorizationDto;
++    try {
++      authorizationDto = checkAuthorization(requestDetails, timing);
++    } catch (RuntimeException e) {
++      // Denied (403) or unauthenticated (401): report what was measured before the rejection.
++      String measured = timing.header();
++      if (!measured.isEmpty()) {
++        servletDetails.getServletResponse().addHeader(SERVER_TIMING_HEADER, measured);
++      }
++      throw e;
++    }
+     AccessDecision outcome = authorizationDto.getAccessDecision();
+     mutateRequest(requestDetails, outcome);
+     logger.debug("Authorized request path " + requestPath);
+     try {
++      long t2 = System.nanoTime();
+       HttpResponse response = fhirClient.handleRequest(servletDetails);
++      timing.up = System.nanoTime() - t2;
+       HttpUtil.validateResponseEntityExistsOrFail(response, requestPath);
+       // TODO communicate post-processing failures to the client; see:
+       //   https://github.com/google/fhir-access-proxy/issues/66
+@@ -181,7 +244,12 @@ public class BearerAuthorizationInterceptor {
+       if (HttpUtil.isResponseValid(response)) {
+         try {
+           // For post-processing rationale/example see b/207589782#comment3.
+-          content = outcome.postProcess(requestDetailsReader, response);
++          long t3 = System.nanoTime();
++          try {
++            content = outcome.postProcess(requestDetailsReader, response);
++          } finally {
++            timing.post = System.nanoTime() - t3;
++          }
+         } catch (Exception e) {
+           // Note this is after a successful fetch/update of the FHIR store. That success must be
+           // passed to the client even if the access related post-processing fails.
+@@ -199,6 +267,7 @@ public class BearerAuthorizationInterceptor {
+       for (Header header : fhirClient.responseHeadersToKeep(response)) {
+         proxyResponse.addHeader(header.getName(), header.getValue());
+       }
++      proxyResponse.addHeader(SERVER_TIMING_HEADER, timing.header());
+       // This should be called after adding headers.
+       // TODO verify DEFAULT_CONTENT_TYPE/CHARSET are compatible with `entity.getContentType()`.
+       Writer writer =

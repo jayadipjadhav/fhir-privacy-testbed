@@ -5,7 +5,9 @@
 # Dockerfile at the same commit, minus the network-dependent node/npm install (only needed for the
 # spotless formatting check, which we skip) and the test run.
 # Our V2 checker (D-GW-8) is compiled into the same jar: its sources are copied into upstream's plugins module
-# before the build, so V1-V4 run one identical binary and differ only in configuration. Upstream code is unchanged.
+# before the build, so V1-V4 run one identical binary and differ only in configuration.
+# One upstream patch (D-GW-9, gateway/patches/): BearerAuthorizationInterceptor sends per-request component times
+# (token verification, access decision, upstream call, post-processing) in a Server-Timing response header.
 # Build context is compose/ (so the build-time policy check can see compose/policies).
 
 ARG MAVEN_IMAGE
@@ -17,6 +19,8 @@ ARG GATEWAY_COMMIT
 # BuildKit git source: checks out exactly this commit SHA.
 ADD ${GATEWAY_REPO}#${GATEWAY_COMMIT} /app
 WORKDIR /app
+COPY gateway/patches/ /patches/
+RUN git apply --verbose /patches/*.patch
 COPY gateway/fhirbench/src/ /app/plugins/src/main/java/
 RUN --mount=type=cache,target=/root/.m2 \
     mvn --batch-mode -q package -pl exec -am \
@@ -35,9 +39,12 @@ RUN --mount=type=cache,target=/root/.m2 \
 
 FROM ${RUNTIME_IMAGE}
 ARG GATEWAY_COMMIT
+# Digest of the build inputs (scripts/host.sh gateway_inputs_sha): setup_host.sh rebuilds when it differs (D-GW-9).
+ARG GATEWAY_INPUTS_SHA
 LABEL org.opencontainers.image.source="https://github.com/ohs-foundation/fhir-gateway" \
       org.opencontainers.image.revision="${GATEWAY_COMMIT}" \
-      org.opencontainers.image.version="0.5.0"
+      org.opencontainers.image.version="0.5.0" \
+      fhirbench.inputs_sha256="${GATEWAY_INPUTS_SHA}"
 COPY --from=build /app/exec/target/fhir-gateway-exec.jar /opt/gateway/fhir-gateway-exec.jar
 COPY --from=build /fhir-gateway-exec.jar.sha256 /opt/gateway/
 RUN useradd --system --uid 10001 gateway

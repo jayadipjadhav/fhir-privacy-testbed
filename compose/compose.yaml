@@ -91,6 +91,7 @@ services:
         RUNTIME_IMAGE: ${JRE_IMAGE}
         GATEWAY_REPO: ${GATEWAY_REPO}
         GATEWAY_COMMIT: ${GATEWAY_COMMIT}
+        GATEWAY_INPUTS_SHA: ${GATEWAY_INPUTS_SHA:-unknown}   # scripts/host.sh (D-GW-9)
     environment:
       PROXY_TO: http://hapi:8080/fhir
       TOKEN_ISSUER: http://keycloak:8080/realms/fhirbench

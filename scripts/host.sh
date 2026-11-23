@@ -29,11 +29,32 @@ dc() {  # dc <variant> <dataset> <compose args...>
   local variant=$1 dataset=$2; shift 2
   # REALM_SHA labels the Keycloak container, so compose recreates it (and it re-imports the realm) whenever the
   # realm file changes; otherwise a restarted container keeps its old realm (D-KC-10).
-  DATASET="$dataset" HOST_ID="$HOST_ID" REALM_SHA="$(sha256_file "$ROOT/compose/keycloak/realm-fhirbench.json")" docker compose \
+  # GATEWAY_INPUTS_SHA labels the gateway image at build time (D-GW-9), see gateway_image_current.
+  DATASET="$dataset" HOST_ID="$HOST_ID" REALM_SHA="$(sha256_file "$ROOT/compose/keycloak/realm-fhirbench.json")" \
+    GATEWAY_INPUTS_SHA="$(gateway_inputs_sha)" docker compose \
     --env-file "$ROOT/compose/.env" --env-file "$HOST_ENV" --env-file "$ROOT/compose/variants/${variant}.env" \
     -f "$ROOT/compose/compose.yaml" "$@"
 }
 
 sha256_file() {  # sha256_file <path> -> hex digest (macOS: shasum; Linux: sha256sum)
   if command -v sha256sum >/dev/null; then sha256sum "$1" | cut -d' ' -f1; else shasum -a 256 "$1" | cut -d' ' -f1; fi
+}
+
+gateway_inputs_sha() {  # one digest over everything the gateway image is built from (D-GW-9)
+  # Dockerfile, upstream patches, our checker sources and cases, the policies the build checks, and the pinned
+  # upstream commit and base images. A change to any of them without a new GATEWAY_IMAGE tag would otherwise leave
+  # a stale image in use, because a present tag is never rebuilt.
+  local f
+  {
+    printf '%s\n' "$GATEWAY_COMMIT" "$MAVEN_IMAGE" "$JRE_IMAGE"
+    (cd "$ROOT/compose" && find gateway policies -type f ! -name '.DS_Store' | LC_ALL=C sort) | while read -r f; do
+      printf '%s %s\n' "$f" "$(sha256_file "$ROOT/compose/$f")"
+    done
+  } | if command -v sha256sum >/dev/null; then sha256sum | cut -d' ' -f1; else shasum -a 256 | cut -d' ' -f1; fi
+}
+
+gateway_image_current() {  # true if $GATEWAY_IMAGE exists and was built from the current inputs
+  local label
+  label=$(docker image inspect "$GATEWAY_IMAGE" --format '{{ index .Config.Labels "fhirbench.inputs_sha256" }}' 2>/dev/null) || return 1
+  [[ "$label" == "$(gateway_inputs_sha)" ]]
 }

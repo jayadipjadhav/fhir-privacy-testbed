@@ -56,6 +56,9 @@ cmd_up() {
   check_args "$variant" "$dataset"
   [[ -f "$ROOT/compose/policies/$POLICY/rules.json" ]] || { echo "unknown policy: $POLICY" >&2; exit 2; }
   [[ -f "$ROOT/data/policy/$dataset/patient-org.json" ]] || { echo "no policy data for $dataset (build_dataset.sh)" >&2; exit 2; }
+  if [[ "$variant" != "v0" ]] && ! gateway_image_current; then   # D-GW-9
+    echo "gateway image $GATEWAY_IMAGE is missing or older than its sources: run scripts/setup_host.sh" >&2; exit 2
+  fi
   mkdir -p "$RESULTS/gc"
   echo "== stack up: host=$HOST_ID variant=$variant dataset=$dataset"
   # Measured services always start fresh (containers restarted between runs, scope.md §4).

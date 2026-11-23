@@ -6,6 +6,8 @@ Token claims follow IHE IUA rev 2.5 (JWT IUA extension), nested under `extension
   purpose_of_use          array of FHIR Coding  (HL7 v3-ActReason: TREAT / HRESCH / ...)
   subject_organization_id string (URI)
 Realm roles are also emitted in the standard `realm_access.roles` claim.
+SMART App Launch v2 scopes (D-KC-11) go in the standard `scope` claim, per role (SMART_SCOPES): a client scope with
+role scope mappings is only granted to users holding one of those roles.
 
 Users (D-KC-8, D-KC-9): one clinician (TREAT) and one researcher (HRESCH) per health system of D-DATA-6, plus the
 deny-path users, who belong to system A. `subject_organization_id` is the system's identifier URI, taken from
@@ -38,6 +40,34 @@ USERS = [
     ("receptionist1",    "receptionist", "TREAT",  ORG_DENY_PATH, "deny: role not clinician/researcher (R2)"),
 ]
 PASSWORD = "fhirbench-test"   # test-only credential, documented in DECISIONS (D-KC-3)
+
+# D-KC-11: SMART App Launch v2 scopes per role (scope.md §6.1, §6.3 low complexity). `.rs` = read + search.
+SMART_SCOPES = {
+    "clinician":    ["user/Patient.rs", "user/Observation.rs"],
+    "researcher":   ["user/Patient.rs", "user/Observation.rs"],
+    "receptionist": ["user/Patient.rs"],
+}
+# Keycloak's built-in client scopes, exported unchanged (D-KC-11); the client keeps its default set
+DEFAULTS_FILE = pathlib.Path(__file__).resolve().parent.parent / "compose/keycloak/default-client-scopes.json"
+CLIENT_DEFAULT_SCOPES = ["web-origins", "acr", "profile", "roles", "basic", "email"]
+CLIENT_OPTIONAL_SCOPES = ["address", "phone", "offline_access", "organization", "microprofile-jwt"]
+
+
+def smart_scope_names():
+    return sorted({s for v in SMART_SCOPES.values() for s in v})
+
+
+def client_scopes():
+    builtin = json.loads(DEFAULTS_FILE.read_text())["clientScopes"]
+    smart = [{"name": s, "description": f"SMART App Launch v2 scope {s}", "protocol": "openid-connect",
+              "attributes": {"include.in.token.scope": "true", "display.on.consent.screen": "false"}}
+             for s in smart_scope_names()]
+    return builtin + smart
+
+
+def scope_mappings():
+    return [{"clientScope": s, "roles": sorted(r for r, v in SMART_SCOPES.items() if s in v)}
+            for s in smart_scope_names()]
 
 ATTRS = ["iua_subject_role", "iua_purpose_of_use", "iua_subject_organization_id"]
 
@@ -97,12 +127,16 @@ def realm():
         "organizationsEnabled": False,                # avoid built-in `organization` claim
         "roles": {"realm": [{"name": r} for r in roles]},
         "users": users,
+        "clientScopes": client_scopes(),
+        "scopeMappings": scope_mappings(),
         "clients": [{
             "clientId": CLIENT_ID, "enabled": True, "publicClient": True,
             "directAccessGrantsEnabled": True,        # D-KC-3: password grant, test only
             "standardFlowEnabled": False, "implicitFlowEnabled": False,
             "serviceAccountsEnabled": False, "fullScopeAllowed": True,
             "protocol": "openid-connect",
+            "defaultClientScopes": CLIENT_DEFAULT_SCOPES + smart_scope_names(),
+            "optionalClientScopes": CLIENT_OPTIONAL_SCOPES,
             "protocolMappers": [
                 attr_mapper("iua_subject_role", "extensions.ihe_iua.subject_role"),
                 attr_mapper("iua_purpose_of_use", "extensions.ihe_iua.purpose_of_use"),
@@ -121,4 +155,4 @@ if __name__ == "__main__":
     out.write_text(json.dumps(realm(), indent=2) + "\n")
     print(f"wrote {out}")
     for u in USERS:
-        print(f"  {u[0]:<17} role={u[1]:<12} pou={u[2]:<6} -> {u[4]}")
+        print(f"  {u[0]:<17} role={u[1]:<12} pou={u[2]:<6} scopes={' '.join(SMART_SCOPES[u[1]])} -> {u[4]}")

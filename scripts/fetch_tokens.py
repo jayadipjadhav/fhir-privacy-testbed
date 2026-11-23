@@ -20,7 +20,7 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from gen_realm import CLIENT_ID, PASSWORD, REALM, USERS  # single source of truth for test users
+from gen_realm import CLIENT_ID, PASSWORD, REALM, SMART_SCOPES, USERS  # single source of truth for test users
 
 EXPECTED_ISS = f"http://keycloak:8080/realms/{REALM}"
 
@@ -57,17 +57,19 @@ def main():
             "subject_role": [x.get("code") for x in iua.get("subject_role", [])],
             "purpose_of_use": [x.get("code") for x in iua.get("purpose_of_use", [])],
             "subject_organization_id": iua.get("subject_organization_id"),
+            "smart_scopes": sorted(s for s in c.get("scope", "").split() if s.startswith(("user/", "patient/", "system/"))),
         }
         if got["iss"] != EXPECTED_ISS: problems.append(f"{username}: iss={got['iss']}")
         if got["subject_role"] != [role] or role not in got["realm_roles"]: problems.append(f"{username}: role {got}")
         if got["purpose_of_use"] != [pou]: problems.append(f"{username}: purpose_of_use {got['purpose_of_use']}")
         if got["subject_organization_id"] != org: problems.append(f"{username}: org {got['subject_organization_id']}")
+        if got["smart_scopes"] != sorted(SMART_SCOPES[role]): problems.append(f"{username}: SMART scopes {got['smart_scopes']}")
         remaining = c["exp"] - time.time()
         if remaining < a.min_validity: problems.append(f"{username}: expires in {remaining:.0f}s")
         out[username] = {"access_token": tok, "exp": c["exp"], "claims": got,
                          "token_bytes": len(tok), "iua_extension": iua}
         print(f"  {username:<17} roles={got['realm_roles']} pou={got['purpose_of_use']} "
-              f"org={got['subject_organization_id']} valid={remaining/60:.0f}min len={len(tok)}B")
+              f"org={got['subject_organization_id']} scopes={','.join(got['smart_scopes'])} valid={remaining/60:.0f}min len={len(tok)}B")
 
     if problems:
         print("TOKEN CHECK FAILED:\n  " + "\n  ".join(problems), file=sys.stderr)

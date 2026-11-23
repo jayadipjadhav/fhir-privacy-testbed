@@ -1,0 +1,175 @@
+{
+ "format": "fhirbench-policy/1",
+ "size": 10,
+ "complexity": "medium",
+ "params": {
+  "allowed_types": [
+   "Patient",
+   "Observation"
+  ],
+  "redact_fields": {
+   "Patient": [
+    "name",
+    "identifier",
+    "telecom",
+    "address",
+    "birthDate"
+   ],
+   "Observation": [
+    "performer",
+    "note"
+   ]
+  },
+  "restricted_label": {
+   "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+   "code": "R"
+  }
+ },
+ "rules": [
+  {
+   "id": "r0001",
+   "org": "urn:fhirbench:org:system-a",
+   "purpose": "TREAT",
+   "role": "clinician",
+   "padding": false,
+   "conditions": [
+    "smart_scope",
+    "resource_type_allowed",
+    "search_has_patient",
+    "patient_in_token_org"
+   ],
+   "obligations": []
+  },
+  {
+   "id": "r0002",
+   "org": "urn:fhirbench:org:system-a",
+   "purpose": "HRESCH",
+   "role": "researcher",
+   "padding": false,
+   "conditions": [
+    "smart_scope",
+    "resource_type_allowed",
+    "search_has_patient"
+   ],
+   "obligations": [
+    "redact"
+   ]
+  },
+  {
+   "id": "r0003",
+   "org": "urn:fhirbench:org:system-b",
+   "purpose": "TREAT",
+   "role": "clinician",
+   "padding": false,
+   "conditions": [
+    "smart_scope",
+    "resource_type_allowed",
+    "search_has_patient",
+    "patient_in_token_org"
+   ],
+   "obligations": []
+  },
+  {
+   "id": "r0004",
+   "org": "urn:fhirbench:org:system-b",
+   "purpose": "HRESCH",
+   "role": "researcher",
+   "padding": false,
+   "conditions": [
+    "smart_scope",
+    "resource_type_allowed",
+    "search_has_patient"
+   ],
+   "obligations": [
+    "redact"
+   ]
+  },
+  {
+   "id": "r0005",
+   "org": "urn:fhirbench:org:system-c",
+   "purpose": "TREAT",
+   "role": "clinician",
+   "padding": false,
+   "conditions": [
+    "smart_scope",
+    "resource_type_allowed",
+    "search_has_patient",
+    "patient_in_token_org"
+   ],
+   "obligations": []
+  },
+  {
+   "id": "r0006",
+   "org": "urn:fhirbench:org:system-c",
+   "purpose": "HRESCH",
+   "role": "researcher",
+   "padding": false,
+   "conditions": [
+    "smart_scope",
+    "resource_type_allowed",
+    "search_has_patient"
+   ],
+   "obligations": [
+    "redact"
+   ]
+  },
+  {
+   "id": "r0007",
+   "org": "urn:fhirbench:org:system-d",
+   "purpose": "TREAT",
+   "role": "clinician",
+   "padding": false,
+   "conditions": [
+    "smart_scope",
+    "resource_type_allowed",
+    "search_has_patient",
+    "patient_in_token_org"
+   ],
+   "obligations": []
+  },
+  {
+   "id": "r0008",
+   "org": "urn:fhirbench:org:system-d",
+   "purpose": "HRESCH",
+   "role": "researcher",
+   "padding": false,
+   "conditions": [
+    "smart_scope",
+    "resource_type_allowed",
+    "search_has_patient"
+   ],
+   "obligations": [
+    "redact"
+   ]
+  },
+  {
+   "id": "r0009",
+   "org": "urn:fhirbench:org:system-e",
+   "purpose": "TREAT",
+   "role": "clinician",
+   "padding": false,
+   "conditions": [
+    "smart_scope",
+    "resource_type_allowed",
+    "search_has_patient",
+    "patient_in_token_org"
+   ],
+   "obligations": []
+  },
+  {
+   "id": "r0010",
+   "org": "urn:fhirbench:org:system-e",
+   "purpose": "HRESCH",
+   "role": "researcher",
+   "padding": false,
+   "conditions": [
+    "smart_scope",
+    "resource_type_allowed",
+    "search_has_patient"
+   ],
+   "obligations": [
+    "redact"
+   ]
+  }
+ ]
+}

@@ -35,7 +35,7 @@ for d in p100 p1000 p5000; do
 done
 
 echo "== images (pinned by digest; never pulled during runs)"
-for var in POSTGRES_IMAGE HAPI_IMAGE KEYCLOAK_IMAGE K6_IMAGE JRE_IMAGE; do
+for var in POSTGRES_IMAGE HAPI_IMAGE KEYCLOAK_IMAGE K6_IMAGE JRE_IMAGE OPA_IMAGE; do
   img=${!var}
   if ! docker image inspect "$img" >/dev/null 2>&1 && ! $check_only; then docker pull -q "$img" >/dev/null; fi
   docker image inspect "$img" >/dev/null 2>&1 && ok "$var" || bad "$var ($img)"

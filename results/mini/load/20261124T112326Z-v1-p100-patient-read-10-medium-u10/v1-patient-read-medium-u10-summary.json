@@ -1,0 +1,97 @@
+{
+  "variant": "v1",
+  "workload": "patient-read",
+  "dataset": "p100",
+  "complexity": "medium",
+  "vus": 10,
+  "seed": 42,
+  "warmup": "30s",
+  "duration": "60s",
+  "base": "http://gateway:8080/fhir",
+  "measured": {
+    "requests": 217460,
+    "rps": 3624.3,
+    "latency_ms": {
+      "max": 141.119,
+      "count": 217460,
+      "avg": 2.676,
+      "min": 0.76,
+      "med": 1.918,
+      "p(90)": 3.061,
+      "p(95)": 5.776,
+      "p(99)": 19.373
+    },
+    "latency_allowed_ms": {
+      "min": 0.76,
+      "med": 1.918,
+      "p(90)": 3.061,
+      "p(95)": 5.776,
+      "p(99)": 19.373,
+      "max": 141.119,
+      "count": 217460,
+      "avg": 2.676
+    },
+    "latency_denied_ms": null,
+    "server_timing_ms": {
+      "tok": {
+        "count": 217460,
+        "avg": 0.038,
+        "min": 0.026,
+        "med": 0.029,
+        "p(90)": 0.058,
+        "p(95)": 0.095,
+        "p(99)": 0.111,
+        "max": 12.93
+      },
+      "dec": {
+        "med": 0,
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 0.001,
+        "max": 0.069,
+        "count": 217460,
+        "avg": 0,
+        "min": 0
+      },
+      "up": {
+        "avg": 1.421,
+        "min": 0.478,
+        "med": 1.285,
+        "p(90)": 1.928,
+        "p(95)": 2.224,
+        "p(99)": 3.766,
+        "max": 109.779,
+        "count": 217460
+      },
+      "post": {
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0.058,
+        "count": 217460,
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(90)": 0
+      }
+    },
+    "chk_passes": null
+  },
+  "oracle": {
+    "expected_allow": 217460,
+    "expected_deny": 0,
+    "decision_errors": 0,
+    "false_allow": 0,
+    "false_deny": 0,
+    "other_status": 0,
+    "policy_deny": 17397,
+    "policy_deny_rejected": 0,
+    "rejection_rate": 0,
+    "decision_correctness": 1,
+    "inspected_resources": 0,
+    "exposed_resources": 0,
+    "exposed_elements": 0,
+    "exposure_rate": null
+  },
+  "warmup_requests": 80102,
+  "thresholds_ok": true
+}

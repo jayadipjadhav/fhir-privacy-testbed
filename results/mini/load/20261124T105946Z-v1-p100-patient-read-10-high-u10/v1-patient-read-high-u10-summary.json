@@ -1,0 +1,97 @@
+{
+  "variant": "v1",
+  "workload": "patient-read",
+  "dataset": "p100",
+  "complexity": "high",
+  "vus": 10,
+  "seed": 42,
+  "warmup": "5s",
+  "duration": "15s",
+  "base": "http://gateway:8080/fhir",
+  "measured": {
+    "requests": 25175,
+    "rps": 1678.3,
+    "latency_ms": {
+      "med": 4.139,
+      "p(90)": 9.443,
+      "p(95)": 18.259,
+      "p(99)": 32.918,
+      "max": 106.629,
+      "count": 25175,
+      "avg": 5.836,
+      "min": 1.232
+    },
+    "latency_allowed_ms": {
+      "avg": 5.836,
+      "min": 1.232,
+      "med": 4.139,
+      "p(90)": 9.443,
+      "p(95)": 18.259,
+      "p(99)": 32.918,
+      "max": 106.629,
+      "count": 25175
+    },
+    "latency_denied_ms": null,
+    "server_timing_ms": {
+      "tok": {
+        "p(90)": 0.08,
+        "p(95)": 0.106,
+        "p(99)": 0.131,
+        "max": 13.913,
+        "count": 23948,
+        "avg": 0.045,
+        "min": 0.028,
+        "med": 0.033
+      },
+      "dec": {
+        "max": 0.036,
+        "count": 23948,
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(90)": 0,
+        "p(95)": 0.001,
+        "p(99)": 0.002
+      },
+      "up": {
+        "med": 2.695,
+        "p(90)": 4.787,
+        "p(95)": 5.716,
+        "p(99)": 9.171,
+        "max": 30.452,
+        "count": 23948,
+        "avg": 3.077,
+        "min": 0.797
+      },
+      "post": {
+        "med": 0,
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0.006,
+        "count": 23948,
+        "avg": 0,
+        "min": 0
+      }
+    },
+    "chk_passes": null
+  },
+  "oracle": {
+    "expected_allow": 25175,
+    "expected_deny": 0,
+    "decision_errors": 1227,
+    "false_allow": 0,
+    "false_deny": 0,
+    "other_status": 1227,
+    "policy_deny": 2525,
+    "policy_deny_rejected": 0,
+    "rejection_rate": 0,
+    "decision_correctness": 0.951261,
+    "inspected_resources": 0,
+    "exposed_resources": 0,
+    "exposed_elements": 0,
+    "exposure_rate": null
+  },
+  "warmup_requests": 4282,
+  "thresholds_ok": false
+}

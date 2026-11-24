@@ -1,0 +1,106 @@
+{
+  "variant": "v2",
+  "workload": "patient-read",
+  "dataset": "p100",
+  "complexity": "high",
+  "vus": 10,
+  "seed": 42,
+  "warmup": "5s",
+  "duration": "15s",
+  "base": "http://gateway:8080/fhir",
+  "measured": {
+    "requests": 28036,
+    "rps": 1869.1,
+    "latency_ms": {
+      "p(95)": 15.324,
+      "p(99)": 27.846,
+      "max": 69.997,
+      "count": 28036,
+      "avg": 5.24,
+      "min": 0.131,
+      "med": 3.944,
+      "p(90)": 8.793
+    },
+    "latency_allowed_ms": {
+      "p(99)": 28.613,
+      "max": 69.997,
+      "count": 25204,
+      "avg": 5.599,
+      "min": 1.142,
+      "med": 4.148,
+      "p(90)": 9.296,
+      "p(95)": 15.897
+    },
+    "latency_denied_ms": {
+      "p(90)": 3.607,
+      "p(95)": 6.17,
+      "p(99)": 17.239,
+      "max": 38.449,
+      "count": 2832,
+      "avg": 2.049,
+      "min": 0.131,
+      "med": 1.189
+    },
+    "server_timing_ms": {
+      "tok": {
+        "count": 26988,
+        "avg": 0.042,
+        "min": 0.027,
+        "med": 0.032,
+        "p(90)": 0.051,
+        "p(95)": 0.1,
+        "p(99)": 0.126,
+        "max": 20.029
+      },
+      "dec": {
+        "min": 0.001,
+        "med": 0.003,
+        "p(90)": 0.01,
+        "p(95)": 0.015,
+        "p(99)": 0.027,
+        "max": 1.873,
+        "count": 26988,
+        "avg": 0.005
+      },
+      "up": {
+        "max": 37.267,
+        "count": 24156,
+        "avg": 3.143,
+        "min": 0.787,
+        "med": 2.73,
+        "p(90)": 4.935,
+        "p(95)": 5.934,
+        "p(99)": 9.959
+      },
+      "post": {
+        "med": 0,
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0.023,
+        "count": 24156,
+        "avg": 0,
+        "min": 0
+      }
+    },
+    "chk_passes": null
+  },
+  "oracle": {
+    "expected_allow": 25204,
+    "expected_deny": 2832,
+    "decision_errors": 1048,
+    "false_allow": 0,
+    "false_deny": 0,
+    "other_status": 1048,
+    "policy_deny": 2832,
+    "policy_deny_rejected": 2832,
+    "rejection_rate": 1,
+    "decision_correctness": 0.962619,
+    "inspected_resources": 0,
+    "exposed_resources": 0,
+    "exposed_elements": 0,
+    "exposure_rate": null
+  },
+  "warmup_requests": 4534,
+  "thresholds_ok": false
+}

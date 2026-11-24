@@ -1,0 +1,115 @@
+{
+  "variant": "v5",
+  "workload": "obs-search",
+  "dataset": "p100",
+  "complexity": "high",
+  "vus": 10,
+  "seed": 42,
+  "warmup": "5s",
+  "duration": "15s",
+  "base": "http://hapi:8080/fhir",
+  "measured": {
+    "requests": 5843,
+    "rps": 389.5,
+    "latency_ms": {
+      "max": 105.112,
+      "count": 5843,
+      "avg": 25.497,
+      "min": 0.363,
+      "med": 25.09,
+      "p(90)": 38.774,
+      "p(95)": 44.086,
+      "p(99)": 57.592
+    },
+    "latency_allowed_ms": {
+      "p(99)": 58.369,
+      "max": 105.112,
+      "count": 5253,
+      "avg": 27.899,
+      "min": 8.803,
+      "med": 26.249,
+      "p(90)": 39.661,
+      "p(95)": 45.054
+    },
+    "latency_denied_ms": {
+      "p(99)": 16.638,
+      "max": 27.283,
+      "count": 590,
+      "avg": 4.11,
+      "min": 0.363,
+      "med": 2.87,
+      "p(90)": 8.758,
+      "p(95)": 11.39
+    },
+    "server_timing_ms": {
+      "tok": {
+        "med": 0.152,
+        "p(90)": 0.209,
+        "p(95)": 0.255,
+        "p(99)": 3.842,
+        "max": 12.399,
+        "count": 5843,
+        "avg": 0.243,
+        "min": 0.05
+      },
+      "dec": {
+        "min": 0,
+        "med": 0.003,
+        "p(90)": 0.004,
+        "p(95)": 0.005,
+        "p(99)": 0.007,
+        "max": 6.441,
+        "count": 5843,
+        "avg": 0.004
+      },
+      "post": {
+        "p(99)": 0.008,
+        "max": 0.016,
+        "count": 1156,
+        "avg": 0.003,
+        "min": 0.001,
+        "med": 0.003,
+        "p(90)": 0.005,
+        "p(95)": 0.005
+      },
+      "chk": {
+        "avg": 0.022,
+        "min": 0.007,
+        "med": 0.014,
+        "p(90)": 0.025,
+        "p(95)": 0.03,
+        "p(99)": 0.053,
+        "max": 4.05,
+        "count": 5253
+      }
+    },
+    "chk_passes": {
+      "p(90)": 40,
+      "p(95)": 40,
+      "p(99)": 40,
+      "max": 40,
+      "count": 5253,
+      "avg": 39.573,
+      "min": 24,
+      "med": 40
+    }
+  },
+  "oracle": {
+    "expected_allow": 5253,
+    "expected_deny": 590,
+    "decision_errors": 0,
+    "false_allow": 0,
+    "false_deny": 0,
+    "other_status": 0,
+    "policy_deny": 590,
+    "policy_deny_rejected": 590,
+    "rejection_rate": 1,
+    "decision_correctness": 1,
+    "inspected_resources": 22109,
+    "exposed_resources": 0,
+    "exposed_elements": 0,
+    "exposure_rate": 0
+  },
+  "warmup_requests": 896,
+  "thresholds_ok": true
+}

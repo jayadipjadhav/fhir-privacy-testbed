@@ -1,0 +1,106 @@
+{
+  "variant": "v2",
+  "workload": "obs-search",
+  "dataset": "p100",
+  "complexity": "high",
+  "vus": 10,
+  "seed": 42,
+  "warmup": "5s",
+  "duration": "15s",
+  "base": "http://gateway:8080/fhir",
+  "measured": {
+    "requests": 6628,
+    "rps": 441.9,
+    "latency_ms": {
+      "avg": 22.405,
+      "min": 0.416,
+      "med": 21.403,
+      "p(90)": 35.496,
+      "p(95)": 41.991,
+      "p(99)": 59.448,
+      "max": 83.445,
+      "count": 6628
+    },
+    "latency_allowed_ms": {
+      "min": 8.223,
+      "med": 22.334,
+      "p(90)": 36.505,
+      "p(95)": 42.865,
+      "p(99)": 60.063,
+      "max": 83.445,
+      "count": 5967,
+      "avg": 24.711
+    },
+    "latency_denied_ms": {
+      "p(99)": 8.464,
+      "max": 16.124,
+      "count": 661,
+      "avg": 1.586,
+      "min": 0.416,
+      "med": 1.095,
+      "p(90)": 2.989,
+      "p(95)": 4.038
+    },
+    "server_timing_ms": {
+      "tok": {
+        "max": 3.435,
+        "count": 6628,
+        "avg": 0.097,
+        "min": 0.029,
+        "med": 0.084,
+        "p(90)": 0.149,
+        "p(95)": 0.17,
+        "p(99)": 0.256
+      },
+      "dec": {
+        "count": 6628,
+        "avg": 0.029,
+        "min": 0.003,
+        "med": 0.022,
+        "p(90)": 0.041,
+        "p(95)": 0.052,
+        "p(99)": 0.077,
+        "max": 3.856
+      },
+      "up": {
+        "avg": 21.731,
+        "min": 5.879,
+        "med": 19.516,
+        "p(90)": 32.73,
+        "p(95)": 39.088,
+        "p(99)": 55.01,
+        "max": 72.104,
+        "count": 5967
+      },
+      "post": {
+        "p(95)": 1.533,
+        "p(99)": 3.799,
+        "max": 35.125,
+        "count": 5967,
+        "avg": 0.322,
+        "min": 0,
+        "med": 0,
+        "p(90)": 1.153
+      }
+    },
+    "chk_passes": null
+  },
+  "oracle": {
+    "expected_allow": 5967,
+    "expected_deny": 661,
+    "decision_errors": 0,
+    "false_allow": 0,
+    "false_deny": 0,
+    "other_status": 0,
+    "policy_deny": 661,
+    "policy_deny_rejected": 661,
+    "rejection_rate": 1,
+    "decision_correctness": 1,
+    "inspected_resources": 25167,
+    "exposed_resources": 0,
+    "exposed_elements": 0,
+    "exposure_rate": 0
+  },
+  "warmup_requests": 865,
+  "thresholds_ok": true
+}

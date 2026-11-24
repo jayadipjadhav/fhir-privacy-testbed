@@ -136,6 +136,11 @@ services:
       - ./policies:/policies:ro                       # generated policies (D-POL-5)
       - ../data/policy/${DATASET}:/policy-data:ro     # patient organisation + opt-out (D-POL-1, D-POL-3)
     depends_on: [hapi, keycloak]
+    # D-GW-13: upstream opens a new TCP connection to HAPI per request (D-GW-5); with the kernel default (reuse of
+    # TIME_WAIT sockets on loopback only) the container's 28,232 local ports run out above ~470 req/s (HTTP 500).
+    # Namespaced to this container; every request still opens its own connection.
+    sysctls:
+      net.ipv4.tcp_tw_reuse: 1
     cpuset: "${CPUSET_GATEWAY}"
     cpus: ${CPUS_GATEWAY}
     mem_limit: ${MEM_GATEWAY}

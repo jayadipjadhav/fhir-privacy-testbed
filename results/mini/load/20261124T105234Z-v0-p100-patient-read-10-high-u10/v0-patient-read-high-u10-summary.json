@@ -1,0 +1,56 @@
+{
+  "variant": "v0",
+  "workload": "patient-read",
+  "dataset": "p100",
+  "complexity": "high",
+  "vus": 10,
+  "seed": 42,
+  "warmup": "5s",
+  "duration": "15s",
+  "base": "http://hapi:8080/fhir",
+  "measured": {
+    "requests": 52989,
+    "rps": 3532.6,
+    "latency_ms": {
+      "p(90)": 4.084,
+      "p(95)": 5.454,
+      "p(99)": 18.881,
+      "max": 61.134,
+      "count": 52989,
+      "avg": 2.79,
+      "min": 0.53,
+      "med": 2.01
+    },
+    "latency_allowed_ms": {
+      "p(99)": 18.881,
+      "max": 61.134,
+      "count": 52989,
+      "avg": 2.79,
+      "min": 0.53,
+      "med": 2.01,
+      "p(90)": 4.084,
+      "p(95)": 5.454
+    },
+    "latency_denied_ms": null,
+    "server_timing_ms": {},
+    "chk_passes": null
+  },
+  "oracle": {
+    "expected_allow": 52989,
+    "expected_deny": 0,
+    "decision_errors": 0,
+    "false_allow": 0,
+    "false_deny": 0,
+    "other_status": 0,
+    "policy_deny": 5328,
+    "policy_deny_rejected": 0,
+    "rejection_rate": 0,
+    "decision_correctness": 1,
+    "inspected_resources": 0,
+    "exposed_resources": 0,
+    "exposed_elements": 0,
+    "exposure_rate": null
+  },
+  "warmup_requests": 7921,
+  "thresholds_ok": true
+}

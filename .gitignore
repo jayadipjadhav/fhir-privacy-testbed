@@ -3,6 +3,8 @@
 data/
 results/*/gc/
 results/**/raw/
+# k6 per-request output (~60 MB per run) stays on the host
+results/**/raw.json.gz
 __pycache__/
 *.pyc
 .venv/

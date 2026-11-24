@@ -1,0 +1,22 @@
+{
+  "variant": "v1",
+  "workload": "patient-read",
+  "dataset": "p100",
+  "seed": 42,
+  "user": "clinician-a",
+  "base": "http://gateway:8080/fhir",
+  "requests": 20842,
+  "rps": 694.7,
+  "failed_rate": 0,
+  "checks_rate": 1,
+  "latency_ms": {
+    "min": 0.68,
+    "med": 1.16,
+    "p(90)": 1.91,
+    "p(95)": 2.63,
+    "p(99)": 5.26,
+    "max": 796.33,
+    "avg": 1.39
+  },
+  "thresholds_ok": true
+}

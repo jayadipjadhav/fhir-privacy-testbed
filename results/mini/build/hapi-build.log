@@ -1,0 +1,86 @@
+ Image fhirbench/hapi:8.12.0-2-fhirbench1 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 935B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.46kB done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.5s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/hapiproject/hapi:v8.12.0-2@sha256:0ff86aac4c7bd13a1ee226444a70263bb46ed1c28ef543c30a44f865b80ca04e
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [build 4/9] ADD --chmod=644 --checksum=sha256:defc50d5066630d46737ba3077e1e13df7201baf5817394c9a4d3d23e2ad3019     https://repo1.maven.org/maven2/com/auth0/java-jwt/4.5.0/java-jwt-4.5.0.jar /ext/java-jwt-4.5.0.jar
+#8 DONE 0.0s
+
+#9 [build 1/9] FROM docker.io/library/maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+#9 resolve docker.io/library/maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584 done
+#9 DONE 0.0s
+
+#10 [hapi 1/1] FROM docker.io/hapiproject/hapi:v8.12.0-2@sha256:0ff86aac4c7bd13a1ee226444a70263bb46ed1c28ef543c30a44f865b80ca04e
+#10 resolve docker.io/hapiproject/hapi:v8.12.0-2@sha256:0ff86aac4c7bd13a1ee226444a70263bb46ed1c28ef543c30a44f865b80ca04e done
+#10 DONE 0.0s
+
+#11 [internal] load build context
+#11 transferring context: 6.16kB done
+#11 DONE 0.0s
+
+#12 [build 2/9] COPY --from=hapi /app/main.war /war/main.war
+#12 CACHED
+
+#13 [build 3/9] RUN mkdir -p /war/x && cd /war/x && jar xf ../main.war WEB-INF/lib WEB-INF/lib-provided  && ls WEB-INF/lib | grep -E "^(hapi-fhir-server|hapi-fhir-structures-r4|gson|jackson-databind)-[0-9]"
+#13 CACHED
+
+#14 [build 4/9] ADD --chmod=644 --checksum=sha256:defc50d5066630d46737ba3077e1e13df7201baf5817394c9a4d3d23e2ad3019     https://repo1.maven.org/maven2/com/auth0/java-jwt/4.5.0/java-jwt-4.5.0.jar /ext/java-jwt-4.5.0.jar
+#14 CACHED
+
+#15 [build 5/9] COPY hapi/fhirbench/src/ /src/
+#15 DONE 0.0s
+
+#16 [build 6/9] RUN CP="/war/x/WEB-INF/lib/*:/war/x/WEB-INF/lib-provided/*:/ext/java-jwt-4.5.0.jar"  && javac --release 17 -Xlint:all,-processing,-serial,-path -Werror -d /classes -cp "$CP" $(find /src -name '*.java')  && jar cf /ext/fhirbench-hapi.jar -C /classes .  && sha256sum /ext/*.jar > /ext/fhirbench-hapi.sha256
+#16 DONE 0.9s
+
+#17 [build 7/9] COPY gateway/fhirbench/policy-cases.json /check/policy-cases.json
+#17 DONE 0.0s
+
+#18 [build 8/9] COPY policies/ /check/policies/
+#18 DONE 0.0s
+
+#19 [build 9/9] RUN java -cp "/classes:/war/x/WEB-INF/lib/*:/war/x/WEB-INF/lib-provided/*:/ext/java-jwt-4.5.0.jar"       org.fhirbench.hapi.V5CasesCheck /check/policy-cases.json /check/policies
+#19 0.338 V5CasesCheck OK: 3564 decisions match the reference, 1116 returned-resource checks as expected
+#19 DONE 0.4s
+
+#10 [hapi 1/1] FROM docker.io/hapiproject/hapi:v8.12.0-2@sha256:0ff86aac4c7bd13a1ee226444a70263bb46ed1c28ef543c30a44f865b80ca04e
+#10 CACHED
+
+#20 [stage-2 2/2] COPY --from=build /ext/ /app/extra-classes/
+#20 DONE 0.0s
+
+#21 exporting to image
+#21 exporting layers 0.0s done
+#21 exporting manifest sha256:60544beafeee3444c2fa5777ce432a24651705b68c1f15375150b2fe0b3b863d done
+#21 exporting config sha256:ad10a13d244ad190adc04d413b6a6d62a93b1575ca4cabf07552b68199049cb1
+#21 exporting config sha256:ad10a13d244ad190adc04d413b6a6d62a93b1575ca4cabf07552b68199049cb1 done
+#21 exporting attestation manifest sha256:f223b23e37e187e53336e0d189bc26f6990e2bcba9a305be7a951f055ee33fbd done
+#21 exporting manifest list sha256:16c14bc60c3a5847924564944f9c60c20e78b8658c6c9596fbfae6a6feb83460 done
+#21 naming to docker.io/fhirbench/hapi:8.12.0-2-fhirbench1 done
+#21 unpacking to docker.io/fhirbench/hapi:8.12.0-2-fhirbench1 done
+#21 DONE 0.1s
+
+#22 resolving provenance for metadata file
+#22 DONE 0.0s
+ Image fhirbench/hapi:8.12.0-2-fhirbench1 Built 

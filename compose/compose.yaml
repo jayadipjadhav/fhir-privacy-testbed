@@ -1,7 +1,8 @@
 # FHIRBENCH testbed — single Compose project for all variants.
 #   V0: postgres + hapi (+ keycloak for token issuance only)
 #   V1: V0 + gateway (profile "gateway", ACCESS_CHECKER=permissive, RUN_MODE=DEV)
-#   Later: V2 = gateway image with inline-checker plugin; V3/V4 add profile "opa"; V5 overrides HAPI_IMAGE.
+#   V2: gateway with the inline checker; V3/V4: + profile "opa"; V5: no gateway, HAPI's own interceptors
+#   (HAPI_INTERCEPTORS from v5.env). Every variant runs the same HAPI image (D-V5-2).
 # CPU pinning, memory, heaps and Postgres sizing come from the host profile compose/hosts/<host>.env, and
 # GC logs go to results/<host>/gc (D-HOST-2). scripts/host.sh supplies both.
 # Use scripts/stack.sh rather than calling docker compose directly (it selects the dataset volume,
@@ -40,7 +41,15 @@ services:
     logging: *logging
 
   hapi:
-    image: ${HAPI_IMAGE}
+    # HAPI_IMAGE + the V5 interceptors in /app/extra-classes, inert unless HAPI_INTERCEPTORS names them (D-V5-2)
+    image: ${HAPI_BENCH_IMAGE}
+    build:
+      context: .                      # compose/: the build-time check needs compose/policies
+      dockerfile: hapi/Dockerfile
+      args:
+        MAVEN_IMAGE: ${MAVEN_IMAGE}
+        HAPI_BASE_IMAGE: ${HAPI_IMAGE}
+        HAPI_INPUTS_SHA: ${HAPI_INPUTS_SHA:-unknown}   # scripts/host.sh (D-V5-2)
     depends_on: [postgres]
     # Appended to the image's exec-form ENTRYPOINT; replaces the bundled application.yaml with the
     # vendored, diffable copy (compose/hapi/application.yaml vs application.upstream.yaml).
@@ -49,8 +58,16 @@ services:
       JAVA_TOOL_OPTIONS: >-
         -Xms${HEAP_HAPI} -Xmx${HEAP_HAPI} -XX:+AlwaysPreTouch -XX:+UseG1GC
         -Xlog:gc*,safepoint:file=/gclogs/hapi-gc-%t.log:time,uptime,level,tags:filecount=10,filesize=50m
+      # V5 only (D-V5-1): hapi.fhir.custom-interceptor-classes. Empty in V0-V4, which binds to an empty list, so no
+      # fhirbench class is loaded there; the FHIRBENCH_* and TOKEN_ISSUER settings below are then unused.
+      HAPI_FHIR_CUSTOMINTERCEPTORCLASSES: ${HAPI_INTERCEPTORS:-}
+      TOKEN_ISSUER: http://keycloak:8080/realms/fhirbench
+      FHIRBENCH_POLICY_DIR: /policies/${POLICY:-10-medium}
+      FHIRBENCH_POLICY_DATA_DIR: /policy-data
     volumes:
       - ./hapi/application.yaml:/configs/application.yaml:ro
+      - ./policies:/policies:ro                       # generated policies (D-POL-5), read by V5 only
+      - ../data/policy/${DATASET}:/policy-data:ro     # patient organisation + opt-out (D-POL-1, D-POL-3), V5 only
       - ../results/${HOST_ID:?HOST_ID must be set (scripts/host.sh)}/gc:/gclogs
     cpuset: "${CPUSET_HAPI}"
     cpus: ${CPUS_HAPI}

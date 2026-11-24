@@ -13,6 +13,10 @@ that variant must return (policy_ref.decide + observable):
                     the REDACTED coding appended to meta.security (D-POL-7); nothing else may change
 plus R1: a missing token and a token with a broken signature must be rejected (401) by enforcing variants.
 
+"Direct HAPI" is HAPI read without a token, which only V0-V4 allow. Every such run therefore saves the direct
+responses it used to data/policy/<dataset>/live-check-direct.json (and fails if they differ from the saved ones), and
+V5, where HAPI itself enforces (D-V5-1), compares against that snapshot: run the check on any other variant first.
+
 Requests: every realm user x {Patient read, Observation search} x patients chosen from the dataset's policy data
 (one per health system, an opted-out patient, a patient whose first Observation page holds restricted labels).
 Writes results/<host>/policy-check/<variant>-<dataset>-<policy>.json and exits 1 on any mismatch. Stdlib only.
@@ -67,8 +71,48 @@ def entries(body):
     return [e["resource"] for e in doc.get("entry", [])] if doc.get("resourceType") == "Bundle" else [doc]
 
 
-def pick_patients(patient_org, optout):
+class Direct:
+    """Direct-HAPI responses (resource lists), live in V0-V4 and from the dataset's snapshot in V5 (see above)."""
+
+    def __init__(self, dataset, live):
+        self.path = ROOT / "data/policy" / dataset / "live-check-direct.json"
+        self.live = live
+        self.saved = json.loads(self.path.read_text()) if self.path.exists() else None
+        if not live and self.saved is None:
+            sys.exit(f"no {self.path.relative_to(ROOT)}: run this check on another variant for this dataset first")
+        self.seen = {"patients": None, "responses": {}}
+
+    def get(self, path):
+        if self.live:
+            st, raw = get(HAPI, path)
+            if st != 200:
+                sys.exit(f"direct HAPI {path}: HTTP {st}")
+            res = entries(raw)
+        else:
+            if path not in self.saved["responses"]:
+                sys.exit(f"{path} is not in {self.path.relative_to(ROOT)}: rerun the check on another variant")
+            res = self.saved["responses"][path]
+        self.seen["responses"][path] = res
+        return res
+
+    def save(self):
+        if not self.live:
+            return
+        if self.saved is not None:
+            changed = sorted(k for k, v in self.seen["responses"].items()
+                             if k in self.saved["responses"] and self.saved["responses"][k] != v)
+            if changed or self.saved["patients"] != self.seen["patients"]:
+                sys.exit(f"direct HAPI responses differ from {self.path.relative_to(ROOT)} ({changed[:3]}): "
+                         "the loaded dataset changed")
+            self.seen["responses"] = {**self.saved["responses"], **self.seen["responses"]}
+        self.path.write_text(json.dumps(self.seen, separators=(",", ":")) + "\n")
+
+
+def pick_patients(patient_org, optout, direct):
     """One patient per system, an opted-out one, and one whose first search page has restricted Observations."""
+    if not direct.live:
+        direct.seen["patients"] = direct.saved["patients"]
+        return dict(direct.saved["patients"])
     chosen, by_sys = {}, {}
     for pid, org in sorted(patient_org.items(), key=lambda kv: int(kv[0]) if kv[0].isdigit() else kv[0]):
         if pid not in optout:
@@ -78,10 +122,10 @@ def pick_patients(patient_org, optout):
     for pid in sorted(patient_org):
         if pid in optout:
             continue
-        st, body = get(HAPI, SEARCH.format(pid))
-        if st == 200 and any(restricted(r) for r in entries(body)):
+        if any(restricted(r) for r in direct.get(SEARCH.format(pid))):
             chosen["labelled"] = pid
             break
+    direct.seen["patients"] = chosen
     return chosen
 
 
@@ -103,10 +147,25 @@ def running_config():
     return checker, policy, env.get("FHIRBENCH_APPLY_REDACTION")
 
 
+def hapi_config():
+    """(custom interceptor classes, policy dir) of the running HAPI container."""
+    out = subprocess.run(["docker", "inspect", "fhirbench-hapi-1", "--format",
+                          "{{range .Config.Env}}{{println .}}{{end}}"], capture_output=True, text=True)
+    if out.returncode != 0:
+        sys.exit("no HAPI container running: run scripts/stack.sh up first")
+    env = dict(l.split("=", 1) for l in out.stdout.splitlines() if "=" in l)
+    return env.get("HAPI_FHIR_CUSTOMINTERCEPTORCLASSES", ""), env.get("FHIRBENCH_POLICY_DIR")
+
+
 def check_stack(variant, policy):
     """Refuse to test a variant other than the one running (a stale stack would give misleading results)."""
     variant_env = dict(l.split("=", 1) for l in (ROOT / f"compose/variants/{variant}.env").read_text().splitlines()
                        if "=" in l and not l.startswith("#"))
+    interceptors, hapi_policy = hapi_config()
+    want_icp = variant_env.get("HAPI_INTERCEPTORS", "").split()[0] if variant_env.get("HAPI_INTERCEPTORS") else ""
+    if interceptors != want_icp or (want_icp and hapi_policy != f"/policies/{policy}"):
+        sys.exit(f"running HAPI (interceptors {interceptors!r}, policy {hapi_policy}) is not {variant} with policy "
+                 f"{policy}: run scripts/stack.sh up first")
     want = variant_env.get("GATEWAY_ACCESS_CHECKER", "").split()[0] if variant_env.get("GATEWAY_ACCESS_CHECKER") else None
     got = running_config()
     if want is None:
@@ -127,7 +186,8 @@ def main():
     optout = frozenset(json.loads((pdir / "optout.json").read_text())["patient_ids"])
     data, rules = PolicyData(patient_org, optout), canonical_rules(int(size))
     tokens = json.loads((ROOT / "data/tokens/tokens.json").read_text())["users"]
-    patients = pick_patients(patient_org, optout)
+    direct = Direct(dataset, live=variant != "v5")
+    patients = pick_patients(patient_org, optout, direct)
     if "labelled" not in patients:
         sys.exit("no patient with restricted Observations on the first page: cannot test filtering")
 
@@ -146,10 +206,8 @@ def main():
                     elif b'"resourceType":"Patient"' in body or b'"resourceType":"Observation"' in body:
                         problem = "403 body contains FHIR data"
                 else:
-                    _, raw = get(HAPI, path)
-                    direct = entries(raw)
                     got = entries(body) if st == 200 else None
-                    expect = [r for r in direct if not ("filter-restricted" in applied and restricted(r))]
+                    expect = [r for r in direct.get(path) if not ("filter-restricted" in applied and restricted(r))]
                     if st != 200:
                         problem = f"expected 200, got {st}"
                     elif [r.get("id") for r in got] != [r.get("id") for r in expect]:
@@ -186,6 +244,7 @@ def main():
                 failures.append(row)
             results.append(row)
 
+    direct.save()
     summary = {"variant": variant, "dataset": dataset, "policy": policy, "patients": patients,
                "requests": len(results), "failures": len(failures),
                "by_expected": {k: sum(1 for r in results if r["expected"] == k) for k in sorted({r["expected"] for r in results})},

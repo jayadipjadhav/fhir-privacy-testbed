@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Prepare this machine to run the testbed, or check that it is ready (D-HOST-2). Safe to re-run.
-#   scripts/setup_host.sh            install what is missing (needs internet): Synthea jar, volumes, images, gateway build
+#   scripts/setup_host.sh            install what is missing (needs internet): Synthea jar, volumes, images, gateway and HAPI builds
 #   scripts/setup_host.sh --check    offline preflight: verify everything is present, change nothing; exit 1 if not
 # Prerequisite: `echo <profile> > .host` (profiles in compose/hosts/). Steps per host type: docs/HOSTS.md.
 # Datasets are NOT built here (long-running): afterwards run scripts/build_dataset.sh p100|p1000|p5000.
@@ -47,6 +47,12 @@ fi
 if gateway_image_current; then
   ok "GATEWAY_IMAGE $GATEWAY_IMAGE (jar $(docker run --rm --entrypoint cat "$GATEWAY_IMAGE" /opt/gateway/fhir-gateway-exec.jar.sha256 | cut -c1-12)…)"
 else bad "GATEWAY_IMAGE $GATEWAY_IMAGE (missing or stale: built from source by scripts/setup_host.sh)"; fi
+if ! image_current hapi && ! $check_only; then   # HAPI_IMAGE + V5 interceptors (D-V5-2)
+  mkdir -p "$RESULTS/build"
+  dc v5 p100 build hapi > "$RESULTS/build/hapi-build.log" 2>&1 || { echo "HAPI build failed: $RESULTS_REL/build/hapi-build.log" >&2; exit 1; }
+fi
+if image_current hapi; then ok "HAPI_BENCH_IMAGE $HAPI_BENCH_IMAGE"
+else bad "HAPI_BENCH_IMAGE $HAPI_BENCH_IMAGE (missing or stale: built by scripts/setup_host.sh)"; fi
 
 echo "== Docker resources vs profile (full record: scripts/host_check.sh)"
 "$ROOT/scripts/host_check.sh" "setup" | sed 's/^/  /'

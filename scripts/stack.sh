@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Single entry point for the FHIRBENCH stack.
 #   stack.sh volumes                 create the external dataset volumes (idempotent)
-#   stack.sh up <v0|v1|v2|v3|v4> <p100|p1000|p5000> [policy]
+#   stack.sh up <v0|v1|v2|v3|v4|v5> <p100|p1000|p5000> [policy]
 #                                    (re)start measured services fresh for that variant + dataset; policy is
 #                                    <size>-<complexity> from compose/policies (default 10-medium; enforcing variants)
 #   stack.sh down                    stop/remove all containers (volumes are never removed)
@@ -56,7 +56,12 @@ cmd_up() {
   check_args "$variant" "$dataset"
   [[ -f "$ROOT/compose/policies/$POLICY/rules.json" ]] || { echo "unknown policy: $POLICY" >&2; exit 2; }
   [[ -f "$ROOT/data/policy/$dataset/patient-org.json" ]] || { echo "no policy data for $dataset (build_dataset.sh)" >&2; exit 2; }
-  if [[ "$variant" != "v0" ]] && ! gateway_image_current; then   # D-GW-9
+  local profiles
+  profiles=$(sed -n 's/^COMPOSE_PROFILES=//p' "$ROOT/compose/variants/$variant.env")
+  if ! image_current hapi; then   # D-V5-2
+    echo "HAPI image $HAPI_BENCH_IMAGE is missing or older than its sources: run scripts/setup_host.sh" >&2; exit 2
+  fi
+  if [[ ",$profiles," == *,gateway,* ]] && ! gateway_image_current; then   # D-GW-9
     echo "gateway image $GATEWAY_IMAGE is missing or older than its sources: run scripts/setup_host.sh" >&2; exit 2
   fi
   mkdir -p "$RESULTS/gc"
@@ -68,14 +73,12 @@ cmd_up() {
   wait_http keycloak "http://127.0.0.1:${KEYCLOAK_PORT}/realms/fhirbench" 180
   dc "$variant" "$dataset" up -d --no-deps hapi
   wait_http hapi "http://127.0.0.1:${HAPI_PORT}/fhir/metadata" 300
-  local profiles
-  profiles=$(sed -n 's/^COMPOSE_PROFILES=//p' "$ROOT/compose/variants/$variant.env")
   if [[ ",$profiles," == *,opa,* ]]; then   # V3/V4: external decision point (D-GW-10)
     python3 -I "$ROOT/scripts/opa_data.py" "$dataset"
     dc "$variant" "$dataset" up -d --no-deps opa
     wait_http opa "http://127.0.0.1:${OPA_PORT}/health" 60
   fi
-  if [[ "$variant" != "v0" ]]; then
+  if [[ ",$profiles," == *,gateway,* ]]; then
     dc "$variant" "$dataset" up -d --no-deps gateway
     wait_http gateway "http://127.0.0.1:${GATEWAY_PORT}/fhir/metadata" 180
   fi

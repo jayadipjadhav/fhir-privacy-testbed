@@ -1,0 +1,22 @@
+{
+  "variant": "v0",
+  "workload": "patient-read",
+  "dataset": "p100",
+  "seed": 42,
+  "user": "clinician-a",
+  "base": "http://hapi:8080/fhir",
+  "requests": 34086,
+  "rps": 1136.2,
+  "failed_rate": 0,
+  "checks_rate": 1,
+  "latency_ms": {
+    "avg": 0.84,
+    "min": 0.53,
+    "med": 0.69,
+    "p(90)": 1.18,
+    "p(95)": 1.5,
+    "p(99)": 2.77,
+    "max": 53.27
+  },
+  "thresholds_ok": true
+}

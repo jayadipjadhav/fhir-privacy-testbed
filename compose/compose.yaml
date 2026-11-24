@@ -105,10 +105,15 @@ services:
       FHIRBENCH_POLICY_DIR: /policies/${POLICY:-10-medium}
       FHIRBENCH_POLICY_DATA_DIR: /policy-data
       FHIRBENCH_APPLY_REDACTION: ${GATEWAY_APPLY_REDACTION:-false}
+      # V3/V4 checker (D-GW-10); loaded only when ACCESS_CHECKER=fhirbench-opa
+      FHIRBENCH_OPA_URL: http://opa:8181
+      FHIRBENCH_OPA_HTTP: ${GATEWAY_OPA_HTTP:-pooled}
       JAVA_TOOL_OPTIONS: >-
         -Xms${HEAP_GATEWAY} -Xmx${HEAP_GATEWAY} -XX:+AlwaysPreTouch -XX:+UseG1GC
         -Xlog:gc*,safepoint:file=/gclogs/gateway-gc-%t.log:time,uptime,level,tags:filecount=10,filesize=50m
         -Dlogging.level.com.google.fhir.gateway=WARN
+        -Dspring.autoconfigure.exclude=org.springframework.boot.autoconfigure.elasticsearch.ElasticsearchRestClientAutoConfiguration
+      # ^ D-GW-11: no Elasticsearch REST client/sniffer (pulled in by HAPI libraries; it retried localhost:9200)
     volumes:
       - ../results/${HOST_ID:?HOST_ID must be set (scripts/host.sh)}/gc:/gclogs
       - ./policies:/policies:ro                       # generated policies (D-POL-5)
@@ -119,6 +124,31 @@ services:
     mem_limit: ${MEM_GATEWAY}
     memswap_limit: ${MEM_GATEWAY}
     ports: ["127.0.0.1:${GATEWAY_PORT}:8080"]
+    logging: *logging
+
+  opa:
+    # V3/V4 decision point (scope.md §5, D-GW-10): the generated Rego for $POLICY plus the dataset's policy data,
+    # loaded once at start. Request logs off (they would add per-decision I/O), no version check (runs are offline).
+    profiles: [opa]
+    image: ${OPA_IMAGE}
+    command:
+      - run
+      - --server
+      - --addr=0.0.0.0:8181
+      - --log-level=error
+      - --skip-version-check
+      - /policy/policy.rego
+      - fhirbench:/opa-data/data.json
+    environment:
+      GOMAXPROCS: ${CPUS_OPA}             # Go scheduler threads = the vCPUs OPA is given
+    volumes:
+      - ./policies/${POLICY:-10-medium}:/policy:ro          # generated Rego (D-POL-5)
+      - ../data/policy/${DATASET}/opa:/opa-data:ro           # scripts/opa_data.py (D-POL-1, D-POL-3)
+    cpuset: "${CPUSET_OPA}"
+    cpus: ${CPUS_OPA}
+    mem_limit: ${MEM_OPA}
+    memswap_limit: ${MEM_OPA}
+    ports: ["127.0.0.1:${OPA_PORT}:8181"]
     logging: *logging
 
   # ---------------- tools (never started by `up`; run with `docker compose run`) ----------------

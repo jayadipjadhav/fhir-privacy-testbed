@@ -1,14 +1,14 @@
- Image fhirbench/fhir-gateway:0.5.0-54721bc-fhirbench2 Building 
+ Image fhirbench/fhir-gateway:0.5.0-54721bc-fhirbench4 Building 
 #1 [internal] load local bake definitions
 #1 reading from stdin 1.11kB done
 #1 DONE 0.0s
 
 #2 [internal] load build definition from Dockerfile
-#2 transferring dockerfile: 3.08kB done
+#2 transferring dockerfile: 3.40kB done
 #2 DONE 0.0s
 
 #3 resolve image config for docker-image://docker.io/docker/dockerfile:1
-#3 DONE 0.5s
+#3 DONE 0.6s
 
 #4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 #4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
@@ -36,7 +36,7 @@
 #10 DONE 0.0s
 
 #11 [internal] load build context
-#11 transferring context: 8.56kB done
+#11 transferring context: 5.71kB done
 #11 DONE 0.0s
 
 #12 [build  2/10] ADD https://github.com/ohs-foundation/fhir-gateway.git#54721bcd57b9c9af7f2e1c794db16d48cae306b8 /app
@@ -49,16 +49,20 @@
 #14 DONE 0.0s
 
 #15 [build  5/10] RUN git apply --verbose /patches/*.patch
-#15 0.070 Checking patch server/src/main/java/com/google/fhir/gateway/BearerAuthorizationInterceptor.java...
-#15 0.071 Applied patch server/src/main/java/com/google/fhir/gateway/BearerAuthorizationInterceptor.java cleanly.
+#15 0.084 Checking patch server/src/main/java/com/google/fhir/gateway/BearerAuthorizationInterceptor.java...
+#15 0.085 Applied patch server/src/main/java/com/google/fhir/gateway/BearerAuthorizationInterceptor.java cleanly.
+#15 0.085 Checking patch plugins/pom.xml...
+#15 0.085 Applied patch plugins/pom.xml cleanly.
+#15 0.085 Checking patch server/src/main/java/com/google/fhir/gateway/ExceptionUtil.java...
+#15 0.085 Applied patch server/src/main/java/com/google/fhir/gateway/ExceptionUtil.java cleanly.
 #15 DONE 0.1s
 
 #16 [build  6/10] COPY gateway/fhirbench/src/ /app/plugins/src/main/java/
 #16 DONE 0.0s
 
 #17 [build  7/10] RUN --mount=type=cache,target=/root/.m2     mvn --batch-mode -q package -pl exec -am       -DskipTests -Dspotless.check.skip=true -Dspotless.apply.skip=true       -Dlicense.skip=true -Djacoco.skip=true  && ls -l exec/target/fhir-gateway-exec.jar  && sha256sum exec/target/fhir-gateway-exec.jar > /fhir-gateway-exec.jar.sha256
-#17 6.064 -rw-r--r-- 1 root root 250684939 Nov 23 22:29 exec/target/fhir-gateway-exec.jar
-#17 DONE 6.3s
+#17 6.597 -rw-r--r-- 1 root root 251152277 Nov 24 00:19 exec/target/fhir-gateway-exec.jar
+#17 DONE 6.8s
 
 #18 [build  8/10] COPY gateway/fhirbench/policy-cases.json /check/policy-cases.json
 #18 DONE 0.0s
@@ -66,35 +70,38 @@
 #19 [build  9/10] COPY policies/ /check/policies/
 #19 DONE 0.0s
 
-#20 [build 10/10] RUN --mount=type=cache,target=/root/.m2     mvn --batch-mode -q -pl plugins dependency:build-classpath -Dmdep.outputFile=/check/cp.txt  && java -cp "plugins/target/classes:$(cat /check/cp.txt)"       com.google.fhir.gateway.plugin.fhirbench.PolicyCasesCheck /check/policy-cases.json /check/policies
-#20 1.135 PolicyCasesCheck OK: 3564 decisions match the reference
-#20 DONE 1.2s
+#20 [build 10/10] RUN --mount=type=cache,target=/root/.m2     mvn --batch-mode -q -pl plugins dependency:build-classpath -Dmdep.outputFile=/check/cp.txt  && mvn --batch-mode -q -pl plugins dependency:tree -DoutputFile=/dependency-tree.txt  && grep -E "open-policy-agent|jackson-(core|databind):" /dependency-tree.txt  && java -cp "plugins/target/classes:$(cat /check/cp.txt)"       com.google.fhir.gateway.plugin.fhirbench.PolicyCasesCheck /check/policy-cases.json /check/policies
+#20 2.035 |  +- com.fasterxml.jackson.core:jackson-databind:jar:2.20.1:compile
+#20 2.035 +- io.github.open-policy-agent:opa:jar:2.2.0:compile
+#20 2.035 |  +- com.fasterxml.jackson.core:jackson-core:jar:2.17.0:compile
+#20 2.124 PolicyCasesCheck OK: 3564 decisions match the reference
+#20 DONE 2.1s
 
 #9 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre@sha256:227118764cccd3c3294617061aaa93a08309c63a395eefa83e6b35032992ea99
 #9 CACHED
 
 #21 [stage-1 2/4] COPY --from=build /app/exec/target/fhir-gateway-exec.jar /opt/gateway/fhir-gateway-exec.jar
-#21 DONE 0.2s
+#21 DONE 0.1s
 
-#22 [stage-1 3/4] COPY --from=build /fhir-gateway-exec.jar.sha256 /opt/gateway/
+#22 [stage-1 3/4] COPY --from=build /fhir-gateway-exec.jar.sha256 /dependency-tree.txt /opt/gateway/
 #22 DONE 0.0s
 
 #23 [stage-1 4/4] RUN useradd --system --uid 10001 gateway
-#23 0.060 useradd warning: gateway's uid 10001 is greater than SYS_UID_MAX 999
+#23 0.063 useradd warning: gateway's uid 10001 is greater than SYS_UID_MAX 999
 #23 DONE 0.1s
 
 #24 exporting to image
 #24 exporting layers
 #24 exporting layers 3.1s done
-#24 exporting manifest sha256:8f6b5bf83243c7ac7eb4aa7aea25fa65d853ee127b9104fcb65545bd86c00ebe done
-#24 exporting config sha256:8190d17bd0a8735fed01e7965f0b0b5d08ebe86ab9d2813a76f8abdcabe98923 done
-#24 exporting attestation manifest sha256:bdaa2ec614288562dbc9867d5e7bc9d557ad8d59c2381f6ad7372db370604dce done
-#24 exporting manifest list sha256:b2a3c6ffa9d23b1999fd0f8a0a0153c1f770e375f7e1220f55adb9619a89398f done
-#24 naming to docker.io/fhirbench/fhir-gateway:0.5.0-54721bc-fhirbench2 done
-#24 unpacking to docker.io/fhirbench/fhir-gateway:0.5.0-54721bc-fhirbench2
-#24 unpacking to docker.io/fhirbench/fhir-gateway:0.5.0-54721bc-fhirbench2 0.7s done
+#24 exporting manifest sha256:1c5ed1b092c7e71000e0d1390a9d1d7a039e40e5c5af73cf31baca66e4f1199a done
+#24 exporting config sha256:982f7fc1af78a88f4b035c95e05c1fe7442efa28f18555284c72edaf54056fdd done
+#24 exporting attestation manifest sha256:e873f158071a24cf519694dcaecc634a41630ce118da61b11a3799f105441532 done
+#24 exporting manifest list sha256:f330f0687596373ce65f20ffcd6c46e0716045ff3c8ca48eaefa9571ee47dfcc done
+#24 naming to docker.io/fhirbench/fhir-gateway:0.5.0-54721bc-fhirbench4 done
+#24 unpacking to docker.io/fhirbench/fhir-gateway:0.5.0-54721bc-fhirbench4
+#24 unpacking to docker.io/fhirbench/fhir-gateway:0.5.0-54721bc-fhirbench4 0.7s done
 #24 DONE 3.8s
 
 #25 resolving provenance for metadata file
 #25 DONE 0.0s
- Image fhirbench/fhir-gateway:0.5.0-54721bc-fhirbench2 Built 
+ Image fhirbench/fhir-gateway:0.5.0-54721bc-fhirbench4 Built 

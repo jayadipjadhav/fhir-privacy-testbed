@@ -1,0 +1,59 @@
+diff --git a/server/src/main/java/com/google/fhir/gateway/ExceptionUtil.java b/server/src/main/java/com/google/fhir/gateway/ExceptionUtil.java
+index 5edb826..7650b98 100644
+--- a/server/src/main/java/com/google/fhir/gateway/ExceptionUtil.java
++++ b/server/src/main/java/com/google/fhir/gateway/ExceptionUtil.java
+@@ -15,6 +15,8 @@
+  */
+ package com.google.fhir.gateway;
+ 
++import ca.uhn.fhir.rest.server.exceptions.AuthenticationException;
++import ca.uhn.fhir.rest.server.exceptions.BaseServerResponseException;
+ import com.google.common.base.Preconditions;
+ import java.lang.reflect.InvocationTargetException;
+ import javax.annotation.Nullable;
+@@ -28,20 +30,37 @@ public class ExceptionUtil {
+       @Nullable Exception origException,
+       Class<T> runTimeExceptionClass) {
+     Preconditions.checkNotNull(runTimeExceptionClass);
+-    // logging the error message followed by the stack trace.
+-    if (origException == null) {
+-      logger.error(errorMessage, new Exception("stack-trace"));
+-    } else {
+-      logger.error(errorMessage, origException);
+-    }
++    RuntimeException toThrow;
+     try {
+-      throw runTimeExceptionClass.getDeclaredConstructor(String.class).newInstance(errorMessage);
++      toThrow = runTimeExceptionClass.getDeclaredConstructor(String.class).newInstance(errorMessage);
+     } catch (InstantiationException
+         | IllegalAccessException
+         | NoSuchMethodException
+         | InvocationTargetException e) {
+-      throw new RuntimeException(errorMessage);
++      toThrow = new RuntimeException(errorMessage);
++    }
++    // fhirbench (D-GW-12): HAPI's rule, "No stack traces for non-server internal errors": each client error
++    // (4xx) leaves exactly one WARN line and no stack trace. 403 and other 4xx get that line from HAPI's
++    // ExceptionHandlingInterceptor when the exception reaches it, so here they go to DEBUG. 401 is the exception:
++    // the gateway's HAPI 8.0.0 RestfulServer answers AuthenticationException as plain text without logging
++    // (HAPI 8.12.0 no longer does), so its one WARN line is written here. Server errors (5xx, non-HAPI
++    // exceptions) keep upstream's ERROR with stack trace.
++    if (toThrow instanceof AuthenticationException) {
++      logger.warn("{} (HTTP 401)", errorMessage);
++    } else if (toThrow instanceof BaseServerResponseException
++        && ((BaseServerResponseException) toThrow).getStatusCode() < 500) {
++      if (origException == null) {
++        logger.debug(errorMessage);
++      } else {
++        logger.debug(errorMessage, origException);
++      }
++    } else if (origException == null) {
++      // logging the error message followed by the stack trace.
++      logger.error(errorMessage, new Exception("stack-trace"));
++    } else {
++      logger.error(errorMessage, origException);
+     }
++    throw toThrow;
+   }
+ 
+   static <T extends RuntimeException> void throwRuntimeExceptionAndLog(

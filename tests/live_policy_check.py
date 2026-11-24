@@ -75,13 +75,21 @@ def pick_patients(patient_org, optout):
 
 
 def running_config():
-    """ACCESS_CHECKER and FHIRBENCH_POLICY_DIR of the running gateway, or None if no gateway runs."""
+    """(ACCESS_CHECKER, policy) of the running stack, or None if no gateway runs. The policy is the gateway's
+    FHIRBENCH_POLICY_DIR for V2, and the policy directory mounted into OPA for V3/V4 (OPA decides there)."""
     out = subprocess.run(["docker", "inspect", "fhirbench-gateway-1", "--format",
                           "{{range .Config.Env}}{{println .}}{{end}}"], capture_output=True, text=True)
     if out.returncode != 0:
         return None
     env = dict(l.split("=", 1) for l in out.stdout.splitlines() if "=" in l)
-    return env.get("ACCESS_CHECKER"), env.get("FHIRBENCH_POLICY_DIR")
+    checker, policy = env.get("ACCESS_CHECKER"), env.get("FHIRBENCH_POLICY_DIR")
+    if checker == "fhirbench-opa":
+        out = subprocess.run(["docker", "inspect", "fhirbench-opa-1", "--format",
+                              '{{range .Mounts}}{{if eq .Destination "/policy"}}{{.Source}}{{end}}{{end}}'],
+                             capture_output=True, text=True)
+        src = out.stdout.strip()
+        policy = f"/policies/{src.rsplit('/', 1)[1]}" if out.returncode == 0 and src else None
+    return checker, policy, env.get("FHIRBENCH_APPLY_REDACTION")
 
 
 def check_stack(variant, policy):
@@ -92,7 +100,9 @@ def check_stack(variant, policy):
     got = running_config()
     if want is None:
         return                      # V0/V5: no gateway checker to compare
-    if got is None or got[0] != want or (want == "fhirbench" and got[1] != f"/policies/{policy}"):
+    redaction = variant_env.get("GATEWAY_APPLY_REDACTION", "false").split()[0]
+    if (got is None or got[0] != want or (want != "permissive" and got[1] != f"/policies/{policy}")
+            or got[2] != redaction):
         sys.exit(f"running gateway {got} is not {variant} with policy {policy}: run scripts/stack.sh up first")
 
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Single entry point for the FHIRBENCH stack.
 #   stack.sh volumes                 create the external dataset volumes (idempotent)
-#   stack.sh up <v0|v1|v2> <p100|p1000|p5000> [policy]
+#   stack.sh up <v0|v1|v2|v3> <p100|p1000|p5000> [policy]
 #                                    (re)start measured services fresh for that variant + dataset; policy is
 #                                    <size>-<complexity> from compose/policies (default 10-medium; enforcing variants)
 #   stack.sh down                    stop/remove all containers (volumes are never removed)
@@ -62,12 +62,19 @@ cmd_up() {
   mkdir -p "$RESULTS/gc"
   echo "== stack up: host=$HOST_ID variant=$variant dataset=$dataset"
   # Measured services always start fresh (containers restarted between runs, scope.md §4).
-  dc "$variant" "$dataset" --profile gateway rm -sf gateway hapi postgres >/dev/null 2>&1 || true
+  dc "$variant" "$dataset" --profile gateway --profile opa rm -sf gateway opa hapi postgres >/dev/null 2>&1 || true
   dc "$variant" "$dataset" up -d postgres;  wait_pg
   dc "$variant" "$dataset" up -d keycloak   # kept running across runs; not measured
   wait_http keycloak "http://127.0.0.1:${KEYCLOAK_PORT}/realms/fhirbench" 180
   dc "$variant" "$dataset" up -d --no-deps hapi
   wait_http hapi "http://127.0.0.1:${HAPI_PORT}/fhir/metadata" 300
+  local profiles
+  profiles=$(sed -n 's/^COMPOSE_PROFILES=//p' "$ROOT/compose/variants/$variant.env")
+  if [[ ",$profiles," == *,opa,* ]]; then   # V3/V4: external decision point (D-GW-10)
+    python3 -I "$ROOT/scripts/opa_data.py" "$dataset"
+    dc "$variant" "$dataset" up -d --no-deps opa
+    wait_http opa "http://127.0.0.1:${OPA_PORT}/health" 60
+  fi
   if [[ "$variant" != "v0" ]]; then
     dc "$variant" "$dataset" up -d --no-deps gateway
     wait_http gateway "http://127.0.0.1:${GATEWAY_PORT}/fhir/metadata" 180
@@ -76,7 +83,7 @@ cmd_up() {
 }
 
 cmd_down() {
-  dc v1 "${DATASET:-p100}" --profile gateway --profile tools down --remove-orphans   # never -v
+  dc v1 "${DATASET:-p100}" --profile gateway --profile opa --profile tools down --remove-orphans   # never -v
 }
 
 cmd_status() {

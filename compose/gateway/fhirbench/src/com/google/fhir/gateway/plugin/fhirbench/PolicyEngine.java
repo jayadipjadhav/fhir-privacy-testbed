@@ -87,9 +87,7 @@ public final class PolicyEngine {
 
   private final List<Rule> rules;
   private final Set<String> allowedTypes;
-  private final Map<String, List<String>> redactFields;
-  private final String restrictedSystem;
-  private final String restrictedCode;
+  private final ResponseRules responseRules;
   private final Map<String, String> patientOrg;
   private final Set<String> optout;
   private final String policyName;
@@ -108,14 +106,7 @@ public final class PolicyEngine {
     this.rules = List.copyOf(list);
     JsonObject params = policy.getAsJsonObject("params");
     this.allowedTypes = Set.copyOf(strings(params.getAsJsonArray("allowed_types")));
-    Map<String, List<String>> rf = new HashMap<>();
-    for (Map.Entry<String, JsonElement> e : params.getAsJsonObject("redact_fields").entrySet()) {
-      rf.put(e.getKey(), List.copyOf(strings(e.getValue().getAsJsonArray())));
-    }
-    this.redactFields = Map.copyOf(rf);
-    JsonObject label = params.getAsJsonObject("restricted_label");
-    this.restrictedSystem = label.get("system").getAsString();
-    this.restrictedCode = label.get("code").getAsString();
+    this.responseRules = ResponseRules.fromPolicy(policy);
     this.patientOrg = Map.copyOf(patientOrg);
     this.optout = Set.copyOf(optout);
     this.policyName = policy.get("size").getAsInt() + "-" + policy.get("complexity").getAsString();
@@ -202,16 +193,8 @@ public final class PolicyEngine {
     return false;
   }
 
-  public List<String> redactFields(String resourceType) {
-    return redactFields.getOrDefault(resourceType, List.of());
-  }
-
-  public String restrictedSystem() {
-    return restrictedSystem;
-  }
-
-  public String restrictedCode() {
-    return restrictedCode;
+  ResponseRules responseRules() {
+    return responseRules;
   }
 
   public String policyName() {

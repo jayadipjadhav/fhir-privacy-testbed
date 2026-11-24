@@ -6,8 +6,10 @@
 # spotless formatting check, which we skip) and the test run.
 # Our V2 checker (D-GW-8) is compiled into the same jar: its sources are copied into upstream's plugins module
 # before the build, so V1-V4 run one identical binary and differ only in configuration.
-# One upstream patch (D-GW-9, gateway/patches/): BearerAuthorizationInterceptor sends per-request component times
-# (token verification, access decision, upstream call, post-processing) in a Server-Timing response header.
+# Upstream patches (gateway/patches/): 0001 (D-GW-9) sends per-request component times (token verification, access
+# decision, upstream call, post-processing) in a Server-Timing response header; 0002 (D-GW-10) adds the OPA Java SDK
+# to the plugins module for the V3/V4 checker; 0003 (D-GW-12) logs client errors (4xx) without a stack trace, as HAPI
+# does.
 # Build context is compose/ (so the build-time policy check can see compose/policies).
 
 ARG MAVEN_IMAGE
@@ -34,6 +36,8 @@ COPY gateway/fhirbench/policy-cases.json /check/policy-cases.json
 COPY policies/ /check/policies/
 RUN --mount=type=cache,target=/root/.m2 \
     mvn --batch-mode -q -pl plugins dependency:build-classpath -Dmdep.outputFile=/check/cp.txt \
+ && mvn --batch-mode -q -pl plugins dependency:tree -DoutputFile=/dependency-tree.txt \
+ && grep -E "open-policy-agent|jackson-(core|databind):" /dependency-tree.txt \
  && java -cp "plugins/target/classes:$(cat /check/cp.txt)" \
       com.google.fhir.gateway.plugin.fhirbench.PolicyCasesCheck /check/policy-cases.json /check/policies
 
@@ -46,7 +50,7 @@ LABEL org.opencontainers.image.source="https://github.com/ohs-foundation/fhir-ga
       org.opencontainers.image.version="0.5.0" \
       fhirbench.inputs_sha256="${GATEWAY_INPUTS_SHA}"
 COPY --from=build /app/exec/target/fhir-gateway-exec.jar /opt/gateway/fhir-gateway-exec.jar
-COPY --from=build /fhir-gateway-exec.jar.sha256 /opt/gateway/
+COPY --from=build /fhir-gateway-exec.jar.sha256 /dependency-tree.txt /opt/gateway/
 RUN useradd --system --uid 10001 gateway
 USER 10001
 EXPOSE 8080

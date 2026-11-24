@@ -26,7 +26,7 @@ final class ResponseFilter {
   private ResponseFilter() {}
 
   /** Applies the obligations and returns the new body. */
-  static String apply(Reader body, PolicyEngine engine, boolean filterRestricted, boolean redact) {
+  static String apply(Reader body, ResponseRules rules, boolean filterRestricted, boolean redact) {
     JsonObject root = JsonParser.parseReader(body).getAsJsonObject();
     if ("Bundle".equals(type(root))) {
       JsonArray entries = root.getAsJsonArray("entry");
@@ -38,20 +38,20 @@ final class ResponseFilter {
           if (res == null) {
             continue;
           }
-          if (filterRestricted && isRestricted(res, engine)) {
+          if (filterRestricted && isRestricted(res, rules)) {
             it.remove();
           } else if (redact) {
-            redact(res, engine);
+            redact(res, rules);
           }
         }
       }
     } else if (redact) {
-      redact(root, engine);
+      redact(root, rules);
     }
     return root.toString();
   }
 
-  static boolean isRestricted(JsonObject res, PolicyEngine engine) {
+  static boolean isRestricted(JsonObject res, ResponseRules rules) {
     JsonObject meta = res.getAsJsonObject("meta");
     JsonArray security = meta == null ? null : meta.getAsJsonArray("security");
     if (security == null) {
@@ -60,16 +60,16 @@ final class ResponseFilter {
     for (JsonElement e : security) {
       JsonObject c = e.getAsJsonObject();
       if (c.has("system") && c.has("code")
-          && engine.restrictedSystem().equals(c.get("system").getAsString())
-          && engine.restrictedCode().equals(c.get("code").getAsString())) {
+          && rules.restrictedSystem().equals(c.get("system").getAsString())
+          && rules.restrictedCode().equals(c.get("code").getAsString())) {
         return true;
       }
     }
     return false;
   }
 
-  private static void redact(JsonObject res, PolicyEngine engine) {
-    List<String> fields = engine.redactFields(type(res));
+  private static void redact(JsonObject res, ResponseRules rules) {
+    List<String> fields = rules.redactFields(type(res));
     for (String f : fields) {
       res.remove(f);
     }

@@ -61,7 +61,7 @@ public class FhirbenchAccessChecker implements AccessChecker {
         : op == RestOperationTypeEnum.SEARCH_TYPE ? "search" : "other";
     PolicyEngine.Result r = engine.decide(role, purpose, org, scopes, resource, interaction,
         patientOf(rd, resource, interaction));
-    return new Decision(r, engine, applyRedaction);
+    return new Decision(r, engine.responseRules(), applyRedaction);
   }
 
   /** The patient a request is about: the id of a Patient read, or the patient parameter of a search. */
@@ -81,16 +81,19 @@ public class FhirbenchAccessChecker implements AccessChecker {
     return null;
   }
 
-  /** Allow/deny plus the response obligations; post-processing runs only when something must change. */
+  /**
+   * Allow/deny plus the response obligations; post-processing runs only when something must change. Shared by V2
+   * (obligations from PolicyEngine) and V3/V4 (obligations from OPA).
+   */
   static final class Decision implements AccessDecision {
     private final PolicyEngine.Result result;
-    private final PolicyEngine engine;
+    private final ResponseRules rules;
     private final boolean filter;
     private final boolean redact;
 
-    Decision(PolicyEngine.Result result, PolicyEngine engine, boolean applyRedaction) {
+    Decision(PolicyEngine.Result result, ResponseRules rules, boolean applyRedaction) {
       this.result = result;
-      this.engine = engine;
+      this.rules = rules;
       this.filter = result.allow() && result.obligations().contains(PolicyEngine.FILTER_RESTRICTED);
       this.redact = applyRedaction && result.allow() && result.obligations().contains(PolicyEngine.REDACT);
     }
@@ -111,7 +114,7 @@ public class FhirbenchAccessChecker implements AccessChecker {
         return null;   // body streamed through unchanged
       }
       try (Reader body = HttpUtil.readerFromEntity(response.getEntity())) {
-        return ResponseFilter.apply(body, engine, filter, redact);
+        return ResponseFilter.apply(body, rules, filter, redact);
       }
     }
   }

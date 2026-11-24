@@ -1,0 +1,144 @@
+ Image fhirbench/hapi:8.12.0-2-fhirbench1 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 979B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.46kB done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.3s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/hapiproject/hapi:v8.12.0-2@sha256:0ff86aac4c7bd13a1ee226444a70263bb46ed1c28ef543c30a44f865b80ca04e
+#6 DONE 0.8s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [build 1/9] FROM docker.io/library/maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+#8 resolve docker.io/library/maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584 done
+#8 CACHED
+
+#9 [internal] load build context
+#9 transferring context: 38.10kB done
+#9 DONE 0.0s
+
+#10 [hapi 1/1] FROM docker.io/hapiproject/hapi:v8.12.0-2@sha256:0ff86aac4c7bd13a1ee226444a70263bb46ed1c28ef543c30a44f865b80ca04e
+#10 resolve docker.io/hapiproject/hapi:v8.12.0-2@sha256:0ff86aac4c7bd13a1ee226444a70263bb46ed1c28ef543c30a44f865b80ca04e done
+#10 DONE 0.2s
+
+#11 [build 4/9] ADD --chmod=644 --checksum=sha256:defc50d5066630d46737ba3077e1e13df7201baf5817394c9a4d3d23e2ad3019     https://repo1.maven.org/maven2/com/auth0/java-jwt/4.5.0/java-jwt-4.5.0.jar /ext/java-jwt-4.5.0.jar
+#11 DONE 0.3s
+
+#10 [hapi 1/1] FROM docker.io/hapiproject/hapi:v8.12.0-2@sha256:0ff86aac4c7bd13a1ee226444a70263bb46ed1c28ef543c30a44f865b80ca04e
+#10 extracting sha256:401d177fd1e8a1e0d7a48139788d026e9a2e919ccb122bedd110ac7cf351f53e 0.0s done
+#10 extracting sha256:c172f21841dff4c8cf45cde46589c1c2616cefe7e819965e92e6d3475c428aa0 done
+#10 extracting sha256:218cf840d0d95a86231eb9d33d26ac8a520a4299c6096cb70a0c2fb2a87c9e0a 0.0s done
+#10 extracting sha256:f6069939f718601b38d25ec5ed5631ed047e4da24acec2e252f8f29d251be718 0.0s done
+#10 extracting sha256:d6b1b89eccacc15c2420b2776d72c1dae334a00805ed9af54bf2f71e4d536f28 done
+#10 DONE 0.3s
+
+#10 [hapi 1/1] FROM docker.io/hapiproject/hapi:v8.12.0-2@sha256:0ff86aac4c7bd13a1ee226444a70263bb46ed1c28ef543c30a44f865b80ca04e
+#10 extracting sha256:2780920e5dbfbe103d03a583ed75345306e572ec5a48cb10361f046767d9f29a done
+#10 extracting sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212 done
+#10 extracting sha256:3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4 done
+#10 extracting sha256:52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296 done
+#10 extracting sha256:dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112 done
+#10 extracting sha256:b839dfae01f66e15c6a8b63520557ed315bdfe036342fa7a0c537259f10d7a9a done
+#10 extracting sha256:ebddc55facdc6b1f7e0f30816a5fc7cc62f38abdf76c0a8b0a0ce52085754795 done
+#10 extracting sha256:6ed1ef0cb1159b9c93a24ceb88b987c6b3a8adff7160940c7c5e6bfc001f1766 done
+#10 extracting sha256:2ee8cec66b403fe9cd8ef6b2bf1542a9e902028b82bddc32b4e2e2c22fa8defb 0.1s done
+#10 extracting sha256:8072b5a0f7957662b5097bbaec05c482fb580118820d83849421d879854b12be done
+#10 DONE 0.4s
+
+#10 [hapi 1/1] FROM docker.io/hapiproject/hapi:v8.12.0-2@sha256:0ff86aac4c7bd13a1ee226444a70263bb46ed1c28ef543c30a44f865b80ca04e
+#10 extracting sha256:d8fff954946a376a65be4a8633b5672f8a124270c0fd3f55d317caeb07c0de3d done
+#10 extracting sha256:fd886897da0a8f5fd6dba858e31204593a659eda7bb0e001f67da24582be9e48 done
+#10 extracting sha256:b1789a7bece1ad39905276f4197dd9816d61a1a6daae6643c86eba96021a235e done
+#10 extracting sha256:5a380f5229b703f674a3c9c87ef6dd7672a3e3c05867880ea6a86a024b6ff460 0.0s done
+#10 extracting sha256:bdcaf8263fce11b67e4a4b0e670a958b2bce868d71397d3a2022f58593b611aa done
+#10 extracting sha256:10d1f2144d7fc0c6e7bf60c25e68a0aa433cd36cda78eef9545ec6b501e5a17f done
+#10 extracting sha256:11fb3c779d75cb676dae7a3f892042443465e1abf05992e4beaf4efaf55acb03 done
+#10 extracting sha256:c64517c59c6ab14146695b44aa72e44fd19f46b51195fd7e81b24861fa47bb54 done
+#10 extracting sha256:3545428c70f1558c3518ae74fb79094d789d715f801b17003e3fdbf6d0d7b6d9 done
+#10 extracting sha256:26c7f95a81c6b2ca8cd8537677c3380b161c1bfc436ae1d2eba76cf0ae773141 done
+#10 extracting sha256:35d8e5f294cf94c1f251ca338d7558e62e820d945ff4603833cdfaed4abc7ccf 0.0s done
+#10 extracting sha256:ff43311d121db6d09786fed4a9233aadcf961479170e9da96f21ee71a6fce1dd done
+#10 DONE 0.5s
+
+#10 [hapi 1/1] FROM docker.io/hapiproject/hapi:v8.12.0-2@sha256:0ff86aac4c7bd13a1ee226444a70263bb46ed1c28ef543c30a44f865b80ca04e
+#10 extracting sha256:278aecde295e501a4fd778a510306c47ff8862395c98a7bbb9f2cc41d2c89e64 done
+#10 extracting sha256:e763bcd45c597ada4d32f341866e6acdaa98ef3f089a93fb7ac95d02fb153072 done
+#10 extracting sha256:8d067b931f770104166da729fa83c8b6048f6e2fdaf8f948aa6ed974123d182f done
+#10 extracting sha256:0c51c746549f8f9ecbc18a4f6f0c71cc41eb3196c914ad3256fc6dfcadb73f94 done
+#10 extracting sha256:4d0c8f097af701e0359ffcf2b4870d79367f75a85bd386094a561e0a26ab44c4 done
+#10 extracting sha256:000e1ab2e64c9dadf97ad9b6276fe38a39ee30ef1b93441053f68c4d8a66a71a
+#10 extracting sha256:000e1ab2e64c9dadf97ad9b6276fe38a39ee30ef1b93441053f68c4d8a66a71a 0.5s done
+#10 DONE 1.0s
+
+#10 [hapi 1/1] FROM docker.io/hapiproject/hapi:v8.12.0-2@sha256:0ff86aac4c7bd13a1ee226444a70263bb46ed1c28ef543c30a44f865b80ca04e
+#10 extracting sha256:423bcc4a6fe61d09e443185b06b58d7230e964d5c4084f7cb7a4cc0857edb5c0 done
+#10 extracting sha256:89d2a05343c7e06aabfe4e8fc6a3ee965095463d19bf83c24dc555d2720606d7 done
+#10 extracting sha256:b28305ea783714bdb632d4a4a6ac640f43113d31ac6a9bea7af3643df768f949
+#10 extracting sha256:b28305ea783714bdb632d4a4a6ac640f43113d31ac6a9bea7af3643df768f949 1.1s done
+#10 DONE 2.1s
+
+#10 [hapi 1/1] FROM docker.io/hapiproject/hapi:v8.12.0-2@sha256:0ff86aac4c7bd13a1ee226444a70263bb46ed1c28ef543c30a44f865b80ca04e
+#10 extracting sha256:ff9958f11ec877e468903e648be5ae16822f3dd1911663b79303431a533a339a 0.1s done
+#10 DONE 2.2s
+
+#12 [build 2/9] COPY --from=hapi /app/main.war /war/main.war
+#12 DONE 0.6s
+
+#13 [build 3/9] RUN mkdir -p /war/x && cd /war/x && jar xf ../main.war WEB-INF/lib WEB-INF/lib-provided  && ls WEB-INF/lib | grep -E "^(hapi-fhir-server|hapi-fhir-structures-r4|gson|jackson-databind)-[0-9]"
+#13 0.383 gson-2.12.0.jar
+#13 0.383 hapi-fhir-server-8.12.0.jar
+#13 0.383 hapi-fhir-structures-r4-8.12.0.jar
+#13 0.383 jackson-databind-2.21.6.jar
+#13 0.383 jackson-databind-3.1.6.jar
+#13 DONE 0.5s
+
+#14 [build 4/9] ADD --chmod=644 --checksum=sha256:defc50d5066630d46737ba3077e1e13df7201baf5817394c9a4d3d23e2ad3019     https://repo1.maven.org/maven2/com/auth0/java-jwt/4.5.0/java-jwt-4.5.0.jar /ext/java-jwt-4.5.0.jar
+#14 DONE 0.0s
+
+#15 [build 5/9] COPY hapi/fhirbench/src/ /src/
+#15 DONE 0.0s
+
+#16 [build 6/9] RUN CP="/war/x/WEB-INF/lib/*:/war/x/WEB-INF/lib-provided/*:/ext/java-jwt-4.5.0.jar"  && javac --release 17 -Xlint:all,-processing,-serial,-path -Werror -d /classes -cp "$CP" $(find /src -name '*.java')  && jar cf /ext/fhirbench-hapi.jar -C /classes .  && sha256sum /ext/*.jar > /ext/fhirbench-hapi.sha256
+#16 DONE 0.8s
+
+#17 [build 7/9] COPY gateway/fhirbench/policy-cases.json /check/policy-cases.json
+#17 DONE 0.0s
+
+#18 [build 8/9] COPY policies/ /check/policies/
+#18 DONE 0.0s
+
+#19 [build 9/9] RUN java -cp "/classes:/war/x/WEB-INF/lib/*:/war/x/WEB-INF/lib-provided/*:/ext/java-jwt-4.5.0.jar"       org.fhirbench.hapi.V5CasesCheck /check/policy-cases.json /check/policies
+#19 0.356 V5CasesCheck OK: 3564 decisions match the reference, 1116 returned-resource checks as expected
+#19 DONE 0.4s
+
+#20 [stage-2 2/2] COPY --from=build /ext/ /app/extra-classes/
+#20 DONE 0.0s
+
+#21 exporting to image
+#21 exporting layers 0.0s done
+#21 exporting manifest sha256:b655eeb38c5beadc72b7ff6008c6b0e6015816d351947b019294083feaa750a5 done
+#21 exporting config sha256:268de51767fe21a5363e1e8ddd4ecb7b1aa03293b9441b5fdecbbe6fb4247845 done
+#21 exporting attestation manifest sha256:5848a8a7b4ac61473d73dbdd11f35871a8d7075c1f6851a201a03c6a2a36b62d done
+#21 exporting manifest list sha256:dd84333379a8dbf4e23b5604cdfb611786c9ecaa0e52d43798a3d0ddb3b6efda done
+#21 naming to docker.io/fhirbench/hapi:8.12.0-2-fhirbench1 done
+#21 unpacking to docker.io/fhirbench/hapi:8.12.0-2-fhirbench1 done
+#21 DONE 0.1s
+
+#22 resolving provenance for metadata file
+#22 DONE 0.0s
+ Image fhirbench/hapi:8.12.0-2-fhirbench1 Built 

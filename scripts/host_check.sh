@@ -14,7 +14,8 @@ os=$(uname -s)
 others=$(docker ps --format '{{.Names}}' | grep -v '^fhirbench-' || true)
 commit=$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || echo unknown)
 dirty=$( [[ -n "$(git -C "$ROOT" status --porcelain --untracked-files=no 2>/dev/null)" ]] && echo true || echo false )
-if [[ $os == Darwin ]]; then online=$(route -n get default >/dev/null 2>&1 && echo true || echo false)
+# macOS `route get` can exit 0 with "not in table", so look for an interface in its output instead
+if [[ $os == Darwin ]]; then online=$(route -n get default 2>/dev/null | grep -q 'interface:' && echo true || echo false)
 else online=$(ip route show default 2>/dev/null | grep -q . && echo true || echo false); fi
 
 common=$(jq -n \

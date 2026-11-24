@@ -1,0 +1,97 @@
+{
+  "variant": "v1",
+  "workload": "patient-read",
+  "dataset": "p100",
+  "complexity": "medium",
+  "vus": 10,
+  "seed": 42,
+  "warmup": "15s",
+  "duration": "45s",
+  "base": "http://gateway:8080/fhir",
+  "measured": {
+    "requests": 204975,
+    "rps": 4555,
+    "latency_ms": {
+      "med": 1.919,
+      "p(90)": 2.743,
+      "p(95)": 3.2,
+      "p(99)": 6.752,
+      "max": 29.495,
+      "count": 204975,
+      "avg": 2.114,
+      "min": 0.812
+    },
+    "latency_allowed_ms": {
+      "min": 0.812,
+      "med": 1.919,
+      "p(90)": 2.743,
+      "p(95)": 3.2,
+      "p(99)": 6.752,
+      "max": 29.495,
+      "count": 204975,
+      "avg": 2.114
+    },
+    "latency_denied_ms": null,
+    "server_timing_ms": {
+      "tok": {
+        "p(99)": 0.114,
+        "max": 12.695,
+        "count": 204975,
+        "avg": 0.038,
+        "min": 0.027,
+        "med": 0.029,
+        "p(90)": 0.041,
+        "p(95)": 0.097
+      },
+      "dec": {
+        "med": 0,
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0.595,
+        "count": 204975,
+        "avg": 0,
+        "min": 0
+      },
+      "up": {
+        "med": 1.294,
+        "p(90)": 1.929,
+        "p(95)": 2.215,
+        "p(99)": 3.692,
+        "max": 21.742,
+        "count": 204975,
+        "avg": 1.422,
+        "min": 0.44
+      },
+      "post": {
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0.249,
+        "count": 204975,
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(90)": 0
+      }
+    },
+    "chk_passes": null
+  },
+  "oracle": {
+    "expected_allow": 204975,
+    "expected_deny": 0,
+    "decision_errors": 0,
+    "false_allow": 0,
+    "false_deny": 0,
+    "other_status": 0,
+    "policy_deny": 16376,
+    "policy_deny_rejected": 0,
+    "rejection_rate": 0,
+    "decision_correctness": 1,
+    "inspected_resources": 0,
+    "exposed_resources": 0,
+    "exposed_elements": 0,
+    "exposure_rate": null
+  },
+  "warmup_requests": 36087,
+  "thresholds_ok": true
+}

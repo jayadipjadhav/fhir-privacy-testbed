@@ -1,0 +1,10 @@
+fhirbench-k6-run-65573b323faa 70.80%
+fhirbench-k6-run-65573b323faa 70.35%
+fhirbench-k6-run-65573b323faa 68.95%
+fhirbench-k6-run-65573b323faa 67.49%
+fhirbench-k6-run-65573b323faa 71.19%
+fhirbench-k6-run-65573b323faa 69.38%
+fhirbench-k6-run-65573b323faa 69.94%
+fhirbench-k6-run-65573b323faa 68.82%
+fhirbench-k6-run-65573b323faa 69.47%
+fhirbench-k6-run-65573b323faa 67.32%

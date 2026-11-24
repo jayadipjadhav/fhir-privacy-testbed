@@ -68,18 +68,18 @@ cmd_up() {
   echo "== stack up: host=$HOST_ID variant=$variant dataset=$dataset"
   # Measured services always start fresh (containers restarted between runs, scope.md §4).
   dc "$variant" "$dataset" --profile gateway --profile opa rm -sf gateway opa hapi postgres >/dev/null 2>&1 || true
-  dc "$variant" "$dataset" up -d postgres;  wait_pg
-  dc "$variant" "$dataset" up -d keycloak   # kept running across runs; not measured
+  dc "$variant" "$dataset" up -d --pull never postgres;  wait_pg
+  dc "$variant" "$dataset" up -d --pull never keycloak   # kept running across runs; not measured
   wait_http keycloak "http://127.0.0.1:${KEYCLOAK_PORT}/realms/fhirbench" 180
-  dc "$variant" "$dataset" up -d --no-deps hapi
+  dc "$variant" "$dataset" up -d --pull never --no-deps hapi
   wait_http hapi "http://127.0.0.1:${HAPI_PORT}/fhir/metadata" 300
   if [[ ",$profiles," == *,opa,* ]]; then   # V3/V4: external decision point (D-GW-10)
     python3 -I "$ROOT/scripts/opa_data.py" "$dataset"
-    dc "$variant" "$dataset" up -d --no-deps opa
+    dc "$variant" "$dataset" up -d --pull never --no-deps opa
     wait_http opa "http://127.0.0.1:${OPA_PORT}/health" 60
   fi
   if [[ ",$profiles," == *,gateway,* ]]; then
-    dc "$variant" "$dataset" up -d --no-deps gateway
+    dc "$variant" "$dataset" up -d --pull never --no-deps gateway
     wait_http gateway "http://127.0.0.1:${GATEWAY_PORT}/fhir/metadata" 180
   fi
   echo "== up: $variant / $dataset / policy $POLICY on $HOST_ID"

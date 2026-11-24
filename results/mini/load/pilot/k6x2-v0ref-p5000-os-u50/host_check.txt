@@ -1,0 +1,2 @@
+host state -> results/minik6x2/env/20261124T214005Z-run.json  (profile minik6x2, commit 105713d +uncommitted changes, online=true)
+OK: no hygiene warnings

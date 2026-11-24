@@ -1,0 +1,282 @@
+== [1/48] block 1 e1-v5-p100-obs-search-u1-10-medium
+cores in window: {'hapi': 0.909, 'k6': 0.284, 'keycloak': 0.001, 'postgres': 0.122, 'sampler': 0.004}; k6 utilisation 0.284
+v5 obs-search medium 1u: 13864 req (231.1/s), p95=5.386 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 1124/1124, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/001-e1-v5-p100-obs-search-u1-10-medium/
+   -> ok in 133 s
+== [2/48] block 1 e1-v1-p5000-patient-read-u1-10-medium
+cores in window: {'gateway': 0.357, 'hapi': 0.539, 'k6': 0.128, 'keycloak': 0.01, 'postgres': 0.106, 'sampler': 0.005}; k6 utilisation 0.128
+v1 patient-read medium 1u: 71693 req (1194.9/s), p95=0.878 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/5728, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/002-e1-v1-p5000-patient-read-u1-10-medium/
+   -> ok in 117 s
+== [3/48] block 1 e1-v4-p5000-patient-read-u1-10-medium
+cores in window: {'gateway': 0.484, 'hapi': 0.385, 'k6': 0.091, 'keycloak': 0.001, 'opa': 0.21, 'postgres': 0.064, 'sampler': 0.006}; k6 utilisation 0.091
+v4 patient-read medium 1u: 39829 req (663.8/s), p95=2.03 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 3219/3219, exposed 0/8691
+== results/mini/campaigns/pilot-e1/runs/003-e1-v4-p5000-patient-read-u1-10-medium/
+   -> ok in 120 s
+== [4/48] block 1 e1-v0-p5000-patient-read-u50-10-medium
+cores in window: {'hapi': 2.95, 'k6': 0.925, 'keycloak': 0.001, 'postgres': 1.02, 'sampler': 0.006}; k6 utilisation 0.925
+v0 patient-read medium 50u: 373024 req (6217.1/s), p95=19.46 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/29917, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/004-e1-v0-p5000-patient-read-u50-10-medium/
+   -> anomaly in 114 s: k6 at 92% of its CPU (load generator may be the limit)
+== [5/48] block 1 e1-v0-p100-obs-search-u1-10-medium
+cores in window: {'hapi': 0.909, 'k6': 0.287, 'keycloak': 0.002, 'postgres': 0.125, 'sampler': 0.004}; k6 utilisation 0.287
+v0 obs-search medium 1u: 12810 req (213.5/s), p95=5.465 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/1044, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/005-e1-v0-p100-obs-search-u1-10-medium/
+   -> ok in 115 s
+== [6/48] block 1 e1-v5-p100-patient-read-u1-10-medium
+cores in window: {'hapi': 0.802, 'k6': 0.354, 'keycloak': 0.001, 'postgres': 0.109, 'sampler': 0.005}; k6 utilisation 0.354
+v5 patient-read medium 1u: 81320 req (1355.3/s), p95=0.785 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 6490/6490, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/006-e1-v5-p100-patient-read-u1-10-medium/
+   -> ok in 113 s
+== [7/48] block 1 e1-v2-p5000-obs-search-u1-10-medium
+cores in window: {'gateway': 0.222, 'hapi': 0.683, 'k6': 0.042, 'keycloak': 0.001, 'postgres': 0.153, 'sampler': 0.005}; k6 utilisation 0.042
+v2 obs-search medium 1u: 14262 req (237.7/s), p95=6.467 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 1134/1134, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/007-e1-v2-p5000-obs-search-u1-10-medium/
+   -> ok in 116 s
+== [8/48] block 1 e1-v1-p5000-obs-search-u1-10-medium
+cores in window: {'gateway': 0.247, 'hapi': 0.699, 'k6': 0.04, 'keycloak': 0.005, 'postgres': 0.153, 'sampler': 0.005}; k6 utilisation 0.04
+v1 obs-search medium 1u: 13696 req (228.3/s), p95=5.303 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/1092, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/008-e1-v1-p5000-obs-search-u1-10-medium/
+   -> ok in 117 s
+== [9/48] block 1 e1-v4-p5000-obs-search-u1-10-medium
+cores in window: {'gateway': 0.337, 'hapi': 0.602, 'k6': 0.051, 'keycloak': 0.001, 'opa': 0.092, 'postgres': 0.126, 'sampler': 0.006}; k6 utilisation 0.051
+v4 obs-search medium 1u: 10958 req (182.6/s), p95=7.143 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 863/863, exposed 0/47747
+== results/mini/campaigns/pilot-e1/runs/009-e1-v4-p5000-obs-search-u1-10-medium/
+   -> ok in 119 s
+== [10/48] block 1 e1-v4-p100-patient-read-u50-10-medium
+cores in window: {'gateway': 1.949, 'hapi': 2.055, 'k6': 0.616, 'keycloak': 0.001, 'opa': 0.875, 'postgres': 0.553, 'sampler': 0.009}; k6 utilisation 0.616
+v4 patient-read medium 50u: 155184 req (2586.4/s), p95=36.006 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 12389/12389, exposed 0/34196
+== results/mini/campaigns/pilot-e1/runs/010-e1-v4-p100-patient-read-u50-10-medium/
+   -> ok in 120 s
+== [11/48] block 1 e1-v4-p100-patient-read-u1-10-medium
+cores in window: {'gateway': 0.492, 'hapi': 0.371, 'k6': 0.087, 'keycloak': 0.003, 'opa': 0.217, 'postgres': 0.06, 'sampler': 0.006}; k6 utilisation 0.087
+v4 patient-read medium 1u: 39322 req (655.4/s), p95=1.993 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 3186/3186, exposed 0/8574
+== results/mini/campaigns/pilot-e1/runs/011-e1-v4-p100-patient-read-u1-10-medium/
+   -> ok in 120 s
+== [12/48] block 1 e1-v4-p100-obs-search-u50-10-medium
+cores in window: {'gateway': 1.558, 'hapi': 2.903, 'k6': 0.399, 'keycloak': 0.002, 'opa': 0.583, 'postgres': 1.155, 'sampler': 0.01}; k6 utilisation 0.399
+v4 obs-search medium 50u: 46682 req (778/s), p95=126.889 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 3741/3741, exposed 0/201745
+== results/mini/campaigns/pilot-e1/runs/012-e1-v4-p100-obs-search-u50-10-medium/
+   -> ok in 120 s
+== [13/48] block 1 e1-v3-p100-patient-read-u50-10-medium
+cores in window: {'gateway': 1.911, 'hapi': 1.977, 'k6': 0.566, 'keycloak': 0.002, 'opa': 0.922, 'postgres': 0.536, 'sampler': 0.009}; k6 utilisation 0.566
+v3 patient-read medium 50u: 150128 req (2502.1/s), p95=35.954 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 11994/11994, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/013-e1-v3-p100-patient-read-u50-10-medium/
+   -> ok in 120 s
+== [14/48] block 1 e1-v2-p5000-obs-search-u50-10-medium
+cores in window: {'gateway': 0.895, 'hapi': 2.9, 'k6': 0.313, 'keycloak': 0.005, 'postgres': 1.207, 'sampler': 0.008}; k6 utilisation 0.313
+v2 obs-search medium 50u: 55543 req (925.7/s), p95=111.293 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 4424/4424, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/014-e1-v2-p5000-obs-search-u50-10-medium/
+   -> ok in 120 s
+== [15/48] block 1 e1-v0-p5000-obs-search-u50-10-medium
+cores in window: {'hapi': 2.973, 'k6': 0.722, 'keycloak': 0.002, 'postgres': 0.917, 'sampler': 0.007}; k6 utilisation 0.722
+v0 obs-search medium 50u: 40582 req (676.4/s), p95=148.41 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/3278, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/015-e1-v0-p5000-obs-search-u50-10-medium/
+   -> ok in 116 s
+== [16/48] block 1 e1-v0-p5000-obs-search-u1-10-medium
+cores in window: {'hapi': 0.908, 'k6': 0.284, 'keycloak': 0.001, 'postgres': 0.147, 'sampler': 0.005}; k6 utilisation 0.284
+v0 obs-search medium 1u: 11877 req (197.9/s), p95=6.04 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/944, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/016-e1-v0-p5000-obs-search-u1-10-medium/
+   -> ok in 116 s
+== [17/48] block 1 e1-v3-p5000-patient-read-u50-10-medium
+cores in window: {'gateway': 1.91, 'hapi': 2.053, 'k6': 0.588, 'keycloak': 0.003, 'opa': 0.923, 'postgres': 0.57, 'sampler': 0.009}; k6 utilisation 0.588
+v3 patient-read medium 50u: 152366 req (2539.4/s), p95=35.629 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 12187/12187, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/017-e1-v3-p5000-patient-read-u50-10-medium/
+   -> ok in 121 s
+== [18/48] block 1 e1-v2-p100-patient-read-u1-10-medium
+cores in window: {'gateway': 0.37, 'hapi': 0.515, 'k6': 0.136, 'keycloak': 0.001, 'postgres': 0.102, 'sampler': 0.005}; k6 utilisation 0.136
+v2 patient-read medium 1u: 74770 req (1246.2/s), p95=0.856 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 5940/5940, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/018-e1-v2-p100-patient-read-u1-10-medium/
+   -> ok in 120 s
+== [19/48] block 1 e1-v2-p100-obs-search-u50-10-medium
+cores in window: {'gateway': 0.911, 'hapi': 2.914, 'k6': 0.315, 'keycloak': 0.002, 'postgres': 1.178, 'sampler': 0.008}; k6 utilisation 0.315
+v2 obs-search medium 50u: 56794 req (946.6/s), p95=112.411 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 4511/4511, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/019-e1-v2-p100-obs-search-u50-10-medium/
+   -> ok in 120 s
+== [20/48] block 1 e1-v5-p5000-patient-read-u1-10-medium
+cores in window: {'hapi': 0.808, 'k6': 0.344, 'keycloak': 0.004, 'postgres': 0.121, 'sampler': 0.005}; k6 utilisation 0.344
+v5 patient-read medium 1u: 76548 req (1275.8/s), p95=0.849 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 6096/6096, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/020-e1-v5-p5000-patient-read-u1-10-medium/
+   -> ok in 117 s
+== [21/48] block 1 e1-v5-p100-patient-read-u50-10-medium
+cores in window: {'hapi': 2.943, 'k6': 0.92, 'keycloak': 0.002, 'postgres': 0.826, 'sampler': 0.008}; k6 utilisation 0.92
+v5 patient-read medium 50u: 284312 req (4738.5/s), p95=27.125 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 22719/22719, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/021-e1-v5-p100-patient-read-u50-10-medium/
+   -> anomaly in 116 s: k6 at 92% of its CPU (load generator may be the limit)
+== [22/48] block 1 e1-v2-p100-patient-read-u50-10-medium
+cores in window: {'gateway': 1.763, 'hapi': 2.778, 'k6': 0.832, 'keycloak': 0.002, 'postgres': 0.789, 'sampler': 0.011}; k6 utilisation 0.832
+v2 patient-read medium 50u: 204597 req (3409.9/s), p95=32.525 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 16348/16348, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/022-e1-v2-p100-patient-read-u50-10-medium/
+   -> ok in 125 s
+== [23/48] block 1 e1-v5-p5000-obs-search-u50-10-medium
+cores in window: {'hapi': 2.981, 'k6': 0.552, 'keycloak': 0.007, 'postgres': 0.678, 'sampler': 0.008}; k6 utilisation 0.552
+v5 obs-search medium 50u: 22164 req (369.4/s), p95=283.702 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 1736/1736, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/023-e1-v5-p5000-obs-search-u50-10-medium/
+   -> ok in 119 s
+== [24/48] block 1 e1-v2-p100-obs-search-u1-10-medium
+cores in window: {'gateway': 0.228, 'hapi': 0.755, 'k6': 0.048, 'keycloak': 0.001, 'postgres': 0.15, 'sampler': 0.005}; k6 utilisation 0.048
+v2 obs-search medium 1u: 12912 req (215.2/s), p95=6.751 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 1052/1052, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/024-e1-v2-p100-obs-search-u1-10-medium/
+   -> ok in 120 s
+== [25/48] block 1 e1-v2-p5000-patient-read-u50-10-medium
+cores in window: {'gateway': 1.808, 'hapi': 2.708, 'k6': 0.878, 'keycloak': 0.002, 'postgres': 0.995, 'sampler': 0.011}; k6 utilisation 0.878
+v2 patient-read medium 50u: 266444 req (4440.7/s), p95=23.99 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 21344/21344, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/025-e1-v2-p5000-patient-read-u50-10-medium/
+   -> ok in 120 s
+== [26/48] block 1 e1-v3-p100-obs-search-u1-10-medium
+cores in window: {'gateway': 0.318, 'hapi': 0.641, 'k6': 0.038, 'keycloak': 0.003, 'opa': 0.104, 'postgres': 0.129, 'sampler': 0.006}; k6 utilisation 0.038
+v3 obs-search medium 1u: 11268 req (187.8/s), p95=7.009 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 908/908, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/026-e1-v3-p100-obs-search-u1-10-medium/
+   -> ok in 121 s
+== [27/48] block 1 e1-v3-p100-patient-read-u1-10-medium
+cores in window: {'gateway': 0.516, 'hapi': 0.369, 'k6': 0.083, 'keycloak': 0.001, 'opa': 0.209, 'postgres': 0.062, 'sampler': 0.006}; k6 utilisation 0.083
+v3 patient-read medium 1u: 39032 req (650.5/s), p95=1.988 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 3162/3162, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/027-e1-v3-p100-patient-read-u1-10-medium/
+   -> ok in 120 s
+== [28/48] block 1 e1-v4-p100-obs-search-u1-10-medium
+cores in window: {'gateway': 0.34, 'hapi': 0.616, 'k6': 0.052, 'keycloak': 0.001, 'opa': 0.097, 'postgres': 0.122, 'sampler': 0.006}; k6 utilisation 0.052
+v4 obs-search medium 1u: 10243 req (170.7/s), p95=7.886 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 838/838, exposed 0/44019
+== results/mini/campaigns/pilot-e1/runs/028-e1-v4-p100-obs-search-u1-10-medium/
+   -> ok in 119 s
+== [29/48] block 1 e1-v4-p5000-obs-search-u50-10-medium
+cores in window: {'gateway': 1.494, 'hapi': 2.892, 'k6': 0.386, 'keycloak': 0.008, 'opa': 0.571, 'postgres': 1.176, 'sampler': 0.01}; k6 utilisation 0.386
+v4 obs-search medium 50u: 42342 req (705.7/s), p95=140.063 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 3402/3402, exposed 0/184540
+== results/mini/campaigns/pilot-e1/runs/029-e1-v4-p5000-obs-search-u50-10-medium/
+   -> ok in 120 s
+== [30/48] block 1 e1-v1-p5000-patient-read-u50-10-medium
+cores in window: {'gateway': 1.844, 'hapi': 2.722, 'k6': 0.9, 'keycloak': 0.002, 'postgres': 1.093, 'sampler': 0.008}; k6 utilisation 0.9
+v1 patient-read medium 50u: 322374 req (5372.9/s), p95=18.529 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/25822, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/030-e1-v1-p5000-patient-read-u50-10-medium/
+   -> anomaly in 120 s: k6 at 90% of its CPU (load generator may be the limit)
+== [31/48] block 1 e1-v2-p5000-patient-read-u1-10-medium
+cores in window: {'gateway': 0.382, 'hapi': 0.522, 'k6': 0.127, 'keycloak': 0.001, 'postgres': 0.107, 'sampler': 0.005}; k6 utilisation 0.127
+v2 patient-read medium 1u: 69155 req (1152.6/s), p95=0.969 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 5519/5519, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/031-e1-v2-p5000-patient-read-u1-10-medium/
+   -> ok in 119 s
+== [32/48] block 1 e1-v1-p100-obs-search-u1-10-medium
+cores in window: {'gateway': 0.206, 'hapi': 0.747, 'k6': 0.043, 'keycloak': 0.003, 'postgres': 0.163, 'sampler': 0.005}; k6 utilisation 0.043
+v1 obs-search medium 1u: 14208 req (236.8/s), p95=5.362 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/1150, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/032-e1-v1-p100-obs-search-u1-10-medium/
+   -> ok in 119 s
+== [33/48] block 1 e1-v0-p100-obs-search-u50-10-medium
+cores in window: {'hapi': 2.966, 'k6': 0.718, 'keycloak': 0.001, 'postgres': 0.884, 'sampler': 0.007}; k6 utilisation 0.718
+v0 obs-search medium 50u: 41184 req (686.4/s), p95=147.386 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/3325, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/033-e1-v0-p100-obs-search-u50-10-medium/
+   -> ok in 116 s
+== [34/48] block 1 e1-v5-p5000-obs-search-u1-10-medium
+cores in window: {'hapi': 0.929, 'k6': 0.281, 'keycloak': 0.003, 'postgres': 0.137, 'sampler': 0.005}; k6 utilisation 0.281
+v5 obs-search medium 1u: 12463 req (207.7/s), p95=6.076 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 992/992, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/034-e1-v5-p5000-obs-search-u1-10-medium/
+   -> ok in 116 s
+== [35/48] block 1 e1-v0-p5000-patient-read-u1-10-medium
+cores in window: {'hapi': 0.803, 'k6': 0.349, 'keycloak': 0.001, 'postgres': 0.132, 'sampler': 0.005}; k6 utilisation 0.349
+v0 patient-read medium 1u: 81592 req (1359.9/s), p95=0.778 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/6521, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/035-e1-v0-p5000-patient-read-u1-10-medium/
+   -> ok in 115 s
+== [36/48] block 1 e1-v1-p5000-obs-search-u50-10-medium
+cores in window: {'gateway': 0.837, 'hapi': 2.894, 'k6': 0.286, 'keycloak': 0.002, 'postgres': 1.188, 'sampler': 0.008}; k6 utilisation 0.286
+v1 obs-search medium 50u: 50586 req (843.1/s), p95=115.455 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/4040, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/036-e1-v1-p5000-obs-search-u50-10-medium/
+   -> ok in 119 s
+== [37/48] block 1 e1-v3-p100-obs-search-u50-10-medium
+cores in window: {'gateway': 1.415, 'hapi': 2.909, 'k6': 0.3, 'keycloak': 0.004, 'opa': 0.582, 'postgres': 1.162, 'sampler': 0.009}; k6 utilisation 0.3
+v3 obs-search medium 50u: 46170 req (769.5/s), p95=132.434 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 3703/3703, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/037-e1-v3-p100-obs-search-u50-10-medium/
+   -> ok in 120 s
+== [38/48] block 1 e1-v3-p5000-patient-read-u1-10-medium
+cores in window: {'gateway': 0.508, 'hapi': 0.418, 'k6': 0.082, 'keycloak': 0.001, 'opa': 0.195, 'postgres': 0.087, 'sampler': 0.006}; k6 utilisation 0.082
+v3 patient-read medium 1u: 36980 req (616.3/s), p95=2.257 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 3005/3005, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/038-e1-v3-p5000-patient-read-u1-10-medium/
+   -> ok in 120 s
+== [39/48] block 1 e1-v1-p100-patient-read-u50-10-medium
+cores in window: {'gateway': 1.853, 'hapi': 2.711, 'k6': 0.916, 'keycloak': 0.001, 'postgres': 1.064, 'sampler': 0.008}; k6 utilisation 0.916
+v1 patient-read medium 50u: 333973 req (5566.2/s), p95=17.704 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/26722, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/039-e1-v1-p100-patient-read-u50-10-medium/
+   -> anomaly in 121 s: k6 at 92% of its CPU (load generator may be the limit)
+== [40/48] block 1 e1-v3-p5000-obs-search-u50-10-medium
+cores in window: {'gateway': 1.459, 'hapi': 2.891, 'k6': 0.295, 'keycloak': 0.004, 'opa': 0.574, 'postgres': 1.181, 'sampler': 0.009}; k6 utilisation 0.295
+v3 obs-search medium 50u: 43128 req (718.8/s), p95=137.787 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 3472/3472, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/040-e1-v3-p5000-obs-search-u50-10-medium/
+   -> ok in 121 s
+== [41/48] block 1 e1-v3-p5000-obs-search-u1-10-medium
+cores in window: {'gateway': 0.344, 'hapi': 0.621, 'k6': 0.037, 'keycloak': 0.001, 'opa': 0.09, 'postgres': 0.138, 'sampler': 0.006}; k6 utilisation 0.037
+v3 obs-search medium 1u: 10703 req (178.4/s), p95=7.47 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 849/849, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/041-e1-v3-p5000-obs-search-u1-10-medium/
+   -> ok in 119 s
+== [42/48] block 1 e1-v4-p5000-patient-read-u50-10-medium
+cores in window: {'gateway': 1.927, 'hapi': 2.003, 'k6': 0.594, 'keycloak': 0.001, 'opa': 0.896, 'postgres': 0.554, 'sampler': 0.01}; k6 utilisation 0.594
+v4 patient-read medium 50u: 144390 req (2406.5/s), p95=38.626 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 11592/11592, exposed 0/31720
+== results/mini/campaigns/pilot-e1/runs/042-e1-v4-p5000-patient-read-u50-10-medium/
+   -> ok in 123 s
+== [43/48] block 1 e1-v1-p100-patient-read-u1-10-medium
+cores in window: {'gateway': 0.347, 'hapi': 0.547, 'k6': 0.131, 'keycloak': 0.002, 'postgres': 0.139, 'sampler': 0.005}; k6 utilisation 0.131
+v1 patient-read medium 1u: 70422 req (1173.7/s), p95=0.889 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/5614, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/043-e1-v1-p100-patient-read-u1-10-medium/
+   -> ok in 121 s
+== [44/48] block 1 e1-v5-p5000-patient-read-u50-10-medium
+cores in window: {'hapi': 2.946, 'k6': 0.93, 'keycloak': 0.001, 'postgres': 0.917, 'sampler': 0.007}; k6 utilisation 0.93
+v5 patient-read medium 50u: 348045 req (5800.8/s), p95=21.63 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 27918/27918, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/044-e1-v5-p5000-patient-read-u50-10-medium/
+   -> anomaly in 116 s: k6 at 93% of its CPU (load generator may be the limit)
+== [45/48] block 1 e1-v0-p100-patient-read-u50-10-medium
+cores in window: {'hapi': 2.954, 'k6': 0.93, 'keycloak': 0.002, 'postgres': 0.994, 'sampler': 0.006}; k6 utilisation 0.93
+v0 patient-read medium 50u: 376272 req (6271.2/s), p95=19.211 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/30035, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/045-e1-v0-p100-patient-read-u50-10-medium/
+   -> anomaly in 116 s: k6 at 93% of its CPU (load generator may be the limit)
+== [46/48] block 1 e1-v0-p100-patient-read-u1-10-medium
+cores in window: {'hapi': 0.803, 'k6': 0.354, 'keycloak': 0.003, 'postgres': 0.129, 'sampler': 0.005}; k6 utilisation 0.354
+v0 patient-read medium 1u: 80959 req (1349.3/s), p95=0.763 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/6461, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/046-e1-v0-p100-patient-read-u1-10-medium/
+   -> ok in 116 s
+== [47/48] block 1 e1-v5-p100-obs-search-u50-10-medium
+cores in window: {'hapi': 2.981, 'k6': 0.717, 'keycloak': 0.001, 'postgres': 0.875, 'sampler': 0.007}; k6 utilisation 0.717
+v5 obs-search medium 50u: 43146 req (719.1/s), p95=151.015 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 3475/3475, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/047-e1-v5-p100-obs-search-u50-10-medium/
+   -> ok in 116 s
+== [48/48] block 1 e1-v1-p100-obs-search-u50-10-medium
+cores in window: {'gateway': 0.896, 'hapi': 2.905, 'k6': 0.307, 'keycloak': 0.001, 'postgres': 1.219, 'sampler': 0.008}; k6 utilisation 0.307
+v1 obs-search medium 50u: 55248 req (920.8/s), p95=105.207 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/4404, exposed 0/0
+== results/mini/campaigns/pilot-e1/runs/048-e1-v1-p100-obs-search-u50-10-medium/
+   -> ok in 120 s
+== plan finished: 48/48 runs complete in 1.6 h
+== [1/8] block 1 e2-v4-p1000-obs-search-u10-10-low
+cores in window: {'gateway': 1.28, 'hapi': 2.642, 'k6': 0.308, 'keycloak': 0.002, 'opa': 0.4, 'postgres': 0.993, 'sampler': 0.008}; k6 utilisation 0.308
+v4 obs-search low 10u: 43094 req (718.2/s), p95=18.73 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 2583/2583, exposed 0/187043
+== results/mini/campaigns/pilot-e2/runs/001-e2-v4-p1000-obs-search-u10-10-low/
+   -> ok in 147 s
+== [2/8] block 1 e2-v3-p1000-obs-search-u10-1000-high
+cores in window: {'gateway': 1.282, 'hapi': 2.621, 'k6': 0.3, 'keycloak': 0.002, 'opa': 0.453, 'postgres': 0.987, 'sampler': 0.008}; k6 utilisation 0.3
+v3 obs-search high 10u: 44310 req (738.5/s), p95=19.096 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 4484/4484, exposed 0/167683
+== results/mini/campaigns/pilot-e2/runs/002-e2-v3-p1000-obs-search-u10-1000-high/
+   -> ok in 122 s
+== [3/8] block 1 e2-v5-p1000-obs-search-u10-1000-high
+cores in window: {'hapi': 2.902, 'k6': 0.714, 'keycloak': 0.002, 'postgres': 0.838, 'sampler': 0.006}; k6 utilisation 0.714
+v5 obs-search high 10u: 43356 req (722.6/s), p95=22.208 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 4384/4384, exposed 0/164073
+== results/mini/campaigns/pilot-e2/runs/003-e2-v5-p1000-obs-search-u10-1000-high/
+   -> ok in 116 s
+== [4/8] block 1 e2-v2-p1000-obs-search-u10-1000-high
+cores in window: {'gateway': 0.94, 'hapi': 2.726, 'k6': 0.328, 'keycloak': 0.002, 'postgres': 1.065, 'sampler': 0.007}; k6 utilisation 0.328
+v2 obs-search high 10u: 54549 req (909.1/s), p95=15.832 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 5515/5515, exposed 0/207228
+== results/mini/campaigns/pilot-e2/runs/004-e2-v2-p1000-obs-search-u10-1000-high/
+   -> ok in 120 s
+== [5/8] block 1 e2-v5-p1000-obs-search-u10-10-low
+cores in window: {'hapi': 2.9, 'k6': 0.731, 'keycloak': 0.005, 'postgres': 0.9, 'sampler': 0.007}; k6 utilisation 0.731
+v5 obs-search low 10u: 44672 req (744.5/s), p95=20.846 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 2672/2672, exposed 0/0
+== results/mini/campaigns/pilot-e2/runs/005-e2-v5-p1000-obs-search-u10-10-low/
+   -> ok in 116 s
+== [6/8] block 1 e2-v2-p1000-obs-search-u10-10-low
+cores in window: {'gateway': 0.785, 'hapi': 2.74, 'k6': 0.264, 'keycloak': 0.002, 'postgres': 1.062, 'sampler': 0.007}; k6 utilisation 0.264
+v2 obs-search low 10u: 55219 req (920.3/s), p95=15.097 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 3282/3282, exposed 0/0
+== results/mini/campaigns/pilot-e2/runs/006-e2-v2-p1000-obs-search-u10-10-low/
+   -> ok in 119 s
+== [7/8] block 1 e2-v4-p1000-obs-search-u10-1000-high
+cores in window: {'gateway': 1.29, 'hapi': 2.594, 'k6': 0.309, 'keycloak': 0.002, 'opa': 0.452, 'postgres': 0.979, 'sampler': 0.008}; k6 utilisation 0.309
+v4 obs-search high 10u: 42550 req (709.2/s), p95=20.211 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 4308/4308, exposed 0/161019
+== results/mini/campaigns/pilot-e2/runs/007-e2-v4-p1000-obs-search-u10-1000-high/
+   -> ok in 126 s
+== [8/8] block 1 e2-v3-p1000-obs-search-u10-10-low
+cores in window: {'gateway': 1.266, 'hapi': 2.642, 'k6': 0.248, 'keycloak': 0.006, 'opa': 0.385, 'postgres': 1.031, 'sampler': 0.008}; k6 utilisation 0.248
+v3 obs-search low 10u: 43207 req (720.1/s), p95=19.178 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 2589/2589, exposed 0/0
+== results/mini/campaigns/pilot-e2/runs/008-e2-v3-p1000-obs-search-u10-10-low/
+   -> ok in 121 s
+== plan finished: 8/8 runs complete in 0.3 h

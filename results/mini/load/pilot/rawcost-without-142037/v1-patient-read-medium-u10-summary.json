@@ -1,0 +1,97 @@
+{
+  "variant": "v1",
+  "workload": "patient-read",
+  "dataset": "p100",
+  "complexity": "medium",
+  "vus": 10,
+  "seed": 42,
+  "warmup": "15s",
+  "duration": "45s",
+  "base": "http://gateway:8080/fhir",
+  "measured": {
+    "requests": 208538,
+    "rps": 4634.2,
+    "latency_ms": {
+      "p(99)": 6.664,
+      "max": 32.692,
+      "count": 208538,
+      "avg": 2.078,
+      "min": 0.799,
+      "med": 1.885,
+      "p(90)": 2.675,
+      "p(95)": 3.112
+    },
+    "latency_allowed_ms": {
+      "p(90)": 2.675,
+      "p(95)": 3.112,
+      "p(99)": 6.664,
+      "max": 32.692,
+      "count": 208538,
+      "avg": 2.078,
+      "min": 0.799,
+      "med": 1.885
+    },
+    "latency_denied_ms": null,
+    "server_timing_ms": {
+      "tok": {
+        "max": 15.031,
+        "count": 208538,
+        "avg": 0.037,
+        "min": 0.027,
+        "med": 0.029,
+        "p(90)": 0.044,
+        "p(95)": 0.095,
+        "p(99)": 0.111
+      },
+      "dec": {
+        "max": 0.187,
+        "count": 208538,
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 0.001
+      },
+      "up": {
+        "max": 28.068,
+        "count": 208538,
+        "avg": 1.405,
+        "min": 0.488,
+        "med": 1.274,
+        "p(90)": 1.886,
+        "p(95)": 2.162,
+        "p(99)": 3.634
+      },
+      "post": {
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0.012,
+        "count": 208538,
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(90)": 0
+      }
+    },
+    "chk_passes": null
+  },
+  "oracle": {
+    "expected_allow": 208538,
+    "expected_deny": 0,
+    "decision_errors": 0,
+    "false_allow": 0,
+    "false_deny": 0,
+    "other_status": 0,
+    "policy_deny": 16679,
+    "policy_deny_rejected": 0,
+    "rejection_rate": 0,
+    "decision_correctness": 1,
+    "inspected_resources": 0,
+    "exposed_resources": 0,
+    "exposed_elements": 0,
+    "exposure_rate": null
+  },
+  "warmup_requests": 34711,
+  "thresholds_ok": true
+}

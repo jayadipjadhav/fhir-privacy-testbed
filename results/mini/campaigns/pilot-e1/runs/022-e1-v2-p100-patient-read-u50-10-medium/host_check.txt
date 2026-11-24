@@ -1,0 +1,2 @@
+host state -> results/mini/env/20261124T173507Z-run.json  (profile mini, commit 105713d +uncommitted changes, online=true)
+OK: no hygiene warnings

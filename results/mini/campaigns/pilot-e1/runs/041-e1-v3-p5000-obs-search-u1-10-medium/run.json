@@ -1,0 +1,15 @@
+{
+  "run": "20261124T181259Z",
+  "host": "mini",
+  "commit": "105713d7d2cc69c7a66f120919bf41c1c1ac15f5+dirty",
+  "variant": "v3",
+  "dataset": "p5000",
+  "workload": "obs-search",
+  "policy": "10-medium",
+  "vus": 1,
+  "warmup": "30s",
+  "duration": "60s",
+  "workload_file_sha256": "88a9406acc17a8991867b045cbf808bf46abf665c540602e82281e0a0c319f9e",
+  "raw_output": false,
+  "cpus_k6": 1
+}

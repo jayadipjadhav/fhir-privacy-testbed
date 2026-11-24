@@ -51,8 +51,8 @@ Jayadip Jadhav (X00231201), MSc Software Solutions Architecture, TU Dublin
 | FHIR resources     | Patient and Observation                                                               | Identifiable demographics and high-volume clinical data                                     |
 | Exchange format    | FHIR JSON                                                                             | Default for FHIR REST APIs                                                                  |
 | Request population | Fixed mix: 70% clinician/treatment, 20% researcher/research, 10% unauthorised         | Every run exercises allow, redact and deny paths                                            |
-| Test duration      | 30 s warm-up + 60 s measured load; containers restarted between runs                  | Validated in the pilot                                                                      |
-| Run order          | Randomised                                                                            | Prevents time or thermal drift favouring any variant                                        |
+| Test duration      | 120 s warm-up + 60 s measured load; containers restarted between runs (the pilot showed 30 s was too short at 50 users; testbed D-RUN-3) | Validated in the pilot                                                                      |
+| Run order          | Randomised within complete blocks: each repetition of every configuration in shuffled order, then the next (testbed D-RUN-1) | Prevents time or thermal drift favouring any variant; an interrupted schedule leaves complete repetitions |
 
 **Platform limitations (stated in the threats-to-validity section):**
 
@@ -156,7 +156,7 @@ Frozen: 1,000 patients, Observation search, 10 concurrent users.
 
 The headline subset covers V0–V5 at 1,000 patients, Observation search, 1 and 50 users (12 configurations), plus V2 and V3 at the smallest and largest policy sizes, at high complexity (4 configurations). Ten repetitions are used because, with only 3 per group, an exact Mann–Whitney test cannot reach a p-value below 0.10.
 
-At about 2.5 minutes per run (warm-up, measured load, restart), 544 runs need roughly 23 hours, plus dataset reloads: two to three unattended overnight batches.
+At about 3.5 minutes per run (120 s warm-up, 60 s measured load, about 30 s restart; measured in the pilot), 544 runs need about 32 hours per host. The two hosts run in parallel, each in about four unattended overnight batches.
 
 ## 10. Hypotheses
 
@@ -186,7 +186,7 @@ At about 2.5 minutes per run (warm-up, measured load, restart), 544 runs need ro
 
 **Correctness oracle:** the k6 script tags each request with its expected outcome (allow, deny or redact), so correctness and exposure rates are computed per run.
 
-Cost and availability are excluded, as a single-machine deployment cannot support them. All raw per-request data is retained, so metrics can be recomputed without re-running experiments.
+Cost and availability are excluded, as a single-machine deployment cannot support them. Per-request output is not written during measured runs, because on a single load-generator vCPU it cut throughput by about 22% and doubled p95 (testbed D-K6-7). Instead each run keeps exact percentiles (p1 to p99.9) of every latency and component-timing distribution, per-10-second windows, and per-container CPU and memory samples, so the metrics above can be recomputed without re-running experiments.
 
 ## 12. Statistical analysis
 

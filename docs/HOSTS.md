@@ -43,7 +43,7 @@ data), loads it, checks every patient's organisation and opt-out in the server, 
 The original host; its October setup is the `macbook` profile, unchanged.
 - **Docker Desktop: turn off automatic updates** (Settings > Software updates). It updated itself from 4.95.0 to
   4.99.0 between October and November. `compose/.env` now expects
-  4.100.0 / Engine 29.9.3 (D-HOST-6): update the MacBook to 4.100.0, then turn updates off.
+  4.100.1 / Engine 29.9.3 (D-HOST-6): update the MacBook to 4.100.1, then turn updates off.
 - Before a batch: on mains power, other containers stopped, other apps closed. `host_check.sh` warns about each.
   To stop every non-testbed container:
   `docker ps --format '{{.Names}}' | grep -v '^fhirbench-' | xargs -r docker stop`
@@ -61,7 +61,7 @@ Every build must print `OK: <ds> matches the reference checksum` and end with a 
 
 ## Mac mini (`mini`)
 
-1. **Docker Desktop 4.100.0** (D-HOST-6; older versions are linked from Docker's release notes). Settings:
+1. **Docker Desktop 4.100.1** (D-HOST-6; older versions are linked from Docker's release notes). Settings:
    - Resources: CPUs **10**, Memory **16 GB**, Swap minimum, Virtual disk limit **≥ 80 GB**.
    - Software updates: **automatic updates off**.
 2. **macOS:** System Settings > Energy: prevent automatic sleep, wake for network access off. Spotlight > Search

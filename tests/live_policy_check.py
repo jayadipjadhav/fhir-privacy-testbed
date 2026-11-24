@@ -9,13 +9,15 @@ that variant must return (policy_ref.decide + observable):
   deny              403, and no FHIR data in the body
   allow             200, same entries as direct HAPI (V0 path)
   filter-restricted 200, exactly the HAPI entries without a restricted label (D-DATA-8)
-  redact (V4)       200, R10 fields absent from every returned Patient/Observation
+  redact (V4)       200, exactly the HAPI resources with the R10 fields removed and, where something was removed,
+                    the REDACTED coding appended to meta.security (D-POL-7); nothing else may change
 plus R1: a missing token and a token with a broken signature must be rejected (401) by enforcing variants.
 
 Requests: every realm user x {Patient read, Observation search} x patients chosen from the dataset's policy data
 (one per health system, an opted-out patient, a patient whose first Observation page holds restricted labels).
 Writes results/<host>/policy-check/<variant>-<dataset>-<policy>.json and exits 1 on any mismatch. Stdlib only.
 """
+import copy
 import json
 import pathlib
 import subprocess
@@ -27,8 +29,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from gen_realm import SMART_SCOPES, USERS  # noqa: E402
 from hostctx import results_dir  # noqa: E402
-from policy_ref import (DENY, REDACT_FIELDS, PolicyData, Request, Token, canonical_rules, decide,  # noqa: E402
-                        observable)
+from policy_ref import (DENY, REDACT_FIELDS, REDACTED_LABEL, PolicyData, Request, Token,  # noqa: E402
+                        canonical_rules, decide, observable)
 
 ENV = dict(l.split("=", 1) for l in (ROOT / "compose/.env").read_text().splitlines() if "=" in l and not l.startswith("#"))
 HAPI = f"http://127.0.0.1:{ENV['HAPI_PORT'].split()[0]}/fhir"
@@ -49,6 +51,15 @@ def get(base, path, token=None):
 
 def restricted(res):
     return any(c.get("system") == CONF and c.get("code") == "R" for c in res.get("meta", {}).get("security", []))
+
+
+def redacted(res):
+    """What V4 must return for a resource under the redact obligation (R10, D-POL-7)."""
+    out = copy.deepcopy(res)
+    removed = [f for f in REDACT_FIELDS.get(out.get("resourceType"), ()) if out.pop(f, None) is not None]
+    if removed:
+        out.setdefault("meta", {}).setdefault("security", []).append(dict(REDACTED_LABEL))
+    return out
 
 
 def entries(body):
@@ -147,11 +158,16 @@ def main():
                         left = [(r["resourceType"], f) for r in got for f in REDACT_FIELDS.get(r["resourceType"], ())
                                 if f in r]
                         if left:
-                            problem = f"redaction missed {left[:5]}"
-                    elif "redact" not in applied and got != expect:
+                            problem = f"redaction missed {left[:5]}"      # exposure (H6)
+                        elif got != [redacted(r) for r in expect]:
+                            problem = "redacted content differs from HAPI minus R10 fields plus REDACTED tag"
+                    elif got != expect:
                         problem = "content differs from direct HAPI"
                 row = {"user": username, "patient": label, "request": path, "expected": want,
                        "obligations": sorted(applied), "status": st, "ok": problem is None}
+                if "redact" in applied and st == 200 and problem is None:
+                    row["redacted_resources"] = sum(1 for r in got if any(
+                        c.get("code") == REDACTED_LABEL["code"] for c in r.get("meta", {}).get("security", [])))
                 if problem:
                     row["problem"] = problem
                     failures.append(row)
@@ -174,11 +190,14 @@ def main():
                "requests": len(results), "failures": len(failures),
                "by_expected": {k: sum(1 for r in results if r["expected"] == k) for k in sorted({r["expected"] for r in results})},
                "filtered_requests": sum(1 for r in results if "filter-restricted" in r.get("obligations", [])),
+               "redacted_requests": sum(1 for r in results if "redact" in r.get("obligations", [])),
+               "redacted_resources": sum(r.get("redacted_resources", 0) for r in results),
                "results": results}
     out = results_dir("policy-check") / f"{variant}-{dataset}-{policy}.json"
     out.write_text(json.dumps(summary, indent=1) + "\n")
     print(f"{variant} {dataset} {policy}: {len(results)} requests, {len(failures)} failures "
-          f"{summary['by_expected']} filtered={summary['filtered_requests']} -> {out.relative_to(ROOT)}")
+          f"{summary['by_expected']} filtered={summary['filtered_requests']} redacted={summary['redacted_requests']}"
+          f" ({summary['redacted_resources']} resources tagged) -> {out.relative_to(ROOT)}")
     for f in failures[:15]:
         print("  FAIL", f)
     sys.exit(1 if failures else 0)

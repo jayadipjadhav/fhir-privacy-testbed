@@ -96,7 +96,7 @@ V2, V3, V4 and V5 implement identical rule semantics, generated from one source 
 | R7       | Clinician: allow Patient and Observation only for patients of the clinician's own organisation                                            |
 | R8       | Clinician: deny access to patients of other organisations                                                                                 |
 | R9       | Researcher: allow Patient and Observation, with redaction obligations                                                                     |
-| R10      | Redaction obligation (applied in V4): remove Patient.name, identifier, telecom, address and birthDate, and Observation.performer and note |
+| R10      | Redaction obligation (applied in V4): remove Patient.name, identifier, telecom, address and birthDate, and Observation.performer, note, encounter and issued (encounter and issued added 2026-11-24: Synthea Observations carry no performer or note, D-POL-8) |
 
 ### 6.3 Policy complexity levels (Experiment 2)
 

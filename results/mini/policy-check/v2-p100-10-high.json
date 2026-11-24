@@ -19,6 +19,8 @@
   "deny": 108
  },
  "filtered_requests": 30,
+ "redacted_requests": 0,
+ "redacted_resources": 0,
  "results": [
   {
    "user": "clinician-a",

@@ -17,12 +17,19 @@
    ],
    "Observation": [
     "performer",
-    "note"
+    "note",
+    "encounter",
+    "issued"
    ]
   },
   "restricted_label": {
    "system": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
    "code": "R"
+  },
+  "redacted_label": {
+   "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationValue",
+   "code": "REDACTED",
+   "display": "redacted"
   }
  },
  "rules": [

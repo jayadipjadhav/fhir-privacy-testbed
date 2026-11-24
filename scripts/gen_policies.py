@@ -14,7 +14,8 @@ Both formats come from policy_ref.canonical_rules() and encode the same semantic
                  search_has_patient      an Observation search has a patient parameter (R6)
                  patient_in_token_org    patient_org[patient] == token org; unknown patient fails (R7/R8)
                  patient_not_opted_out   patient not in the opt-out set (D-POL-3)
-    Obligations: redact                  remove params.redact_fields (R10; applied by V4 only)
+    Obligations: redact                  remove params.redact_fields and tag the resource with
+                                         params.redacted_label (R10; applied by V4 only)
                  filter-restricted       drop Observations carrying params.restricted_label (Observation only)
   policy.rego (V3/V4, OPA)
     One `allow` rule per data-sharing rule (rules as code, so OPA's rule indexing is part of what is measured).
@@ -30,7 +31,8 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from policy_ref import (ALLOWED_TYPES, COMPLEXITIES, REDACT_FIELDS, SIZES, canonical_rules)  # noqa: E402
+from policy_ref import (ALLOWED_TYPES, COMPLEXITIES, REDACT_FIELDS, REDACTED_LABEL, SIZES,  # noqa: E402
+                        canonical_rules)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "compose/policies"
@@ -63,7 +65,8 @@ def rules_json(size, complexity):
     return {"format": FORMAT, "size": size, "complexity": complexity,
             "params": {"allowed_types": list(ALLOWED_TYPES),
                        "redact_fields": {k: list(v) for k, v in REDACT_FIELDS.items()},
-                       "restricted_label": RESTRICTED_LABEL},
+                       "restricted_label": RESTRICTED_LABEL,
+                       "redacted_label": REDACTED_LABEL},
             "rules": rules}
 
 

@@ -17,6 +17,8 @@
   "allow": 182
  },
  "filtered_requests": 0,
+ "redacted_requests": 0,
+ "redacted_resources": 0,
  "results": [
   {
    "user": "clinician-a",

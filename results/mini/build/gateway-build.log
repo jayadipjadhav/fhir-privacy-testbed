@@ -1,4 +1,4 @@
- Image fhirbench/fhir-gateway:0.5.0-54721bc-fhirbench4 Building 
+ Image fhirbench/fhir-gateway:0.5.0-54721bc-fhirbench5 Building 
 #1 [internal] load local bake definitions
 #1 reading from stdin 1.11kB done
 #1 DONE 0.0s
@@ -8,16 +8,16 @@
 #2 DONE 0.0s
 
 #3 resolve image config for docker-image://docker.io/docker/dockerfile:1
-#3 DONE 0.6s
+#3 DONE 0.9s
 
 #4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
-#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
 #4 CACHED
 
-#5 [internal] load metadata for docker.io/library/maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+#5 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.12.1_1-jre@sha256:227118764cccd3c3294617061aaa93a08309c63a395eefa83e6b35032992ea99
 #5 DONE 0.0s
 
-#6 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.12.1_1-jre@sha256:227118764cccd3c3294617061aaa93a08309c63a395eefa83e6b35032992ea99
+#6 [internal] load metadata for docker.io/library/maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
 #6 DONE 0.0s
 
 #7 [internal] load .dockerignore
@@ -27,81 +27,70 @@
 #8 [build  2/10] ADD https://github.com/ohs-foundation/fhir-gateway.git#54721bcd57b9c9af7f2e1c794db16d48cae306b8 /app
 #8 DONE 0.0s
 
-#9 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre@sha256:227118764cccd3c3294617061aaa93a08309c63a395eefa83e6b35032992ea99
-#9 resolve docker.io/library/eclipse-temurin:21.0.12.1_1-jre@sha256:227118764cccd3c3294617061aaa93a08309c63a395eefa83e6b35032992ea99 done
+#9 [build  1/10] FROM docker.io/library/maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+#9 resolve docker.io/library/maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584 done
 #9 DONE 0.0s
 
-#10 [build  1/10] FROM docker.io/library/maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
-#10 resolve docker.io/library/maven:3.9.16-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584 done
+#10 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre@sha256:227118764cccd3c3294617061aaa93a08309c63a395eefa83e6b35032992ea99
+#10 resolve docker.io/library/eclipse-temurin:21.0.12.1_1-jre@sha256:227118764cccd3c3294617061aaa93a08309c63a395eefa83e6b35032992ea99 done
 #10 DONE 0.0s
 
 #11 [internal] load build context
-#11 transferring context: 5.71kB done
+#11 transferring context: 2.06MB 0.0s done
 #11 DONE 0.0s
 
-#12 [build  2/10] ADD https://github.com/ohs-foundation/fhir-gateway.git#54721bcd57b9c9af7f2e1c794db16d48cae306b8 /app
+#12 [build  6/10] COPY gateway/fhirbench/src/ /app/plugins/src/main/java/
 #12 CACHED
 
 #13 [build  3/10] WORKDIR /app
 #13 CACHED
 
-#14 [build  4/10] COPY gateway/patches/ /patches/
-#14 DONE 0.0s
+#14 [build  2/10] ADD https://github.com/ohs-foundation/fhir-gateway.git#54721bcd57b9c9af7f2e1c794db16d48cae306b8 /app
+#14 CACHED
 
-#15 [build  5/10] RUN git apply --verbose /patches/*.patch
-#15 0.084 Checking patch server/src/main/java/com/google/fhir/gateway/BearerAuthorizationInterceptor.java...
-#15 0.085 Applied patch server/src/main/java/com/google/fhir/gateway/BearerAuthorizationInterceptor.java cleanly.
-#15 0.085 Checking patch plugins/pom.xml...
-#15 0.085 Applied patch plugins/pom.xml cleanly.
-#15 0.085 Checking patch server/src/main/java/com/google/fhir/gateway/ExceptionUtil.java...
-#15 0.085 Applied patch server/src/main/java/com/google/fhir/gateway/ExceptionUtil.java cleanly.
-#15 DONE 0.1s
+#15 [build  4/10] COPY gateway/patches/ /patches/
+#15 CACHED
 
-#16 [build  6/10] COPY gateway/fhirbench/src/ /app/plugins/src/main/java/
-#16 DONE 0.0s
+#16 [build  7/10] RUN --mount=type=cache,target=/root/.m2     mvn --batch-mode -q package -pl exec -am       -DskipTests -Dspotless.check.skip=true -Dspotless.apply.skip=true       -Dlicense.skip=true -Djacoco.skip=true  && ls -l exec/target/fhir-gateway-exec.jar  && sha256sum exec/target/fhir-gateway-exec.jar > /fhir-gateway-exec.jar.sha256
+#16 CACHED
 
-#17 [build  7/10] RUN --mount=type=cache,target=/root/.m2     mvn --batch-mode -q package -pl exec -am       -DskipTests -Dspotless.check.skip=true -Dspotless.apply.skip=true       -Dlicense.skip=true -Djacoco.skip=true  && ls -l exec/target/fhir-gateway-exec.jar  && sha256sum exec/target/fhir-gateway-exec.jar > /fhir-gateway-exec.jar.sha256
-#17 6.597 -rw-r--r-- 1 root root 251152277 Nov 24 00:19 exec/target/fhir-gateway-exec.jar
-#17 DONE 6.8s
+#17 [build  5/10] RUN git apply --verbose /patches/*.patch
+#17 CACHED
 
 #18 [build  8/10] COPY gateway/fhirbench/policy-cases.json /check/policy-cases.json
-#18 DONE 0.0s
+#18 CACHED
 
 #19 [build  9/10] COPY policies/ /check/policies/
 #19 DONE 0.0s
 
 #20 [build 10/10] RUN --mount=type=cache,target=/root/.m2     mvn --batch-mode -q -pl plugins dependency:build-classpath -Dmdep.outputFile=/check/cp.txt  && mvn --batch-mode -q -pl plugins dependency:tree -DoutputFile=/dependency-tree.txt  && grep -E "open-policy-agent|jackson-(core|databind):" /dependency-tree.txt  && java -cp "plugins/target/classes:$(cat /check/cp.txt)"       com.google.fhir.gateway.plugin.fhirbench.PolicyCasesCheck /check/policy-cases.json /check/policies
-#20 2.035 |  +- com.fasterxml.jackson.core:jackson-databind:jar:2.20.1:compile
-#20 2.035 +- io.github.open-policy-agent:opa:jar:2.2.0:compile
-#20 2.035 |  +- com.fasterxml.jackson.core:jackson-core:jar:2.17.0:compile
-#20 2.124 PolicyCasesCheck OK: 3564 decisions match the reference
-#20 DONE 2.1s
-
-#9 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.12.1_1-jre@sha256:227118764cccd3c3294617061aaa93a08309c63a395eefa83e6b35032992ea99
-#9 CACHED
+#20 2.183 |  +- com.fasterxml.jackson.core:jackson-databind:jar:2.20.1:compile
+#20 2.183 +- io.github.open-policy-agent:opa:jar:2.2.0:compile
+#20 2.183 |  +- com.fasterxml.jackson.core:jackson-core:jar:2.17.0:compile
+#20 2.274 PolicyCasesCheck OK: 3564 decisions match the reference
+#20 DONE 2.3s
 
 #21 [stage-1 2/4] COPY --from=build /app/exec/target/fhir-gateway-exec.jar /opt/gateway/fhir-gateway-exec.jar
-#21 DONE 0.1s
+#21 CACHED
 
 #22 [stage-1 3/4] COPY --from=build /fhir-gateway-exec.jar.sha256 /dependency-tree.txt /opt/gateway/
-#22 DONE 0.0s
+#22 CACHED
 
 #23 [stage-1 4/4] RUN useradd --system --uid 10001 gateway
 #23 0.063 useradd warning: gateway's uid 10001 is greater than SYS_UID_MAX 999
 #23 DONE 0.1s
 
 #24 exporting to image
-#24 exporting layers
-#24 exporting layers 3.1s done
-#24 exporting manifest sha256:1c5ed1b092c7e71000e0d1390a9d1d7a039e40e5c5af73cf31baca66e4f1199a done
-#24 exporting config sha256:982f7fc1af78a88f4b035c95e05c1fe7442efa28f18555284c72edaf54056fdd done
-#24 exporting attestation manifest sha256:e873f158071a24cf519694dcaecc634a41630ce118da61b11a3799f105441532 done
-#24 exporting manifest list sha256:f330f0687596373ce65f20ffcd6c46e0716045ff3c8ca48eaefa9571ee47dfcc done
-#24 naming to docker.io/fhirbench/fhir-gateway:0.5.0-54721bc-fhirbench4 done
-#24 unpacking to docker.io/fhirbench/fhir-gateway:0.5.0-54721bc-fhirbench4
-#24 unpacking to docker.io/fhirbench/fhir-gateway:0.5.0-54721bc-fhirbench4 0.7s done
-#24 DONE 3.8s
+#24 exporting layers 0.0s done
+#24 exporting manifest sha256:3f229db17950be5cb43dc0cb74254e06964deb7786741625b6cf31316147a6ee done
+#24 exporting config sha256:08a1f48a2062551a6f962377d4c7d549f56b56dcf76f5c60b982a80ef531d2ae done
+#24 exporting attestation manifest sha256:da561cc9ad0b7cf527a6d34c9d6b1d9c08ec9112cb7a1aa0320f630a35ecbd19 done
+#24 exporting manifest list sha256:3dd0a956456b54b4c53e7bcee6e1879d10a22a0a4a2bdeaed4755ca39b021478 done
+#24 naming to docker.io/fhirbench/fhir-gateway:0.5.0-54721bc-fhirbench5
+#24 naming to docker.io/fhirbench/fhir-gateway:0.5.0-54721bc-fhirbench5 done
+#24 unpacking to docker.io/fhirbench/fhir-gateway:0.5.0-54721bc-fhirbench5 done
+#24 DONE 0.0s
 
 #25 resolving provenance for metadata file
 #25 DONE 0.0s
- Image fhirbench/fhir-gateway:0.5.0-54721bc-fhirbench4 Built 
+ Image fhirbench/fhir-gateway:0.5.0-54721bc-fhirbench5 Built 

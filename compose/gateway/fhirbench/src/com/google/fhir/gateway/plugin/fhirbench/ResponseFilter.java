@@ -14,7 +14,8 @@ import java.util.List;
  * <ul>
  *   <li>{@code filter-restricted}: drop Bundle entries whose resource carries the restricted label in
  *       meta.security (D-DATA-8), for researcher Observation searches at high complexity.
- *   <li>{@code redact} (V4 only, R10): remove the configured top-level fields from each Patient / Observation.
+ *   <li>{@code redact} (V4 only, R10): remove the configured top-level fields from each Patient / Observation, and
+ *       tag every resource that lost a field with the REDACTED coding in meta.security (scope.md §6.1, D-POL-7).
  * </ul>
  *
  * <p>The response is parsed once with Gson and written back unchanged apart from the removed elements; Gson keeps
@@ -69,9 +70,22 @@ final class ResponseFilter {
   }
 
   private static void redact(JsonObject res, ResponseRules rules) {
-    List<String> fields = rules.redactFields(type(res));
-    for (String f : fields) {
-      res.remove(f);
+    boolean removed = false;
+    for (String f : rules.redactFields(type(res))) {
+      removed |= res.remove(f) != null;
+    }
+    if (removed) {
+      JsonObject meta = res.getAsJsonObject("meta");
+      if (meta == null) {
+        meta = new JsonObject();
+        res.add("meta", meta);
+      }
+      JsonArray security = meta.getAsJsonArray("security");
+      if (security == null) {
+        security = new JsonArray();
+        meta.add("security", security);
+      }
+      security.add(rules.redactedLabel());
     }
   }
 

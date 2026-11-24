@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Single entry point for the FHIRBENCH stack.
 #   stack.sh volumes                 create the external dataset volumes (idempotent)
-#   stack.sh up <v0|v1|v2|v3> <p100|p1000|p5000> [policy]
+#   stack.sh up <v0|v1|v2|v3|v4> <p100|p1000|p5000> [policy]
 #                                    (re)start measured services fresh for that variant + dataset; policy is
 #                                    <size>-<complexity> from compose/policies (default 10-medium; enforcing variants)
 #   stack.sh down                    stop/remove all containers (volumes are never removed)

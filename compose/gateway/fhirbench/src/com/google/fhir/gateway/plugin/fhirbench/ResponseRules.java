@@ -11,7 +11,8 @@ import java.util.Map;
 
 /**
  * How the response obligations are applied (D-POL-5 {@code params} of rules.json): the restricted label that
- * {@code filter-restricted} looks for, and the fields {@code redact} removes per resource type (R10).
+ * {@code filter-restricted} looks for, the fields {@code redact} removes per resource type (R10), and the tag it adds
+ * to each resource it removed something from (v3-ObservationValue REDACTED, scope.md §6.1, D-POL-7).
  *
  * <p>Shared by every gateway variant: V2 gets the obligations from {@link PolicyEngine}, V3/V4 from OPA, and both
  * apply them with these same parameters through {@link ResponseFilter}. Immutable.
@@ -21,11 +22,14 @@ final class ResponseRules {
   private final Map<String, List<String>> redactFields;
   private final String restrictedSystem;
   private final String restrictedCode;
+  private final JsonObject redactedLabel;
 
-  private ResponseRules(Map<String, List<String>> redactFields, String restrictedSystem, String restrictedCode) {
+  private ResponseRules(Map<String, List<String>> redactFields, String restrictedSystem, String restrictedCode,
+      JsonObject redactedLabel) {
     this.redactFields = redactFields;
     this.restrictedSystem = restrictedSystem;
     this.restrictedCode = restrictedCode;
+    this.redactedLabel = redactedLabel;
   }
 
   /** From the {@code params} object of a parsed rules.json. */
@@ -40,7 +44,12 @@ final class ResponseRules {
       rf.put(e.getKey(), List.copyOf(fields));
     }
     JsonObject label = params.getAsJsonObject("restricted_label");
-    return new ResponseRules(Map.copyOf(rf), label.get("system").getAsString(), label.get("code").getAsString());
+    JsonObject redacted = params.getAsJsonObject("redacted_label");
+    if (redacted == null || !redacted.has("system") || !redacted.has("code")) {
+      throw new IllegalArgumentException("rules.json params.redacted_label missing (regenerate the policies)");
+    }
+    return new ResponseRules(Map.copyOf(rf), label.get("system").getAsString(), label.get("code").getAsString(),
+        redacted.deepCopy());
   }
 
   /** Reads only the parameters of policyDir/rules.json (V3/V4 load no rules and no patient data in the gateway). */
@@ -58,5 +67,10 @@ final class ResponseRules {
 
   String restrictedCode() {
     return restrictedCode;
+  }
+
+  /** A fresh copy of the REDACTED coding, for meta.security. */
+  JsonObject redactedLabel() {
+    return redactedLabel.deepCopy();
   }
 }

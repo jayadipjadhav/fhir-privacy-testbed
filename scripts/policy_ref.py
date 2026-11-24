@@ -14,8 +14,9 @@ Rules (docs/scope.md §6.2) and what each complexity level checks (§6.3, decide
   high    medium + researcher: opted-out patients denied (D-POL-3), restricted Observations filtered out (D-DATA-8)
 
   R9  researcher (HRESCH, approved research partner): all patients (D-POL-2), with the redaction obligation R10.
-  R10 redaction removes Patient.name/identifier/telecom/address/birthDate and Observation.performer/note; only V4
-      applies it (scope.md §6.2), so `observable()` maps obligations to what each variant actually returns.
+  R10 redaction removes Patient.name/identifier/telecom/address/birthDate and Observation.performer/note/encounter/
+      issued (D-POL-8); only V4 applies it (scope.md §6.2), so `observable()` maps obligations to what each variant
+      actually returns.
 
 Policy size (D-POL-2): one data-sharing rule per (organisation, purpose); 10 real rules = 5 health systems x
 {TREAT, HRESCH}, preceded by padding rules for organisations that never send requests.
@@ -29,7 +30,11 @@ ROLE_PURPOSE = {"clinician": "TREAT", "researcher": "HRESCH"}   # R2, R3, R4
 ALLOWED_TYPES = ("Patient", "Observation")     # R5
 INTERACTION_LETTER = {"read": "r", "search": "s"}               # SMART v2 .cruds letters
 REDACT_FIELDS = {"Patient": ("name", "identifier", "telecom", "address", "birthDate"),   # R10
-                 "Observation": ("performer", "note")}
+                 "Observation": ("performer", "note", "encounter", "issued")}   # D-POL-8: + encounter, issued
+# Tag on every resource redaction removed something from (scope.md §6.1, D-POL-7): v3-ObservationValue REDACTED,
+# "a flag to indicate to a user or receiver that some portion of an IT resource has filtered" (CodeSystem 6.0.0).
+REDACTED_LABEL = {"system": "http://terminology.hl7.org/CodeSystem/v3-ObservationValue", "code": "REDACTED",
+                  "display": "redacted"}
 
 # Observable outcomes, per variant
 ALLOW = "allow"            # 200, full content

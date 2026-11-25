@@ -207,7 +207,8 @@ def cmd_run(a):
             sys.exit("working tree has uncommitted changes: commit first (or --allow-dirty for a test campaign)")
         if head != plan["commit"]:
             sys.exit(f"HEAD {head[:7]} is not the plan's commit {plan['commit'][:7]}: a campaign runs on one commit")
-    pre = subprocess.run([str(ROOT / "scripts/setup_host.sh"), "--check"], capture_output=True, text=True)
+    pre = subprocess.run([str(ROOT / "scripts/setup_host.sh"), "--check"], capture_output=True, text=True,
+                         stdin=subprocess.DEVNULL)
     if pre.returncode:
         sys.exit("setup_host.sh --check failed:\n" + pre.stdout[-2000:] + pre.stderr[-2000:])
 
@@ -256,7 +257,8 @@ def cmd_run(a):
             t0 = time.time()
             p = subprocess.run([str(ROOT / "scripts/run_load.sh"), r["variant"], r["dataset"], r["workload"],
                                 str(r["vus"]), r["policy"], plan["warmup"], plan["duration"]], env=env,
-                               start_new_session=True)   # Ctrl-C reaches the harness only; the run finishes
+                               start_new_session=True,   # Ctrl-C reaches the harness only; the run finishes
+                               stdin=subprocess.DEVNULL)   # a closed terminal must not break the run's Python steps
             secs = round(time.time() - t0, 1)
             run_dir = ROOT / "results" / camp.host / rel
             if p.returncode == 3:
@@ -277,7 +279,7 @@ def cmd_run(a):
 
 
 def finish():
-    subprocess.run([str(ROOT / "scripts/stack.sh"), "down"], capture_output=True)
+    subprocess.run([str(ROOT / "scripts/stack.sh"), "down"], capture_output=True, stdin=subprocess.DEVNULL)
     return 0
 
 

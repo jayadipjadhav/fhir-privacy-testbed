@@ -1,0 +1,15 @@
+{
+  "run": "20261125T014227Z",
+  "host": "macbook",
+  "commit": "2f61cfc07455f93d432370d67c41a2b3322a8fe5",
+  "variant": "v3",
+  "dataset": "p5000",
+  "workload": "obs-search",
+  "policy": "10-medium",
+  "vus": 50,
+  "warmup": "120s",
+  "duration": "60s",
+  "workload_file_sha256": "d0c2a1cc2befb895b4cbc1597296e69ae029382c5da09f4b32349b138be6deb0",
+  "raw_output": false,
+  "cpus_k6": 2
+}

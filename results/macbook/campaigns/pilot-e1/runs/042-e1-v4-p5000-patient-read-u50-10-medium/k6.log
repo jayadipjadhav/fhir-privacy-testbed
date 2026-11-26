@@ -1,0 +1,3 @@
+ Container fhirbench-k6-run Creating 
+ Container fhirbench-k6-run Created 
+v4 patient-read medium 50u: 183517 req (3058.6/s), p95=29.573 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 14672/14672, exposed 0/40391

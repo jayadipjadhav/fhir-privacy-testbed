@@ -1,0 +1,19 @@
+== stack up: host=mini variant=v5 dataset=p5000
+ Network fhirbench_default Creating 
+ Network fhirbench_default Created 
+ Container fhirbench-postgres-1 Creating 
+ Container fhirbench-postgres-1 Created 
+ Container fhirbench-postgres-1 Starting 
+ Container fhirbench-postgres-1 Started 
+waiting for postgres  ready in 0s
+ Container fhirbench-keycloak-1 Creating 
+ Container fhirbench-keycloak-1 Created 
+ Container fhirbench-keycloak-1 Starting 
+ Container fhirbench-keycloak-1 Started 
+waiting for keycloak .......... ready in 20s
+ Container fhirbench-hapi-1 Creating 
+ Container fhirbench-hapi-1 Created 
+ Container fhirbench-hapi-1 Starting 
+ Container fhirbench-hapi-1 Started 
+waiting for hapi ....... ready in 15s
+== up: v5 / p5000 / policy 10-medium on mini

@@ -1,0 +1,64 @@
+{
+  "window_s": 60.0,
+  "measured_start_ms": 1795676361073,
+  "measured_end_ms": 1795676421073,
+  "requests": 16295,
+  "sample_interval": "1 s",
+  "containers": {
+    "fhirbench-gateway-1": {
+      "samples_in_window": 59,
+      "cpu_s": 10.673,
+      "cores": 0.178,
+      "cpu_s_per_1k_requests": 0.655,
+      "throttled_s": 0.0,
+      "mem_mib_mean": 1195.6,
+      "mem_mib_max": 1203.0
+    },
+    "fhirbench-hapi-1": {
+      "samples_in_window": 59,
+      "cpu_s": 38.555,
+      "cores": 0.643,
+      "cpu_s_per_1k_requests": 2.3661,
+      "throttled_s": 0.0,
+      "mem_mib_mean": 4057.8,
+      "mem_mib_max": 4064.2
+    },
+    "fhirbench-k6-run": {
+      "samples_in_window": 59,
+      "cpu_s": 3.178,
+      "cores": 0.053,
+      "cpu_s_per_1k_requests": 0.195,
+      "throttled_s": 0.0,
+      "mem_mib_mean": 53.6,
+      "mem_mib_max": 57.3
+    },
+    "fhirbench-keycloak-1": {
+      "samples_in_window": 59,
+      "cpu_s": 0.048,
+      "cores": 0.001,
+      "cpu_s_per_1k_requests": 0.0029,
+      "throttled_s": 0.0,
+      "mem_mib_mean": 639.6,
+      "mem_mib_max": 639.7
+    },
+    "fhirbench-postgres-1": {
+      "samples_in_window": 59,
+      "cpu_s": 11.97,
+      "cores": 0.2,
+      "cpu_s_per_1k_requests": 0.7346,
+      "throttled_s": 0.0,
+      "mem_mib_mean": 1647.5,
+      "mem_mib_max": 1936.3
+    },
+    "fhirbench-sampler": {
+      "samples_in_window": 59,
+      "cpu_s": 0.262,
+      "cores": 0.004,
+      "cpu_s_per_1k_requests": 0.0161,
+      "throttled_s": 0.0,
+      "mem_mib_mean": 2.4,
+      "mem_mib_max": 2.8
+    }
+  },
+  "k6_utilisation": 0.026
+}

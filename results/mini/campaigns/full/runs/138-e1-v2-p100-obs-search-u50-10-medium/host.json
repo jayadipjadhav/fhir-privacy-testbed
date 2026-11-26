@@ -1,0 +1,32 @@
+{
+  "timestamp": "20261125T080752Z",
+  "label": "run",
+  "host_profile": "mini",
+  "host_kind": "macos-docker-desktop",
+  "git": {
+    "commit": "54225421a932d9658bd31a8491b0064069f4294b",
+    "dirty": false
+  },
+  "online": false,
+  "docker": {
+    "platform": "Docker Desktop 4.100.1 (247138)",
+    "engine": "29.9.3",
+    "cpus": 10,
+    "mem_bytes": 16787615744,
+    "kernel": "7.0.14-linuxkit"
+  },
+  "other_containers": [],
+  "host": {
+    "os": "macOS",
+    "macos": "27.2.1 (26B131)",
+    "model": "Mac16,10",
+    "cpu": "Apple M4",
+    "p_cores": 4,
+    "e_cores": 6,
+    "ram_bytes": 25769803776,
+    "power_source": "AC Power",
+    "powermode": "0",
+    "thermal": "Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded ",
+    "loadavg": "{ 4.67 5.17 4.95 }"
+  }
+}

@@ -1,0 +1,25 @@
+== stack up: host=mini variant=v3 dataset=p1000
+ Container fhirbench-postgres-1 Creating 
+ Container fhirbench-postgres-1 Created 
+ Container fhirbench-postgres-1 Starting 
+ Container fhirbench-postgres-1 Started 
+waiting for postgres . ready in 1s
+ Container fhirbench-keycloak-1 Running 
+waiting for keycloak  ready in 0s
+ Container fhirbench-hapi-1 Creating 
+ Container fhirbench-hapi-1 Created 
+ Container fhirbench-hapi-1 Starting 
+ Container fhirbench-hapi-1 Started 
+waiting for hapi ........ ready in 17s
+data/policy/p1000/opa/data.json: 1000 patients, 50 opted out
+ Container fhirbench-opa-1 Creating 
+ Container fhirbench-opa-1 Created 
+ Container fhirbench-opa-1 Starting 
+ Container fhirbench-opa-1 Started 
+waiting for opa  ready in 0s
+ Container fhirbench-gateway-1 Creating 
+ Container fhirbench-gateway-1 Created 
+ Container fhirbench-gateway-1 Starting 
+ Container fhirbench-gateway-1 Started 
+waiting for gateway .. ready in 5s
+== up: v3 / p1000 / policy 100-low on mini

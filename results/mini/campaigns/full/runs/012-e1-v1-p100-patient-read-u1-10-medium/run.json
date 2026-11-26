@@ -1,0 +1,15 @@
+{
+  "run": "20261125T004631Z",
+  "host": "mini",
+  "commit": "54225421a932d9658bd31a8491b0064069f4294b",
+  "variant": "v1",
+  "dataset": "p100",
+  "workload": "patient-read",
+  "policy": "10-medium",
+  "vus": 1,
+  "warmup": "120s",
+  "duration": "60s",
+  "workload_file_sha256": "e246426e88e0594c334bac7f8904165ca814c0a0ad4cb93f2f29631c41a28292",
+  "raw_output": false,
+  "cpus_k6": 2
+}

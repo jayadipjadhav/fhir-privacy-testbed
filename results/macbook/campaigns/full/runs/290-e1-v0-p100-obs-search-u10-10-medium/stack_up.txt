@@ -1,0 +1,14 @@
+== stack up: host=macbook variant=v0 dataset=p100
+ Container fhirbench-postgres-1 Creating 
+ Container fhirbench-postgres-1 Created 
+ Container fhirbench-postgres-1 Starting 
+ Container fhirbench-postgres-1 Started 
+waiting for postgres  ready in 0s
+ Container fhirbench-keycloak-1 Running 
+waiting for keycloak  ready in 0s
+ Container fhirbench-hapi-1 Creating 
+ Container fhirbench-hapi-1 Created 
+ Container fhirbench-hapi-1 Starting 
+ Container fhirbench-hapi-1 Started 
+waiting for hapi ....... ready in 15s
+== up: v0 / p100 / policy 10-medium on macbook

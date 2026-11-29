@@ -1,0 +1,3 @@
+ Container fhirbench-k6-run Creating 
+ Container fhirbench-k6-run Created 
+v4 obs-search medium 1u: 11715 req (195.3/s), p95=6.308 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 944/944, exposed 0/51167

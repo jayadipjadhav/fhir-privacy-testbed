@@ -1,0 +1,76 @@
+Picked up JAVA_TOOL_OPTIONS: -Xms1g -Xmx1g -XX:+AlwaysPreTouch -XX:+UseG1GC -Xlog:gc*,safepoint:file=/gclogs/gateway-gc-%t.log:time,uptime,level,tags:filecount=10,filesize=50m -Dlogging.level.com.google.fhir.gateway=WARN -Dspring.autoconfigure.exclude=org.springframework.boot.autoconfigure.elasticsearch.ElasticsearchRestClientAutoConfiguration
+08:28:21,251 |-INFO in ch.qos.logback.classic.LoggerContext[default] - This is logback-classic version 1.5.21
+08:28:21,254 |-INFO in ch.qos.logback.classic.util.ContextInitializer@55f616cf - Here is a list of configurators discovered as a service, by rank: 
+08:28:21,254 |-INFO in ch.qos.logback.classic.util.ContextInitializer@55f616cf -   org.springframework.boot.logging.logback.RootLogLevelConfigurator
+08:28:21,254 |-INFO in ch.qos.logback.classic.util.ContextInitializer@55f616cf - They will be invoked in order until ExecutionStatus.DO_NOT_INVOKE_NEXT_IF_ANY is returned.
+08:28:21,254 |-INFO in ch.qos.logback.classic.util.ContextInitializer@55f616cf - Constructed configurator of type class org.springframework.boot.logging.logback.RootLogLevelConfigurator
+08:28:21,259 |-INFO in ch.qos.logback.classic.util.ContextInitializer@55f616cf - org.springframework.boot.logging.logback.RootLogLevelConfigurator.configure() call lasted 1 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+08:28:21,259 |-INFO in ch.qos.logback.classic.util.ContextInitializer@55f616cf - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:28:21,259 |-INFO in ch.qos.logback.classic.util.ContextInitializer@55f616cf - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:28:21,264 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+08:28:21,265 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:nested:/opt/gateway/fhir-gateway-exec.jar/!BOOT-INF/lib/server-0.5.0.jar!/logback.xml]
+08:28:21,277 |-INFO in ch.qos.logback.core.joran.spi.ConfigurationWatchList@1356d4d4 - URL [jar:nested:/opt/gateway/fhir-gateway-exec.jar/!BOOT-INF/lib/server-0.5.0.jar!/logback.xml] is not of type file
+08:28:21,346 |-WARN in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Missing watchable .xml or .properties files.
+08:28:21,346 |-WARN in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Watching .xml files requires that the main configuration file is reachable as a URL
+08:28:21,346 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Main configuration file URL: jar:nested:/opt/gateway/fhir-gateway-exec.jar/!BOOT-INF/lib/server-0.5.0.jar!/logback.xml
+08:28:21,347 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - FileWatchList= {}
+08:28:21,347 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - URLWatchList= {}
+08:28:21,348 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [STDOUT]
+08:28:21,348 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+08:28:21,354 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+08:28:21,379 |-INFO in ch.qos.logback.core.ConsoleAppender[STDOUT] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+08:28:21,379 |-INFO in ch.qos.logback.core.ConsoleAppender[STDOUT] - console in production environments, especially in high volume systems.
+08:28:21,379 |-INFO in ch.qos.logback.core.ConsoleAppender[STDOUT] - See also https://logback.qos.ch/codes.html#slowConsole
+08:28:21,380 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [STDOUT] to Logger[ROOT]
+08:28:21,380 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@c03cf28 - End of configuration.
+08:28:21,380 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@1329eff - Registering current configuration as safe fallback point
+08:28:21,380 |-INFO in ch.qos.logback.classic.util.ContextInitializer@55f616cf - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 121 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+08:28:21,562 |-WARN in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Missing watchable .xml or .properties files.
+08:28:21,562 |-WARN in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Watching .xml files requires that the main configuration file is reachable as a URL
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.7)
+
+08:28:21.598 [background-preinit] INFO  o.h.validator.internal.util.Version      [Version.java:21]   HV000001: Hibernate Validator 8.0.3.Final
+08:28:22.325 [main] INFO  o.s.b.w.embedded.tomcat.TomcatWebServer  [TomcatWebServer.java:111]   Tomcat initialized with port 8080 (http)
+08:28:22.330 [main] INFO  o.apache.coyote.http11.Http11NioProtocol [DirectJDKLog.java:168]   Initializing ProtocolHandler ["http-nio-8080"]
+08:28:22.331 [main] INFO  o.apache.catalina.core.StandardService   [DirectJDKLog.java:168]   Starting service [Tomcat]
+08:28:22.331 [main] INFO  org.apache.catalina.core.StandardEngine  [DirectJDKLog.java:168]   Starting Servlet engine: [Apache Tomcat/10.1.48]
+08:28:22.343 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]       [DirectJDKLog.java:168]   Initializing Spring embedded WebApplicationContext
+08:28:22.344 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext [ServletWebServerApplicationContext.java:301]   Root WebApplicationContext: initialization completed in 662 ms
+08:28:22.490 [main] INFO  ca.uhn.fhir.util.VersionUtil             [VersionUtil.java:84]   HAPI FHIR version 8.0.0 - Rev 091beb6d18
+08:28:22.685 [main] INFO  org.quartz.impl.StdSchedulerFactory      [StdSchedulerFactory.java:1222]   Using default implementation for ThreadExecutor
+08:28:22.706 [main] INFO  org.quartz.core.SchedulerSignalerImpl    [SchedulerSignalerImpl.java:62]   Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+08:28:22.706 [main] INFO  org.quartz.core.QuartzScheduler          [QuartzScheduler.java:224]   Quartz Scheduler v2.5.0 created.
+08:28:22.707 [main] INFO  org.quartz.simpl.RAMJobStore             [RAMJobStore.java:152]   RAMJobStore initialized.
+08:28:22.707 [main] INFO  org.quartz.core.QuartzScheduler          [QuartzScheduler.java:289]   Scheduler meta-data: Quartz Scheduler (v2.5.0) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+08:28:22.707 [main] INFO  org.quartz.impl.StdSchedulerFactory      [StdSchedulerFactory.java:1376]   Quartz scheduler 'quartzScheduler' initialized from an externally provided properties instance.
+08:28:22.707 [main] INFO  org.quartz.impl.StdSchedulerFactory      [StdSchedulerFactory.java:1378]   Quartz scheduler version: 2.5.0
+08:28:22.707 [main] INFO  org.quartz.core.QuartzScheduler          [QuartzScheduler.java:2240]   JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@e0d1dc4
+08:28:22.720 [main] INFO  o.apache.coyote.http11.Http11NioProtocol [DirectJDKLog.java:168]   Starting ProtocolHandler ["http-nio-8080"]
+08:28:22.745 [main] INFO  o.s.b.w.embedded.tomcat.TomcatWebServer  [TomcatWebServer.java:243]   Tomcat started on port 8080 (http) with context path '/'
+08:28:22.746 [main] INFO  o.s.s.quartz.SchedulerFactoryBean        [SchedulerFactoryBean.java:730]   Starting Quartz Scheduler now
+08:28:22.746 [main] INFO  org.quartz.core.QuartzScheduler          [QuartzScheduler.java:541]   Scheduler quartzScheduler_$_NON_CLUSTERED started.
+08:28:23.116 [http-nio-8080-exec-1] INFO  ca.uhn.fhir.context.FhirContext          [FhirContext.java:235]   Creating new FHIR context for FHIR version [R4]
+08:28:23.116 [http-nio-8080-exec-1] INFO  ca.uhn.fhir.context.FhirContext          [FhirContext.java:235]   Creating new FHIR context for FHIR version [R4]
+08:28:23.124 [http-nio-8080-exec-1] WARN  com.google.fhir.gateway.FhirProxyServer  [FhirProxyServer.java:122]   Env. variable ACCESS_CHECKER is 'permissive' which disables Patient access-checker (DEV mode)!
+08:28:23.129 [http-nio-8080-exec-1] INFO  ca.uhn.fhir.rest.server.RestfulServer    [RestfulServer.java:1422]   Initializing HAPI FHIR restful server running in R4 mode
+08:28:23.334 [http-nio-8080-exec-1] INFO  ca.uhn.fhir.rest.server.RestfulServer    [RestfulServer.java:1472]   A FHIR has been lit on this server
+08:28:25.717 [http-nio-8080-exec-1] INFO  c.u.f.c.s.DefaultProfileValidationSupport [DefaultProfileValidationSupportBundleStrategy.java:376]   Loading structure definitions from classpath: /org/hl7/fhir/r4/model/profile/profiles-resources.xml
+08:28:26.106 [http-nio-8080-exec-1] INFO  c.u.f.c.s.DefaultProfileValidationSupport [DefaultProfileValidationSupportBundleStrategy.java:376]   Loading structure definitions from classpath: /org/hl7/fhir/r4/model/profile/profiles-types.xml
+08:28:26.142 [http-nio-8080-exec-1] INFO  c.u.f.c.s.DefaultProfileValidationSupport [DefaultProfileValidationSupportBundleStrategy.java:376]   Loading structure definitions from classpath: /org/hl7/fhir/r4/model/profile/profiles-others.xml
+08:28:26.206 [http-nio-8080-exec-1] INFO  c.u.f.c.s.DefaultProfileValidationSupport [DefaultProfileValidationSupportBundleStrategy.java:376]   Loading structure definitions from classpath: /org/hl7/fhir/r4/model/extension/extension-definitions.xml

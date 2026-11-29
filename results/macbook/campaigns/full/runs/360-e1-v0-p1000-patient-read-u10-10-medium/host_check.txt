@@ -1,0 +1,2 @@
+host state -> results/macbook/env/20261129T080645Z-run.json  (profile macbook, commit 01b4a15, online=false)
+OK: no hygiene warnings

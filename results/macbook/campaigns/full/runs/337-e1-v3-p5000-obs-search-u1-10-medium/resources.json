@@ -1,0 +1,73 @@
+{
+  "window_s": 60.0,
+  "measured_start_ms": 1795934898738,
+  "measured_end_ms": 1795934958738,
+  "requests": 12187,
+  "sample_interval": "1 s",
+  "containers": {
+    "fhirbench-gateway-1": {
+      "samples_in_window": 59,
+      "cpu_s": 15.212,
+      "cores": 0.254,
+      "cpu_s_per_1k_requests": 1.2482,
+      "throttled_s": 0.0,
+      "mem_mib_mean": 1392.2,
+      "mem_mib_max": 1395.3
+    },
+    "fhirbench-hapi-1": {
+      "samples_in_window": 59,
+      "cpu_s": 33.093,
+      "cores": 0.552,
+      "cpu_s_per_1k_requests": 2.7154,
+      "throttled_s": 0.0,
+      "mem_mib_mean": 4877.4,
+      "mem_mib_max": 4884.4
+    },
+    "fhirbench-k6-run": {
+      "samples_in_window": 59,
+      "cpu_s": 2.994,
+      "cores": 0.05,
+      "cpu_s_per_1k_requests": 0.2457,
+      "throttled_s": 0.0,
+      "mem_mib_mean": 52.6,
+      "mem_mib_max": 56.1
+    },
+    "fhirbench-keycloak-1": {
+      "samples_in_window": 59,
+      "cpu_s": 0.065,
+      "cores": 0.001,
+      "cpu_s_per_1k_requests": 0.0053,
+      "throttled_s": 0.0,
+      "mem_mib_mean": 615.3,
+      "mem_mib_max": 615.3
+    },
+    "fhirbench-opa-1": {
+      "samples_in_window": 59,
+      "cpu_s": 6.196,
+      "cores": 0.103,
+      "cpu_s_per_1k_requests": 0.5084,
+      "throttled_s": 0.0,
+      "mem_mib_mean": 24.4,
+      "mem_mib_max": 24.8
+    },
+    "fhirbench-postgres-1": {
+      "samples_in_window": 59,
+      "cpu_s": 8.857,
+      "cores": 0.148,
+      "cpu_s_per_1k_requests": 0.7268,
+      "throttled_s": 0.0,
+      "mem_mib_mean": 2346.8,
+      "mem_mib_max": 2449.7
+    },
+    "fhirbench-sampler": {
+      "samples_in_window": 59,
+      "cpu_s": 0.346,
+      "cores": 0.006,
+      "cpu_s_per_1k_requests": 0.0284,
+      "throttled_s": 0.0,
+      "mem_mib_mean": 3.2,
+      "mem_mib_max": 4.0
+    }
+  },
+  "k6_utilisation": 0.025
+}

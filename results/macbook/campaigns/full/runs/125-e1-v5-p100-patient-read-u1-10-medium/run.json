@@ -1,0 +1,15 @@
+{
+  "run": "20261128T182009Z",
+  "host": "macbook",
+  "commit": "01b4a151b23cdaedb4958a270f4a13e1667eca1d",
+  "variant": "v5",
+  "dataset": "p100",
+  "workload": "patient-read",
+  "policy": "10-medium",
+  "vus": 1,
+  "warmup": "120s",
+  "duration": "60s",
+  "workload_file_sha256": "769db5ac5ae4e246f54e3f9fb998ceae5b47a8037a32c194bfda4e5fdbdff932",
+  "raw_output": false,
+  "cpus_k6": 2
+}

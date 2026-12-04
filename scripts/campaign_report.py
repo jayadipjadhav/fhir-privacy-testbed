@@ -15,6 +15,7 @@ cores per container and k6's CPU use, run time. Then:
 Stdlib only.
 """
 import json
+import os
 import pathlib
 import statistics
 import sys
@@ -23,7 +24,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 def load(campaign):
-    host = (ROOT / ".host").read_text().strip()
+    host = os.environ.get("FHIRBENCH_HOST") or (ROOT / ".host").read_text().strip()
     d = ROOT / "results" / host / "campaigns" / campaign
     ledger = [json.loads(x) for x in (d / "ledger.jsonl").read_text().splitlines() if x.strip()]
     plan = {r["seq"]: r for r in json.loads((d / "plan.json").read_text())["runs"]}

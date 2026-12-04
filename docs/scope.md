@@ -112,7 +112,7 @@ Synthea does not produce security labels, so a labelling script tags sensitive O
 
 ### 6.4 Policy size levels (Experiment 2)
 
-A Python generator expands one rule template (one data-sharing rule per partner organisation and purpose) into 10, 100 or 1,000 rules, and writes the same rules as Rego (V3, V4), as JSON for the inline Java checker (V2) and as HAPI interceptor rules (V5).
+A Python generator expands one rule template (one data-sharing rule per partner organisation and purpose) into 10, 100 or 1,000 rules, and writes the same rules as Rego (V3, V4) and as one JSON rule file, read by both the inline Java checker (V2) and the HAPI interceptors (V5), which turn each JSON rule into a HAPI authorisation rule at start-up (D-POL-5, D-V5-1; corrected 2026-12-02).
 
 **Evaluation-order control:** HAPI's authorisation rules and a simple inline checker stop at the first matching rule, so the generator places the rule that matches each test request after all non-matching rules, making every rule evaluated. OPA may skip non-matching rules through rule indexing; this is a property of the engine and is reported as a finding, using OPA's own evaluation metrics to show how many rules it actually evaluated.
 

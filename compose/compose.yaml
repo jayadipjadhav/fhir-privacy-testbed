@@ -42,7 +42,8 @@ services:
 
   hapi:
     # HAPI_IMAGE + the V5 interceptors in /app/extra-classes, inert unless HAPI_INTERCEPTORS names them (D-V5-2)
-    image: ${HAPI_BENCH_IMAGE}
+    # HAPI_RUN_IMAGE: side experiment only (D-HAPI-7, scripts/noflush_side.sh); unset in every campaign
+    image: ${HAPI_RUN_IMAGE:-${HAPI_BENCH_IMAGE}}
     build:
       context: .                      # compose/: the build-time check needs compose/policies
       dockerfile: hapi/Dockerfile

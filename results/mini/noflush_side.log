@@ -1,0 +1,193 @@
+== 20:38 run 01/48: noflush v5 1 users
+cores in window: {'hapi': 0.491, 'k6': 0.04, 'keycloak': 0.01, 'postgres': 0.297, 'sampler': 0.004}; k6 utilisation 0.02
+v5 obs-search medium 1u: 11097 req (184.9/s), p95=12.545 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 878/878, exposed 0/0
+== results/mini/load/noflush/01-noflush-v5-u1/
+== 20:41 run 02/48: noflush v2 1 users
+cores in window: {'gateway': 0.187, 'hapi': 0.612, 'k6': 0.053, 'keycloak': 0.001, 'postgres': 0.273, 'sampler': 0.005}; k6 utilisation 0.026
+v2 obs-search medium 1u: 10180 req (169.7/s), p95=9.188 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 812/812, exposed 0/0
+== results/mini/load/noflush/02-noflush-v2-u1/
+== 20:45 run 03/48: noflush v1 50 users
+cores in window: {'gateway': 0.901, 'hapi': 2.651, 'k6': 0.331, 'keycloak': 0.002, 'postgres': 1.257, 'sampler': 0.008}; k6 utilisation 0.166
+v1 obs-search medium 50u: 36946 req (615.8/s), p95=173.498 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/3019, exposed 0/0
+== results/mini/load/noflush/03-noflush-v1-u50/
+== 20:48 run 04/48: noflush v2 50 users
+cores in window: {'gateway': 0.778, 'hapi': 2.658, 'k6': 0.331, 'keycloak': 0.002, 'postgres': 1.24, 'sampler': 0.008}; k6 utilisation 0.166
+v2 obs-search medium 50u: 39557 req (659.3/s), p95=167.765 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 3206/3206, exposed 0/0
+== results/mini/load/noflush/04-noflush-v2-u50/
+== 20:52 run 05/48: stock v1 1 users
+cores in window: {'gateway': 0.196, 'hapi': 0.611, 'k6': 0.05, 'keycloak': 0.003, 'postgres': 0.244, 'sampler': 0.005}; k6 utilisation 0.025
+v1 obs-search medium 1u: 9139 req (152.3/s), p95=9.593 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/732, exposed 0/0
+== results/mini/load/noflush/05-stock-v1-u1/
+== 20:56 run 06/48: stock v5 1 users
+cores in window: {'hapi': 0.811, 'k6': 0.267, 'keycloak': 0.004, 'postgres': 0.175, 'sampler': 0.004}; k6 utilisation 0.134
+v5 obs-search medium 1u: 10248 req (170.8/s), p95=8.926 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 817/817, exposed 0/0
+== results/mini/load/noflush/06-stock-v5-u1/
+== 20:59 run 07/48: noflush v0 1 users
+cores in window: {'hapi': 0.725, 'k6': 0.056, 'keycloak': 0.001, 'postgres': 0.25, 'sampler': 0.004}; k6 utilisation 0.028
+v0 obs-search medium 1u: 20808 req (346.8/s), p95=3.498 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/1641, exposed 0/0
+== results/mini/load/noflush/07-noflush-v0-u1/
+== 21:03 run 08/48: stock v1 50 users
+cores in window: {'gateway': 0.903, 'hapi': 2.839, 'k6': 0.365, 'keycloak': 0.002, 'postgres': 1.25, 'sampler': 0.007}; k6 utilisation 0.182
+v1 obs-search medium 50u: 49685 req (828.1/s), p95=113.953 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/3980, exposed 0/0
+== results/mini/load/noflush/08-stock-v1-u50/
+== 21:06 run 09/48: stock v2 50 users
+cores in window: {'gateway': 0.891, 'hapi': 2.819, 'k6': 0.384, 'keycloak': 0.002, 'postgres': 1.245, 'sampler': 0.007}; k6 utilisation 0.192
+v2 obs-search medium 50u: 54238 req (904/s), p95=111.672 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 4334/4334, exposed 0/0
+== results/mini/load/noflush/09-stock-v2-u50/
+== 21:10 run 10/48: stock v2 1 users
+cores in window: {'gateway': 0.17, 'hapi': 0.604, 'k6': 0.051, 'keycloak': 0.004, 'postgres': 0.19, 'sampler': 0.004}; k6 utilisation 0.025
+v2 obs-search medium 1u: 14734 req (245.6/s), p95=5.917 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 1174/1174, exposed 0/0
+== results/mini/load/noflush/10-stock-v2-u1/
+== 21:13 run 11/48: stock v0 50 users
+cores in window: {'hapi': 2.889, 'k6': 1.009, 'keycloak': 0.005, 'postgres': 0.98, 'sampler': 0.007}; k6 utilisation 0.504
+v0 obs-search medium 50u: 38387 req (639.8/s), p95=153.027 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/3123, exposed 0/0
+== results/mini/load/noflush/11-stock-v0-u50/
+== 21:17 run 12/48: noflush v1 1 users
+cores in window: {'gateway': 0.177, 'hapi': 0.625, 'k6': 0.054, 'keycloak': 0.001, 'postgres': 0.209, 'sampler': 0.004}; k6 utilisation 0.027
+v1 obs-search medium 1u: 14326 req (238.8/s), p95=5.244 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/1142, exposed 0/0
+== results/mini/load/noflush/12-noflush-v1-u1/
+== 21:20 run 13/48: noflush v0 50 users
+cores in window: {'hapi': 2.835, 'k6': 0.3, 'keycloak': 0.002, 'postgres': 1.194, 'sampler': 0.008}; k6 utilisation 0.15
+v0 obs-search medium 50u: 40222 req (670.4/s), p95=152.637 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/3266, exposed 0/0
+== results/mini/load/noflush/13-noflush-v0-u50/
+== 21:24 run 14/48: stock v0 1 users
+cores in window: {'hapi': 0.835, 'k6': 0.25, 'keycloak': 0.002, 'postgres': 0.183, 'sampler': 0.005}; k6 utilisation 0.125
+v0 obs-search medium 1u: 8429 req (140.5/s), p95=10.622 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/674, exposed 0/0
+== results/mini/load/noflush/14-stock-v0-u1/
+== 21:27 run 15/48: stock v5 50 users
+cores in window: {'hapi': 2.955, 'k6': 0.903, 'keycloak': 0.002, 'postgres': 0.842, 'sampler': 0.008}; k6 utilisation 0.452
+v5 obs-search medium 50u: 27623 req (460.4/s), p95=240.905 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 2220/2220, exposed 0/0
+== results/mini/load/noflush/15-stock-v5-u50/
+== 21:31 run 16/48: noflush v5 50 users
+cores in window: {'hapi': 2.833, 'k6': 0.377, 'keycloak': 0.004, 'postgres': 1.179, 'sampler': 0.007}; k6 utilisation 0.189
+v5 obs-search medium 50u: 51504 req (858.4/s), p95=130.808 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 4129/4129, exposed 0/0
+== results/mini/load/noflush/16-noflush-v5-u50/
+== 21:34 run 17/48: stock v2 1 users
+cores in window: {'gateway': 0.187, 'hapi': 0.655, 'k6': 0.06, 'keycloak': 0.003, 'postgres': 0.19, 'sampler': 0.004}; k6 utilisation 0.03
+v2 obs-search medium 1u: 14011 req (233.5/s), p95=5.806 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 1112/1112, exposed 0/0
+== results/mini/load/noflush/17-stock-v2-u1/
+== 21:38 run 18/48: stock v0 1 users
+cores in window: {'hapi': 0.848, 'k6': 0.287, 'keycloak': 0.001, 'postgres': 0.173, 'sampler': 0.004}; k6 utilisation 0.143
+v0 obs-search medium 1u: 11340 req (189/s), p95=6.528 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/895, exposed 0/0
+== results/mini/load/noflush/18-stock-v0-u1/
+== 21:41 run 19/48: stock v1 50 users
+cores in window: {'gateway': 0.845, 'hapi': 2.83, 'k6': 0.366, 'keycloak': 0.002, 'postgres': 1.223, 'sampler': 0.008}; k6 utilisation 0.183
+v1 obs-search medium 50u: 47200 req (786.7/s), p95=121.363 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/3797, exposed 0/0
+== results/mini/load/noflush/19-stock-v1-u50/
+== 21:45 run 20/48: stock v0 50 users
+cores in window: {'hapi': 2.94, 'k6': 1.057, 'keycloak': 0.001, 'postgres': 0.97, 'sampler': 0.006}; k6 utilisation 0.528
+v0 obs-search medium 50u: 42454 req (707.6/s), p95=137.35 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/3420, exposed 0/0
+== results/mini/load/noflush/20-stock-v0-u50/
+== 21:48 run 21/48: noflush v5 50 users
+cores in window: {'hapi': 2.584, 'k6': 0.359, 'keycloak': 0.001, 'postgres': 1.156, 'sampler': 0.006}; k6 utilisation 0.179
+v5 obs-search medium 50u: 62053 req (1034.2/s), p95=100.787 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 4945/4945, exposed 0/0
+== results/mini/load/noflush/21-noflush-v5-u50/
+== 21:52 run 22/48: noflush v2 50 users
+cores in window: {'gateway': 0.873, 'hapi': 2.807, 'k6': 0.386, 'keycloak': 0.004, 'postgres': 1.255, 'sampler': 0.007}; k6 utilisation 0.193
+v2 obs-search medium 50u: 55683 req (928/s), p95=107.321 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 4459/4459, exposed 0/0
+== results/mini/load/noflush/22-noflush-v2-u50/
+== 21:55 run 23/48: stock v2 50 users
+cores in window: {'gateway': 0.907, 'hapi': 2.825, 'k6': 0.384, 'keycloak': 0.006, 'postgres': 1.286, 'sampler': 0.007}; k6 utilisation 0.192
+v2 obs-search medium 50u: 52892 req (881.5/s), p95=116.341 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 4227/4227, exposed 0/0
+== results/mini/load/noflush/23-stock-v2-u50/
+== 21:59 run 24/48: noflush v1 50 users
+cores in window: {'gateway': 0.879, 'hapi': 2.826, 'k6': 0.377, 'keycloak': 0.001, 'postgres': 1.272, 'sampler': 0.007}; k6 utilisation 0.189
+v1 obs-search medium 50u: 52791 req (879.9/s), p95=105.378 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/4219, exposed 0/0
+== results/mini/load/noflush/24-noflush-v1-u50/
+== 22:02 run 25/48: stock v5 1 users
+cores in window: {'hapi': 0.744, 'k6': 0.26, 'keycloak': 0.001, 'postgres': 0.24, 'sampler': 0.004}; k6 utilisation 0.13
+v5 obs-search medium 1u: 10534 req (175.6/s), p95=8.084 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 838/838, exposed 0/0
+== results/mini/load/noflush/25-stock-v5-u1/
+== 22:06 run 26/48: noflush v0 50 users
+cores in window: {'hapi': 2.686, 'k6': 0.322, 'keycloak': 0.001, 'postgres': 1.216, 'sampler': 0.006}; k6 utilisation 0.161
+v0 obs-search medium 50u: 64544 req (1075.7/s), p95=87.555 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/5160, exposed 0/0
+== results/mini/load/noflush/26-noflush-v0-u50/
+== 22:09 run 27/48: noflush v1 1 users
+cores in window: {'gateway': 0.199, 'hapi': 0.584, 'k6': 0.049, 'keycloak': 0.001, 'postgres': 0.203, 'sampler': 0.005}; k6 utilisation 0.025
+v1 obs-search medium 1u: 12786 req (213.1/s), p95=6.741 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/1022, exposed 0/0
+== results/mini/load/noflush/27-noflush-v1-u1/
+== 22:13 run 28/48: noflush v5 1 users
+cores in window: {'hapi': 0.729, 'k6': 0.067, 'keycloak': 0.003, 'postgres': 0.244, 'sampler': 0.004}; k6 utilisation 0.034
+v5 obs-search medium 1u: 20920 req (348.7/s), p95=3.628 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 1644/1644, exposed 0/0
+== results/mini/load/noflush/28-noflush-v5-u1/
+== 22:16 run 29/48: stock v1 1 users
+cores in window: {'gateway': 0.212, 'hapi': 0.608, 'k6': 0.051, 'keycloak': 0.003, 'postgres': 0.18, 'sampler': 0.004}; k6 utilisation 0.025
+v1 obs-search medium 1u: 13867 req (231.1/s), p95=5.316 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/1108, exposed 0/0
+== results/mini/load/noflush/29-stock-v1-u1/
+== 22:20 run 30/48: noflush v2 1 users
+cores in window: {'gateway': 0.214, 'hapi': 0.607, 'k6': 0.054, 'keycloak': 0.001, 'postgres': 0.198, 'sampler': 0.004}; k6 utilisation 0.027
+v2 obs-search medium 1u: 15217 req (253.6/s), p95=5.21 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 1214/1214, exposed 0/0
+== results/mini/load/noflush/30-noflush-v2-u1/
+== 22:23 run 31/48: noflush v0 1 users
+cores in window: {'hapi': 0.726, 'k6': 0.055, 'keycloak': 0.001, 'postgres': 0.274, 'sampler': 0.004}; k6 utilisation 0.028
+v0 obs-search medium 1u: 18673 req (311.2/s), p95=4.152 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/1486, exposed 0/0
+== results/mini/load/noflush/31-noflush-v0-u1/
+== 22:27 run 32/48: stock v5 50 users
+cores in window: {'hapi': 2.955, 'k6': 1.071, 'keycloak': 0.001, 'postgres': 0.953, 'sampler': 0.006}; k6 utilisation 0.535
+v5 obs-search medium 50u: 46014 req (766.9/s), p95=132.847 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 3705/3705, exposed 0/0
+== results/mini/load/noflush/32-stock-v5-u50/
+== 22:30 run 33/48: stock v1 50 users
+cores in window: {'gateway': 0.858, 'hapi': 2.847, 'k6': 0.372, 'keycloak': 0.002, 'postgres': 1.268, 'sampler': 0.007}; k6 utilisation 0.186
+v1 obs-search medium 50u: 51738 req (862.3/s), p95=108.72 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/4150, exposed 0/0
+== results/mini/load/noflush/33-stock-v1-u50/
+== 22:34 run 34/48: noflush v0 1 users
+cores in window: {'hapi': 0.725, 'k6': 0.056, 'keycloak': 0.003, 'postgres': 0.235, 'sampler': 0.004}; k6 utilisation 0.028
+v0 obs-search medium 1u: 20539 req (342.3/s), p95=3.449 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/1622, exposed 0/0
+== results/mini/load/noflush/34-noflush-v0-u1/
+== 22:37 run 35/48: noflush v5 1 users
+cores in window: {'hapi': 0.725, 'k6': 0.068, 'keycloak': 0.002, 'postgres': 0.232, 'sampler': 0.004}; k6 utilisation 0.034
+v5 obs-search medium 1u: 20968 req (349.5/s), p95=3.645 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 1646/1646, exposed 0/0
+== results/mini/load/noflush/35-noflush-v5-u1/
+== 22:41 run 36/48: stock v0 1 users
+cores in window: {'hapi': 0.841, 'k6': 0.297, 'keycloak': 0.002, 'postgres': 0.18, 'sampler': 0.004}; k6 utilisation 0.148
+v0 obs-search medium 1u: 12144 req (202.4/s), p95=5.99 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/964, exposed 0/0
+== results/mini/load/noflush/36-stock-v0-u1/
+== 22:44 run 37/48: noflush v1 1 users
+cores in window: {'gateway': 0.175, 'hapi': 0.637, 'k6': 0.054, 'keycloak': 0.002, 'postgres': 0.207, 'sampler': 0.005}; k6 utilisation 0.027
+v1 obs-search medium 1u: 13877 req (231.3/s), p95=6.488 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/1108, exposed 0/0
+== results/mini/load/noflush/37-noflush-v1-u1/
+== 22:48 run 38/48: stock v1 1 users
+cores in window: {'gateway': 0.193, 'hapi': 0.641, 'k6': 0.055, 'keycloak': 0.001, 'postgres': 0.228, 'sampler': 0.005}; k6 utilisation 0.028
+v1 obs-search medium 1u: 12041 req (200.7/s), p95=7.466 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/951, exposed 0/0
+== results/mini/load/noflush/38-stock-v1-u1/
+== 22:51 run 39/48: noflush v5 50 users
+cores in window: {'hapi': 2.675, 'k6': 0.389, 'keycloak': 0.002, 'postgres': 1.225, 'sampler': 0.007}; k6 utilisation 0.195
+v5 obs-search medium 50u: 59027 req (983.8/s), p95=104.082 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 4705/4705, exposed 0/0
+== results/mini/load/noflush/39-noflush-v5-u50/
+== 22:55 run 40/48: stock v2 1 users
+cores in window: {'gateway': 0.183, 'hapi': 0.648, 'k6': 0.059, 'keycloak': 0.003, 'postgres': 0.236, 'sampler': 0.005}; k6 utilisation 0.029
+v2 obs-search medium 1u: 11859 req (197.7/s), p95=8.682 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 940/940, exposed 0/0
+== results/mini/load/noflush/40-stock-v2-u1/
+== 22:58 run 41/48: stock v5 1 users
+cores in window: {'hapi': 0.821, 'k6': 0.26, 'keycloak': 0.002, 'postgres': 0.202, 'sampler': 0.005}; k6 utilisation 0.13
+v5 obs-search medium 1u: 9775 req (162.9/s), p95=9.834 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 783/783, exposed 0/0
+== results/mini/load/noflush/41-stock-v5-u1/
+== 23:02 run 42/48: noflush v0 50 users
+cores in window: {'hapi': 2.655, 'k6': 0.302, 'keycloak': 0.002, 'postgres': 1.177, 'sampler': 0.008}; k6 utilisation 0.151
+v0 obs-search medium 50u: 40392 req (673.2/s), p95=148.069 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/3274, exposed 0/0
+== results/mini/load/noflush/42-noflush-v0-u50/
+== 23:05 run 43/48: stock v2 50 users
+cores in window: {'gateway': 0.908, 'hapi': 2.842, 'k6': 0.353, 'keycloak': 0.002, 'postgres': 1.165, 'sampler': 0.009}; k6 utilisation 0.176
+v2 obs-search medium 50u: 36757 req (612.6/s), p95=171.197 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 3001/3001, exposed 0/0
+== results/mini/load/noflush/43-stock-v2-u50/
+== 23:09 run 44/48: stock v0 50 users
+cores in window: {'hapi': 2.848, 'k6': 0.926, 'keycloak': 0.002, 'postgres': 0.967, 'sampler': 0.007}; k6 utilisation 0.463
+v0 obs-search medium 50u: 29911 req (498.5/s), p95=201.372 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/2398, exposed 0/0
+== results/mini/load/noflush/44-stock-v0-u50/
+== 23:13 run 45/48: noflush v2 50 users
+cores in window: {'gateway': 0.83, 'hapi': 2.831, 'k6': 0.352, 'keycloak': 0.002, 'postgres': 1.209, 'sampler': 0.009}; k6 utilisation 0.176
+v2 obs-search medium 50u: 37961 req (632.7/s), p95=177.775 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 3098/3098, exposed 0/0
+== results/mini/load/noflush/45-noflush-v2-u50/
+== 23:16 run 46/48: noflush v2 1 users
+cores in window: {'gateway': 0.208, 'hapi': 0.643, 'k6': 0.059, 'keycloak': 0.003, 'postgres': 0.209, 'sampler': 0.006}; k6 utilisation 0.029
+v2 obs-search medium 1u: 8709 req (145.2/s), p95=12.259 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 700/700, exposed 0/0
+== results/mini/load/noflush/46-noflush-v2-u1/
+== 23:20 run 47/48: noflush v1 50 users
+cores in window: {'gateway': 0.796, 'hapi': 2.8, 'k6': 0.373, 'keycloak': 0.002, 'postgres': 1.26, 'sampler': 0.009}; k6 utilisation 0.186
+v1 obs-search medium 50u: 43866 req (731.1/s), p95=134.55 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 0/3535, exposed 0/0
+== results/mini/load/noflush/47-noflush-v1-u50/
+== 23:23 run 48/48: stock v5 50 users
+cores in window: {'hapi': 2.898, 'k6': 1.055, 'keycloak': 0.001, 'postgres': 0.995, 'sampler': 0.006}; k6 utilisation 0.527
+v5 obs-search medium 50u: 42424 req (707.1/s), p95=143.291 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 3418/3418, exposed 0/0
+== results/mini/load/noflush/48-stock-v5-u50/
+== done: 48 runs in /Users/jay/gh/fhir-privacy-testbed/results/mini/load/noflush

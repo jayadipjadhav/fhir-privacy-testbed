@@ -1,0 +1,342 @@
+{
+ "host": "macbook",
+ "hypotheses": [
+  {
+   "id": "H1",
+   "verdict": "reversed",
+   "rule": "V1 significantly slower (p95) than V0 in both headline cells (1 and 50 users, 1,000 patients, Observation search); reversed if significantly faster in both.",
+   "evidence": [
+    "- H1-u1: v1 vs v0 at 1 users (n = 10/10): median p95 5.2 vs 6.2 ms (-0.996 ms, x0.839), A12 = 0.00 [0.00, 0.00], p = 1.08e-05, Holm p = 1.52e-04",
+    "- H1-u50: v1 vs v0 at 50 users (n = 10/10): median p95 72.3 vs 98.9 ms (-26.6 ms, x0.731), A12 = 0.00 [0.00, 0.00], p = 1.08e-05, Holm p = 1.52e-04",
+    "- V1 p95 above V0 in 3 of 18 Experiment 1 cells (medians): Patient read 3/9, Observation search 0/9. The headline cells are Observation search only.",
+    "- ART (h1-v0v1-p95) variant: F(1, 72) = 229.48, p = 4.36e-24, partial eta\u00b2 = 0.76",
+    "- ART (h1-v0v1-p95) variant:workload: F(1, 72) = 229.38, p = 4.42e-24, partial eta\u00b2 = 0.76",
+    "- ART (h1-v0v1-p95) variant:vus: F(2, 72) = 1294.62, p = 3.64e-57, partial eta\u00b2 = 0.97"
+   ],
+   "table": [
+    "| workload | users | dataset | v1 | v0 | diff (ms) | ratio |",
+    "|---|---|---|---|---|---|---|",
+    "| Patient read | 1 | p100 | 1.06 | 0.948 | +0.109 | 1.115 |",
+    "| Patient read | 1 | p1000 | 1.11 | 0.94 | +0.167 | 1.178 |",
+    "| Patient read | 1 | p5000 | 1.11 | 0.958 | +0.157 | 1.164 |",
+    "| Patient read | 10 | p100 | 2.15 | 2.24 | -0.089 | 0.960 |",
+    "| Patient read | 10 | p1000 | 2.14 | 2.27 | -0.132 | 0.942 |",
+    "| Patient read | 10 | p5000 | 2.18 | 2.25 | -0.072 | 0.968 |",
+    "| Patient read | 50 | p100 | 12.8 | 17 | -4.15 | 0.755 |",
+    "| Patient read | 50 | p1000 | 13 | 17.3 | -4.32 | 0.750 |",
+    "| Patient read | 50 | p5000 | 12.9 | 17.3 | -4.37 | 0.747 |",
+    "| Observation search | 1 | p100 | 4.82 | 6.05 | -1.23 | 0.797 |",
+    "| Observation search | 1 | p1000 | 5.2 | 6.2 | -0.996 | 0.839 |",
+    "| Observation search | 1 | p5000 | 5.03 | 6.29 | -1.26 | 0.800 |",
+    "| Observation search | 10 | p100 | 10.7 | 15.2 | -4.56 | 0.701 |",
+    "| Observation search | 10 | p1000 | 10.8 | 15.7 | -4.91 | 0.687 |",
+    "| Observation search | 10 | p5000 | 10.7 | 15.6 | -4.89 | 0.687 |",
+    "| Observation search | 50 | p100 | 71.5 | 98.6 | -27.1 | 0.725 |",
+    "| Observation search | 50 | p1000 | 72.3 | 98.9 | -26.6 | 0.731 |",
+    "| Observation search | 50 | p5000 | 71.4 | 97.8 | -26.4 | 0.730 |"
+   ],
+   "allowed": {
+    "verdict": "reversed",
+    "note": "",
+    "evidence": [
+     "- H1-u1/allowed: v1 vs v0 at 1 users (n = 10/10): median allowed-only p95 5.2 vs 6.2 ms (-0.996 ms, x0.839), A12 = 0.00 [0.00, 0.00], p = 1.08e-05, Holm p = 1.52e-04",
+     "- H1-u50/allowed: v1 vs v0 at 50 users (n = 10/10): median allowed-only p95 72.3 vs 98.9 ms (-26.6 ms, x0.731), A12 = 0.00 [0.00, 0.00], p = 1.08e-05, Holm p = 1.52e-04",
+     "- V1 p95 above V0 in 3 of 18 Experiment 1 cells (medians): Patient read 3/9, Observation search 0/9. The headline cells are Observation search only.",
+     "- ART (h1-v0v1-allowed) variant: F(1, 72) = 229.48, p = 4.36e-24, partial eta\u00b2 = 0.76",
+     "- ART (h1-v0v1-allowed) variant:workload: F(1, 72) = 229.38, p = 4.42e-24, partial eta\u00b2 = 0.76",
+     "- ART (h1-v0v1-allowed) variant:vus: F(2, 72) = 1294.62, p = 3.64e-57, partial eta\u00b2 = 0.97"
+    ]
+   }
+  },
+  {
+   "id": "H2",
+   "verdict": "supported",
+   "rule": "V2 not significantly slower than V1 in either headline cell, and both headline median p95 ratios within \u00b15%.",
+   "evidence": [
+    "- H2-u1: v2 vs v1 at 1 users (n = 10/10): median p95 5.22 vs 5.2 ms (+0.017 ms, x1.003), A12 = 0.49 [0.23, 0.75], p = 0.971, Holm p = 1",
+    "- H2-u50: v2 vs v1 at 50 users (n = 10/10): median p95 70.9 vs 72.3 ms (-1.4 ms, x0.981), A12 = 0.20 [0.04, 0.42], p = 0.0232, Holm p = 0.139",
+    "- V2/V1 median p95 within \u00b15% in 16 of 18 Experiment 1 cells; V2 above V1 in 11 of 18.",
+    "- V2 decision time (Server-Timing dec, mean per request): 3\u20136 \u00b5s over all Experiment 1 cells.",
+    "- ART (h2-v1v2-p95) variant: F(1, 72) = 12.85, p = 6.10e-04, partial eta\u00b2 = 0.15"
+   ],
+   "table": [
+    "| workload | users | dataset | v2 | v1 | diff (ms) | ratio |",
+    "|---|---|---|---|---|---|---|",
+    "| Patient read | 1 | p100 | 1.08 | 1.06 | +0.023 | 1.022 |",
+    "| Patient read | 1 | p1000 | 1.12 | 1.11 | +0.014 | 1.013 |",
+    "| Patient read | 1 | p5000 | 1.14 | 1.11 | +0.023 | 1.021 |",
+    "| Patient read | 10 | p100 | 2.16 | 2.15 | +0.015 | 1.007 |",
+    "| Patient read | 10 | p1000 | 2.19 | 2.14 | +0.048 | 1.022 |",
+    "| Patient read | 10 | p5000 | 2.16 | 2.18 | -0.015 | 0.993 |",
+    "| Patient read | 50 | p100 | 13.5 | 12.8 | +0.648 | 1.050 |",
+    "| Patient read | 50 | p1000 | 13.4 | 13 | +0.463 | 1.036 |",
+    "| Patient read | 50 | p5000 | 13.2 | 12.9 | +0.324 | 1.025 |",
+    "| Observation search | 1 | p100 | 5.16 | 4.82 | +0.341 | 1.071 |",
+    "| Observation search | 1 | p1000 | 5.22 | 5.2 | +0.017 | 1.003 |",
+    "| Observation search | 1 | p5000 | 5.14 | 5.03 | +0.115 | 1.023 |",
+    "| Observation search | 10 | p100 | 10.2 | 10.7 | -0.448 | 0.958 |",
+    "| Observation search | 10 | p1000 | 10.5 | 10.8 | -0.286 | 0.973 |",
+    "| Observation search | 10 | p5000 | 10.6 | 10.7 | -0.104 | 0.990 |",
+    "| Observation search | 50 | p100 | 70.3 | 71.5 | -1.22 | 0.983 |",
+    "| Observation search | 50 | p1000 | 70.9 | 72.3 | -1.4 | 0.981 |",
+    "| Observation search | 50 | p5000 | 70.8 | 71.4 | -0.58 | 0.992 |"
+   ],
+   "allowed": {
+    "verdict": "supported",
+    "note": "",
+    "evidence": [
+     "- H2-u1/allowed: v2 vs v1 at 1 users (n = 10/10): median allowed-only p95 5.27 vs 5.2 ms (+0.068 ms, x1.013), A12 = 0.56 [0.30, 0.80], p = 0.684, Holm p = 1",
+     "- H2-u50/allowed: v2 vs v1 at 50 users (n = 10/10): median allowed-only p95 72 vs 72.3 ms (-0.377 ms, x0.995), A12 = 0.37 [0.13, 0.63], p = 0.353, Holm p = 1",
+     "- V2/V1 median p95 within \u00b15% in 15 of 18 Experiment 1 cells; V2 above V1 in 13 of 18.",
+     "- V2 decision time (Server-Timing dec, mean per request): 3\u20136 \u00b5s over all Experiment 1 cells.",
+     "- ART (h2-v1v2-allowed) variant: F(1, 72) = 1.10, p = 0.299, partial eta\u00b2 = 0.01"
+    ]
+   }
+  },
+  {
+   "id": "H3",
+   "verdict": "supported",
+   "rule": "V3 significantly slower than V2 in both headline cells, and the gap (median p95 V3 \u2212 V2) grows from 1 to 10 to 50 users in every workload \u00d7 dataset, with a significant ART variant \u00d7 users interaction.",
+   "evidence": [
+    "- H3-u1: v3 vs v2 at 1 users (n = 10/10): median p95 6.48 vs 5.22 ms (+1.26 ms, x1.242), A12 = 1.00 [1.00, 1.00], p = 1.08e-05, Holm p = 1.52e-04",
+    "- H3-u50: v3 vs v2 at 50 users (n = 10/10): median p95 74.6 vs 70.9 ms (+3.7 ms, x1.052), A12 = 1.00 [1.00, 1.00], p = 1.08e-05, Holm p = 1.52e-04",
+    "- H3-e2-10-high: v3/10-high vs v2/10-high at 10 users (n = 10/10): median p95 12.7 vs 10.6 ms (+2.06 ms, x1.194), A12 = 1.00 [1.00, 1.00], p = 1.08e-05, Holm p = 1.52e-04",
+    "- H3-e2-1000-high: v3/1000-high vs v2/1000-high at 10 users (n = 10/10): median p95 12.8 vs 10.6 ms (+2.15 ms, x1.203), A12 = 1.00 [1.00, 1.00], p = 1.08e-05, Holm p = 1.52e-04",
+    "- Gap widens with users in 6 of 6 workload \u00d7 dataset groups.",
+    "- ART (h3-v2v3-p95) variant: F(1, 72) = 226.49, p = 6.26e-24, partial eta\u00b2 = 0.76",
+    "- ART (h3-v2v3-p95) variant:vus: F(2, 72) = 908.95, p = 8.17e-52, partial eta\u00b2 = 0.96"
+   ],
+   "table": [
+    "| workload | dataset | gap 1 user | gap 10 | gap 50 | V3 dec 1 / 10 / 50 users (ms) |",
+    "|---|---|---|---|---|---|",
+    "| Patient read | p100 | +1.07 | +3.4 | +15.9 | 0.625 / 1.9 / 10.6 |",
+    "| Patient read | p1000 | +1.14 | +4 | +16 | 0.629 / 2.13 / 10 |",
+    "| Patient read | p5000 | +1.11 | +4.1 | +16.1 | 0.622 / 2.14 / 10.1 |",
+    "| Observation search | p100 | +1.3 | +2.37 | +4.19 | 0.735 / 1.44 / 1.92 |",
+    "| Observation search | p1000 | +1.26 | +1.87 | +3.7 | 0.741 / 1.39 / 2.01 |",
+    "| Observation search | p5000 | +1.2 | +1.88 | +4.25 | 0.734 / 1.38 / 1.96 |"
+   ],
+   "allowed": {
+    "verdict": "supported",
+    "note": "",
+    "evidence": [
+     "- H3-u1/allowed: v3 vs v2 at 1 users (n = 10/10): median allowed-only p95 6.53 vs 5.27 ms (+1.27 ms, x1.241), A12 = 1.00 [1.00, 1.00], p = 1.08e-05, Holm p = 1.52e-04",
+     "- H3-u50/allowed: v3 vs v2 at 50 users (n = 10/10): median allowed-only p95 75.6 vs 72 ms (+3.65 ms, x1.051), A12 = 1.00 [1.00, 1.00], p = 1.08e-05, Holm p = 1.52e-04",
+     "- H3-e2-10-high/allowed: v3/10-high vs v2/10-high at 10 users (n = 10/10): median allowed-only p95 12.9 vs 10.8 ms (+2.11 ms, x1.196), A12 = 1.00 [1.00, 1.00], p = 1.08e-05, Holm p = 1.52e-04",
+     "- H3-e2-1000-high/allowed: v3/1000-high vs v2/1000-high at 10 users (n = 10/10): median allowed-only p95 13 vs 10.8 ms (+2.2 ms, x1.205), A12 = 1.00 [1.00, 1.00], p = 1.08e-05, Holm p = 1.52e-04",
+     "- Gap widens with users in 6 of 6 workload \u00d7 dataset groups.",
+     "- ART (h3-v2v3-allowed) variant: F(1, 72) = 226.78, p = 6.04e-24, partial eta\u00b2 = 0.76",
+     "- ART (h3-v2v3-allowed) variant:vus: F(2, 72) = 911.55, p = 7.40e-52, partial eta\u00b2 = 0.96"
+    ]
+   }
+  },
+  {
+   "id": "H4",
+   "verdict": "not supported",
+   "note": "redaction cost visible in its own timer, too small to detect end to end",
+   "rule": "Supported if V4 is slower than V3 (ART variant effect) and the gap is larger for Observation search than Patient read (median gap over cells, significant ART variant \u00d7 workload interaction). Otherwise not supported, described as 'V4 slower end to end, but not more for search' when a headline test finds V4 significantly slower, else 'redaction cost visible in its own timer, too small to detect end to end' (D-ANA-4, revised 2026-11-29).",
+   "evidence": [
+    "- Redaction time in its own timer (V4 `post` p95 over cells): Patient read 0.064\u20130.257 ms, Observation search 1.01\u20131.55 ms.",
+    "- H4-u1: v4 vs v3 at 1 users (n = 10/10): median p95 6.41 vs 6.48 ms (-0.0655 ms, x0.990), A12 = 0.50 [0.23, 0.75], p = 1, Holm p = 1",
+    "- H4-u50: v4 vs v3 at 50 users (n = 10/10): median p95 75.6 vs 74.6 ms (+0.945 ms, x1.013), A12 = 0.66 [0.40, 0.90], p = 0.247, Holm p = 1",
+    "- Median V4 \u2212 V3 p95 gap: Observation search +0.056 ms, Patient read +0.086 ms.",
+    "- ART (h4-v3v4-p95) variant: F(1, 72) = 0.90, p = 0.346, partial eta\u00b2 = 0.01",
+    "- ART (h4-v3v4-p95) variant:workload: F(1, 72) = 1.29, p = 0.259, partial eta\u00b2 = 0.02",
+    "- Note: redaction applies to ~20% of requests, so `post` has median 0; use mean/p95."
+   ],
+   "table": [
+    "| workload | users | dataset | V4 \u2212 V3 p95 (ms) | V4 post mean / p95 (ms) |",
+    "|---|---|---|---|---|",
+    "| Patient read | 1 | p100 | +0.045 | 0.048 / 0.212 |",
+    "| Patient read | 1 | p1000 | -0.031 | 0.049 / 0.218 |",
+    "| Patient read | 1 | p5000 | +0.018 | 0.049 / 0.216 |",
+    "| Patient read | 10 | p100 | +0.624 | 0.043 / 0.254 |",
+    "| Patient read | 10 | p1000 | -0.584 | 0.042 / 0.257 |",
+    "| Patient read | 10 | p5000 | +0.086 | 0.043 / 0.249 |",
+    "| Patient read | 50 | p100 | +0.414 | 0.029 / 0.064 |",
+    "| Patient read | 50 | p1000 | +0.425 | 0.03 / 0.064 |",
+    "| Patient read | 50 | p5000 | +0.303 | 0.03 / 0.065 |",
+    "| Observation search | 1 | p100 | +0.056 | 0.203 / 1.01 |",
+    "| Observation search | 1 | p1000 | -0.0655 | 0.204 / 1.02 |",
+    "| Observation search | 1 | p5000 | +0.496 | 0.21 / 1.03 |",
+    "| Observation search | 10 | p100 | -0.073 | 0.226 / 1.16 |",
+    "| Observation search | 10 | p1000 | +0.713 | 0.231 / 1.2 |",
+    "| Observation search | 10 | p5000 | +0.02 | 0.233 / 1.17 |",
+    "| Observation search | 50 | p100 | +0.203 | 0.276 / 1.51 |",
+    "| Observation search | 50 | p1000 | +0.945 | 0.278 / 1.51 |",
+    "| Observation search | 50 | p5000 | -1.05 | 0.286 / 1.55 |"
+   ],
+   "allowed": {
+    "verdict": "not supported",
+    "note": "redaction cost visible in its own timer, too small to detect end to end",
+    "evidence": [
+     "- Redaction time in its own timer (V4 `post` p95 over cells): Patient read 0.064\u20130.257 ms, Observation search 1.01\u20131.55 ms.",
+     "- H4-u1/allowed: v4 vs v3 at 1 users (n = 10/10): median allowed-only p95 6.46 vs 6.53 ms (-0.07 ms, x0.989), A12 = 0.47 [0.21, 0.72], p = 0.853, Holm p = 1",
+     "- H4-u50/allowed: v4 vs v3 at 50 users (n = 10/10): median allowed-only p95 76.6 vs 75.6 ms (+0.97 ms, x1.013), A12 = 0.67 [0.41, 0.91], p = 0.218, Holm p = 1",
+     "- Median V4 \u2212 V3 p95 gap: Observation search -0.004 ms, Patient read +0.077 ms.",
+     "- ART (h4-v3v4-allowed) variant: F(1, 72) = 0.99, p = 0.324, partial eta\u00b2 = 0.01",
+     "- ART (h4-v3v4-allowed) variant:workload: F(1, 72) = 1.38, p = 0.244, partial eta\u00b2 = 0.02",
+     "- Note: redaction applies to ~20% of requests, so `post` has median 0; use mean/p95."
+    ]
+   }
+  },
+  {
+   "id": "H5",
+   "verdict": "reversed",
+   "rule": "V5 significantly faster (p95) than V2 in both headline cells; reversed if significantly slower in both.",
+   "evidence": [
+    "- H5-u1: v2 vs v5 at 1 users (n = 10/10): median p95 5.22 vs 6.28 ms (-1.07 ms, x0.830), A12 = 0.00 [0.00, 0.00], p = 1.08e-05, Holm p = 1.52e-04",
+    "- H5-u50: v2 vs v5 at 50 users (n = 10/10): median p95 70.9 vs 100 ms (-29.6 ms, x0.706), A12 = 0.00 [0.00, 0.00], p = 1.08e-05, Holm p = 1.52e-04",
+    "- V5 p95 above V2 in 15 of 18 Experiment 1 cells: Patient read 6/9, Observation search 9/9.",
+    "- V5/V0 median p95 ratio over Experiment 1 cells: 0.998\u20131.08 (median 1.03): V5 runs at V0's speed; the V5 \u2212 V2 gap is the direct-HAPI path (D-HAPI-6), not the enforcement.",
+    "- ART (h5-v2v5-p95) variant: F(1, 72) = 229.94, p = 4.13e-24, partial eta\u00b2 = 0.76",
+    "- ART (h5-v2v5-p95) variant:vus: F(2, 72) = 1292.32, p = 3.87e-57, partial eta\u00b2 = 0.97"
+   ],
+   "table": [
+    "| workload | users | dataset | v5 | v2 | diff (ms) | ratio |",
+    "|---|---|---|---|---|---|---|",
+    "| Patient read | 1 | p100 | 0.956 | 1.08 | -0.124 | 0.885 |",
+    "| Patient read | 1 | p1000 | 1.01 | 1.12 | -0.115 | 0.897 |",
+    "| Patient read | 1 | p5000 | 1.03 | 1.14 | -0.106 | 0.907 |",
+    "| Patient read | 10 | p100 | 2.31 | 2.16 | +0.15 | 1.069 |",
+    "| Patient read | 10 | p1000 | 2.38 | 2.19 | +0.193 | 1.088 |",
+    "| Patient read | 10 | p5000 | 2.34 | 2.16 | +0.183 | 1.085 |",
+    "| Patient read | 50 | p100 | 18.1 | 13.5 | +4.59 | 1.340 |",
+    "| Patient read | 50 | p1000 | 18.2 | 13.4 | +4.79 | 1.356 |",
+    "| Patient read | 50 | p5000 | 18.2 | 13.2 | +4.97 | 1.376 |",
+    "| Observation search | 1 | p100 | 6.21 | 5.16 | +1.06 | 1.205 |",
+    "| Observation search | 1 | p1000 | 6.28 | 5.22 | +1.07 | 1.204 |",
+    "| Observation search | 1 | p5000 | 6.31 | 5.14 | +1.17 | 1.228 |",
+    "| Observation search | 10 | p100 | 15.6 | 10.2 | +5.35 | 1.522 |",
+    "| Observation search | 10 | p1000 | 15.6 | 10.5 | +5.16 | 1.493 |",
+    "| Observation search | 10 | p5000 | 15.8 | 10.6 | +5.24 | 1.494 |",
+    "| Observation search | 50 | p100 | 99.2 | 70.3 | +28.9 | 1.411 |",
+    "| Observation search | 50 | p1000 | 100 | 70.9 | +29.6 | 1.417 |",
+    "| Observation search | 50 | p5000 | 100 | 70.8 | +29.6 | 1.417 |"
+   ],
+   "allowed": {
+    "verdict": "reversed",
+    "note": "",
+    "evidence": [
+     "- H5-u1/allowed: v2 vs v5 at 1 users (n = 10/10): median allowed-only p95 5.27 vs 6.32 ms (-1.05 ms, x0.834), A12 = 0.00 [0.00, 0.00], p = 1.08e-05, Holm p = 1.52e-04",
+     "- H5-u50/allowed: v2 vs v5 at 50 users (n = 10/10): median allowed-only p95 72 vs 102 ms (-30 ms, x0.706), A12 = 0.00 [0.00, 0.00], p = 1.08e-05, Holm p = 1.52e-04",
+     "- V5 p95 above V2 in 15 of 18 Experiment 1 cells: Patient read 6/9, Observation search 9/9.",
+     "- V5/V0 median p95 ratio over Experiment 1 cells: 1.01\u20131.09 (median 1.04): V5 runs at V0's speed; the V5 \u2212 V2 gap is the direct-HAPI path (D-HAPI-6), not the enforcement.",
+     "- ART (h5-v2v5-allowed) variant: F(1, 72) = 229.51, p = 4.35e-24, partial eta\u00b2 = 0.76",
+     "- ART (h5-v2v5-allowed) variant:vus: F(2, 72) = 1290.79, p = 4.04e-57, partial eta\u00b2 = 0.97"
+    ]
+   }
+  },
+  {
+   "id": "H6",
+   "verdict": "supported",
+   "rule": "Every run of V2\u2013V5 rejects 100% of the unauthorised share, with no decision errors (false allow, false deny, other status) and no failed runs; V4 exposes no redacted element in any inspected resource.",
+   "evidence": [
+    "- V0/V1 serve the unauthorised share by design (no enforcement)."
+   ],
+   "table": [
+    "| exp | variant | runs | unauthorised | rejected | min run rejection | decision errors | inspected | exposed |",
+    "|---|---|---|---|---|---|---|---|---|",
+    "| e1 | v0 | 68 | 748317 | 0 | 0 | 0 | 0 | 0 |",
+    "| e1 | v1 | 68 | 762245 | 0 | 0 | 0 | 0 | 0 |",
+    "| e1 | v2 | 68 | 786538 | 786538 | 1 | 0 | 0 | 0 |",
+    "| e1 | v3 | 68 | 426054 | 426054 | 1 | 0 | 0 | 0 |",
+    "| e1 | v4 | 68 | 421446 | 421446 | 1 | 0 | 9063648 | 0 |",
+    "| e1 | v5 | 68 | 751470 | 751470 | 1 | 0 | 0 | 0 |",
+    "| e2 | v2 | 41 | 270743 | 270743 | 1 | 0 | 6728547 | 0 |",
+    "| e2 | v3 | 41 | 227278 | 227278 | 1 | 0 | 5595404 | 0 |",
+    "| e2 | v4 | 27 | 134895 | 134895 | 1 | 0 | 7058054 | 0 |",
+    "| e2 | v5 | 27 | 120637 | 120637 | 1 | 0 | 1933693 | 0 |"
+   ]
+  },
+  {
+   "id": "H7",
+   "verdict": "supported",
+   "rule": "Decision time (mean per request; V5 includes its per-resource checks) grows at least x1.5 from 10 to 1,000 rules for V2 and V5 with a significant ART size effect, and stays within \u00b120% for V3 and V4. Medians over complexities.",
+   "evidence": [
+    "- H7-v2-size: v2/1000-high vs v2/10-high at 10 users (n = 10/10): median p95 10.6 vs 10.6 ms (-0.0255 ms, x0.998), A12 = 0.53 [0.25, 0.78], p = 0.853, Holm p = 1",
+    "- H7-v3-size: v3/1000-high vs v3/10-high at 10 users (n = 10/10): median p95 12.8 vs 12.7 ms (+0.0635 ms, x1.005), A12 = 0.64 [0.37, 0.88], p = 0.315, Holm p = 1",
+    "- The end-to-end p95 headline tests above show whether size reaches the client.",
+    "- OPA memory (V3, MiB, mean over the run) at 10 / 100 / 1,000 rules: 27.7 / 32.2 / 58.7",
+    "- ART (e2-dec) variant:size: F(6, 72) = 45.51, p = 1.41e-22, partial eta\u00b2 = 0.79",
+    "- Timer resolution is 1 \u00b5s (Server-Timing in ms with three decimals)."
+   ],
+   "table": [
+    "| variant | dec mean at 10 / 100 / 1,000 rules (ms) | 1,000 / 10 | ART size p |",
+    "|---|---|---|---|",
+    "| v2 | 0.006 / 0.006 / 0.012 | 2 | 1.29e-06 |",
+    "| v3 | 1.42 / 1.33 / 1.33 | 0.938 | 0.00645 |",
+    "| v4 | 1.48 / 1.51 / 1.46 | 0.982 | 0.976 |",
+    "| v5 | 0.0123 / 0.034 / 0.303 | 24.6 | 1.78e-09 |"
+   ]
+  },
+  {
+   "id": "H8",
+   "verdict": "partly supported",
+   "rule": "For each of V2\u2013V5: decision time at high complexity at least x1.1 that at low (medians over sizes) with a significant ART complexity effect, and the high/low ratio larger than the 1,000/10-rule ratio. Supported if all four, partly if some.",
+   "evidence": [
+    "- Holds for: v3, v4.",
+    "- ART (e2-dec) complexity: F(2, 72) = 86.09, p = 8.06e-20, partial eta\u00b2 = 0.71",
+    "- ART (e2-dec) size: F(2, 72) = 47.62, p = 6.66e-14, partial eta\u00b2 = 0.57"
+   ],
+   "table": [
+    "| variant | high / low | 1,000 / 10 rules | ART complexity p | eta\u00b2 complexity | eta\u00b2 size |",
+    "|---|---|---|---|---|---|",
+    "| v2 | 1.17 | 2 | 0.0113 | 0.39 | 0.78 |",
+    "| v3 | 1.16 | 0.938 | 3.17e-08 | 0.85 | 0.43 |",
+    "| v4 | 1.12 | 0.982 | 7.11e-05 | 0.65 | 2.67e-03 |",
+    "| v5 | 0.985 | 24.6 | 0.0826 | 0.24 | 0.89 |"
+   ]
+  },
+  {
+   "id": "H9",
+   "verdict": "partly supported",
+   "rule": "(a) Enforcement overhead (median p95 minus the baseline's: V1 for V2\u2013V4, V0 for V5) changes by at most \u00b15% of the baseline's p95 from 100 to 5,000 patients in at least 80% of variant \u00d7 workload \u00d7 users groups; (b) V0's p95 is higher at 5,000 than at 100 patients in every workload \u00d7 users group with a significant ART dataset effect. Supported if both.",
+   "evidence": [
+    "- (a) Overhead change p100 \u2192 p5000 within \u00b15% of the baseline's p95 in 20 of 24 variant \u00d7 workload \u00d7 users groups (rule: at least 80%).",
+    "- (b) V0 p95 higher at p5000 than p100 in 5 of 6 workload \u00d7 users groups; ART (h9-v0-p95) dataset: F(2, 36) = 10.00, p = 3.53e-04, partial eta\u00b2 = 0.36",
+    "- ART (h2-v1v2-p95) variant:dataset: F(2, 72) = 4.71, p = 0.0119, partial eta\u00b2 = 0.12",
+    "- ART (h9-v1v3-p95) variant:dataset: F(2, 72) = 1.79, p = 0.175, partial eta\u00b2 = 0.05",
+    "- ART (h9-v1v4-p95) variant:dataset: F(2, 72) = 0.21, p = 0.815, partial eta\u00b2 = 0.01",
+    "- ART (h9-v0v5-p95) variant:dataset: F(2, 72) = 1.55, p = 0.22, partial eta\u00b2 = 0.04"
+   ],
+   "table": [
+    "| variant (baseline) | workload | users | overhead p100 / p1000 / p5000 (ms) | change / baseline p95 |",
+    "|---|---|---|---|---|",
+    "| v2 (v1) | Patient read | 1 | +0.023 / +0.014 / +0.023 | -0.0% |",
+    "| v2 (v1) | Patient read | 10 | +0.015 / +0.048 / -0.015 | -1.4% |",
+    "| v2 (v1) | Patient read | 50 | +0.648 / +0.463 / +0.324 | -2.5% |",
+    "| v2 (v1) | Observation search | 1 | +0.341 / +0.017 / +0.115 | -4.7% |",
+    "| v2 (v1) | Observation search | 10 | -0.448 / -0.286 / -0.104 | +3.2% |",
+    "| v2 (v1) | Observation search | 50 | -1.22 / -1.4 / -0.58 | +0.9% |",
+    "| v3 (v1) | Patient read | 1 | +1.09 / +1.15 / +1.13 | +3.9% |",
+    "| v3 (v1) | Patient read | 10 | +3.42 / +4.05 / +4.09 | +31.3% |",
+    "| v3 (v1) | Patient read | 50 | +16.6 / +16.4 / +16.4 | -1.2% |",
+    "| v3 (v1) | Observation search | 1 | +1.64 / +1.28 / +1.31 | -6.8% |",
+    "| v3 (v1) | Observation search | 10 | +1.92 / +1.58 / +1.78 | -1.3% |",
+    "| v3 (v1) | Observation search | 50 | +2.96 / +2.3 / +3.67 | +1.0% |",
+    "| v4 (v1) | Patient read | 1 | +1.14 / +1.12 / +1.15 | +1.3% |",
+    "| v4 (v1) | Patient read | 10 | +4.04 / +3.46 / +4.17 | +6.2% |",
+    "| v4 (v1) | Patient read | 50 | +17 / +16.9 / +16.7 | -2.1% |",
+    "| v4 (v1) | Observation search | 1 | +1.69 / +1.21 / +1.81 | +2.4% |",
+    "| v4 (v1) | Observation search | 10 | +1.85 / +2.3 / +1.8 | -0.5% |",
+    "| v4 (v1) | Observation search | 50 | +3.17 / +3.25 / +2.62 | -0.8% |",
+    "| v5 (v0) | Patient read | 1 | +0.008 / +0.066 / +0.074 | +7.0% |",
+    "| v5 (v0) | Patient read | 10 | +0.076 / +0.109 / +0.096 | +0.9% |",
+    "| v5 (v0) | Patient read | 50 | +1.08 / +0.931 / +0.924 | -0.9% |",
+    "| v5 (v0) | Observation search | 1 | +0.167 / +0.0875 / +0.028 | -2.3% |",
+    "| v5 (v0) | Observation search | 10 | +0.333 / -0.035 / +0.246 | -0.6% |",
+    "| v5 (v0) | Observation search | 50 | +0.576 / +1.56 / +2.58 | +2.0% |",
+    "",
+    "| workload | users | V0 p95 p100 / p1000 / p5000 (ms) | p5000 / p100 |",
+    "|---|---|---|---|",
+    "| Patient read | 1 | 0.948 / 0.94 / 0.958 | 1.011 |",
+    "| Patient read | 10 | 2.24 / 2.27 / 2.25 | 1.004 |",
+    "| Patient read | 50 | 17 / 17.3 / 17.3 | 1.016 |",
+    "| Observation search | 1 | 6.05 / 6.2 / 6.29 | 1.040 |",
+    "| Observation search | 10 | 15.2 / 15.7 / 15.6 | 1.023 |",
+    "| Observation search | 50 | 98.6 / 98.9 / 97.8 | 0.991 |"
+   ]
+  }
+ ]
+}

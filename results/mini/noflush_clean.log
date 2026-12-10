@@ -1,0 +1,5 @@
+== 00:14 run 01/80: noflush v5 1 users
+cores in window: {'hapi': 0.501, 'k6': 0.04, 'keycloak': 0.009, 'postgres': 0.27, 'sampler': 0.004}; k6 utilisation 0.02
+v5 obs-search medium 1u: 11459 req (191/s), p95=12.744 ms, errors=0 (false allow 0, false deny 0, other 0), rejected 904/904, exposed 0/0
+== results/mini/load/noflush-clean/01-noflush-v5-u1/
+== 00:17 run 02/80: noflush v2 1 users

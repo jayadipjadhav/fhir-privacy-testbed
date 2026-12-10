@@ -1,0 +1,500 @@
+{
+ "hosts": [
+  "mini",
+  "macbook"
+ ],
+ "verdicts": {
+  "H1": {
+   "mini": "reversed",
+   "macbook": "reversed"
+  },
+  "H1/allowed": {
+   "mini": "reversed",
+   "macbook": "reversed"
+  },
+  "H2": {
+   "mini": "supported",
+   "macbook": "supported"
+  },
+  "H2/allowed": {
+   "mini": "supported",
+   "macbook": "supported"
+  },
+  "H3": {
+   "mini": "supported",
+   "macbook": "supported"
+  },
+  "H3/allowed": {
+   "mini": "supported",
+   "macbook": "supported"
+  },
+  "H4": {
+   "mini": "not supported (redaction cost visible in its own timer, too small to detect end to end)",
+   "macbook": "not supported (redaction cost visible in its own timer, too small to detect end to end)"
+  },
+  "H4/allowed": {
+   "mini": "not supported (redaction cost visible in its own timer, too small to detect end to end)",
+   "macbook": "not supported (redaction cost visible in its own timer, too small to detect end to end)"
+  },
+  "H5": {
+   "mini": "reversed",
+   "macbook": "reversed"
+  },
+  "H5/allowed": {
+   "mini": "reversed",
+   "macbook": "reversed"
+  },
+  "H6": {
+   "mini": "supported",
+   "macbook": "supported"
+  },
+  "H7": {
+   "mini": "supported",
+   "macbook": "supported"
+  },
+  "H8": {
+   "mini": "partly supported",
+   "macbook": "partly supported"
+  },
+  "H9": {
+   "mini": "partly supported",
+   "macbook": "partly supported"
+  }
+ },
+ "rankings": [
+  {
+   "workload": "patient-read",
+   "vus": 1,
+   "dataset": "p100",
+   "orders": {
+    "mini": "0<1<5<2<3<4",
+    "macbook": "0<5<1<2<3<4"
+   },
+   "tau": 0.8666666666666667
+  },
+  {
+   "workload": "patient-read",
+   "vus": 1,
+   "dataset": "p1000",
+   "orders": {
+    "mini": "0<5<1<2<3<4",
+    "macbook": "0<5<1<2<4<3"
+   },
+   "tau": 0.8280786712108251
+  },
+  {
+   "workload": "patient-read",
+   "vus": 1,
+   "dataset": "p5000",
+   "orders": {
+    "mini": "0<5<1<2<4<3",
+    "macbook": "0<5<1<2<3<4"
+   },
+   "tau": 0.8280786712108251
+  },
+  {
+   "workload": "patient-read",
+   "vus": 10,
+   "dataset": "p100",
+   "orders": {
+    "mini": "0<5<2<1<3<4",
+    "macbook": "1<2<0<5<3<4"
+   },
+   "tau": 0.3333333333333333
+  },
+  {
+   "workload": "patient-read",
+   "vus": 10,
+   "dataset": "p1000",
+   "orders": {
+    "mini": "0<5<1<2<3<4",
+    "macbook": "1<2<0<5<4<3"
+   },
+   "tau": 0.3333333333333333
+  },
+  {
+   "workload": "patient-read",
+   "vus": 10,
+   "dataset": "p5000",
+   "orders": {
+    "mini": "0<5<2<1<3<4",
+    "macbook": "2<1<0<5<3<4"
+   },
+   "tau": 0.4666666666666667
+  },
+  {
+   "workload": "patient-read",
+   "vus": 50,
+   "dataset": "p100",
+   "orders": {
+    "mini": "2<1<0<5<3<4",
+    "macbook": "1<2<0<5<3<4"
+   },
+   "tau": 0.8666666666666667
+  },
+  {
+   "workload": "patient-read",
+   "vus": 50,
+   "dataset": "p1000",
+   "orders": {
+    "mini": "1<2<0<5<3<4",
+    "macbook": "1<2<0<5<3<4"
+   },
+   "tau": 1.0
+  },
+  {
+   "workload": "patient-read",
+   "vus": 50,
+   "dataset": "p5000",
+   "orders": {
+    "mini": "2<1<0<5<3<4",
+    "macbook": "1<2<0<5<3<4"
+   },
+   "tau": 0.8666666666666667
+  },
+  {
+   "workload": "obs-search",
+   "vus": 1,
+   "dataset": "p100",
+   "orders": {
+    "mini": "1<2<0<3<5<4",
+    "macbook": "1<2<0<5<3<4"
+   },
+   "tau": 0.8666666666666667
+  },
+  {
+   "workload": "obs-search",
+   "vus": 1,
+   "dataset": "p1000",
+   "orders": {
+    "mini": "2<1<5<4<0<3",
+    "macbook": "1<2<0<5<4<3"
+   },
+   "tau": 0.6
+  },
+  {
+   "workload": "obs-search",
+   "vus": 1,
+   "dataset": "p5000",
+   "orders": {
+    "mini": "2<1<5<0<3<4",
+    "macbook": "1<2<0<5<3<4"
+   },
+   "tau": 0.7333333333333333
+  },
+  {
+   "workload": "obs-search",
+   "vus": 10,
+   "dataset": "p100",
+   "orders": {
+    "mini": "2<1<4<3<0<5",
+    "macbook": "2<1<4<3<0<5"
+   },
+   "tau": 1.0
+  },
+  {
+   "workload": "obs-search",
+   "vus": 10,
+   "dataset": "p1000",
+   "orders": {
+    "mini": "2<1<3<4<0<5",
+    "macbook": "2<1<3<4<5<0"
+   },
+   "tau": 0.8666666666666667
+  },
+  {
+   "workload": "obs-search",
+   "vus": 10,
+   "dataset": "p5000",
+   "orders": {
+    "mini": "2<1<3<4<0<5",
+    "macbook": "2<1<3<4<0<5"
+   },
+   "tau": 1.0
+  },
+  {
+   "workload": "obs-search",
+   "vus": 50,
+   "dataset": "p100",
+   "orders": {
+    "mini": "1<2<3<4<0<5",
+    "macbook": "2<1<3<4<0<5"
+   },
+   "tau": 0.8666666666666667
+  },
+  {
+   "workload": "obs-search",
+   "vus": 50,
+   "dataset": "p1000",
+   "orders": {
+    "mini": "1<2<3<4<0<5",
+    "macbook": "2<1<3<4<0<5"
+   },
+   "tau": 0.8666666666666667
+  },
+  {
+   "workload": "obs-search",
+   "vus": 50,
+   "dataset": "p5000",
+   "orders": {
+    "mini": "1<2<3<4<0<5",
+    "macbook": "2<1<4<3<0<5"
+   },
+   "tau": 0.7333333333333333
+  }
+ ],
+ "overhead": {
+  "p95": {
+   "patient-read": {
+    "v0": {
+     "mini": {
+      "vs_v0": 1.0,
+      "vs_v1": 0.9115958668197475
+     },
+     "macbook": {
+      "vs_v0": 1.0,
+      "vs_v1": 1.0414146114471847
+     }
+    },
+    "v1": {
+     "mini": {
+      "vs_v0": 1.0969773299748111,
+      "vs_v1": 1.0
+     },
+     "macbook": {
+      "vs_v0": 0.9602323503127793,
+      "vs_v1": 1.0
+     }
+    },
+    "v2": {
+     "mini": {
+      "vs_v0": 1.0969773299748111,
+      "vs_v1": 1.0
+     },
+     "macbook": {
+      "vs_v0": 0.9630606860158311,
+      "vs_v1": 1.021759697256386
+     }
+    },
+    "v3": {
+     "mini": {
+      "vs_v0": 2.7161290322580642,
+      "vs_v1": 2.473560517038778
+     },
+     "macbook": {
+      "vs_v0": 2.3444676409185803,
+      "vs_v1": 2.2721278411294703
+     }
+    },
+    "v4": {
+     "mini": {
+      "vs_v0": 2.721290322580645,
+      "vs_v1": 2.4782608695652173
+     },
+     "macbook": {
+      "vs_v0": 2.3632567849686845,
+      "vs_v1": 2.2990214962631943
+     }
+    },
+    "v5": {
+     "mini": {
+      "vs_v0": 1.062120705308931,
+      "vs_v1": 0.9764982373678026
+     },
+     "macbook": {
+      "vs_v0": 1.0535403870668676,
+      "vs_v1": 1.0772058823529411
+     }
+    }
+   },
+   "obs-search": {
+    "v0": {
+     "mini": {
+      "vs_v0": 1.0,
+      "vs_v1": 1.2838650627615065
+     },
+     "macbook": {
+      "vs_v0": 1.0,
+      "vs_v1": 1.3697488408578353
+     }
+    },
+    "v1": {
+     "mini": {
+      "vs_v0": 0.7788980547917302,
+      "vs_v1": 1.0
+     },
+     "macbook": {
+      "vs_v0": 0.7300608477782891,
+      "vs_v1": 1.0
+     }
+    },
+    "v2": {
+     "mini": {
+      "vs_v0": 0.7845227858985384,
+      "vs_v1": 0.9880053309640161
+     },
+     "macbook": {
+      "vs_v0": 0.7170399644221633,
+      "vs_v1": 0.9902894491129784
+     }
+    },
+    "v3": {
+     "mini": {
+      "vs_v0": 0.9222935125776553,
+      "vs_v1": 1.21776247848537
+     },
+     "macbook": {
+      "vs_v0": 0.8006282454003462,
+      "vs_v1": 1.1661064425770309
+     }
+    },
+    "v4": {
+     "mini": {
+      "vs_v0": 0.9191091965570173,
+      "vs_v1": 1.219896729776248
+     },
+     "macbook": {
+      "vs_v0": 0.8218432272876354,
+      "vs_v1": 1.17312734082397
+     }
+    },
+    "v5": {
+     "mini": {
+      "vs_v0": 1.0109341323660832,
+      "vs_v1": 1.2905992437221845
+     },
+     "macbook": {
+      "vs_v0": 1.0157320746325982,
+      "vs_v1": 1.3890816354739723
+     }
+    }
+   }
+  },
+  "allowed_p95": {
+   "patient-read": {
+    "v0": {
+     "mini": {
+      "vs_v0": 1.0,
+      "vs_v1": 0.9115958668197475
+     },
+     "macbook": {
+      "vs_v0": 1.0,
+      "vs_v1": 1.0414146114471847
+     }
+    },
+    "v1": {
+     "mini": {
+      "vs_v0": 1.0969773299748111,
+      "vs_v1": 1.0
+     },
+     "macbook": {
+      "vs_v0": 0.9602323503127793,
+      "vs_v1": 1.0
+     }
+    },
+    "v2": {
+     "mini": {
+      "vs_v0": 1.102015113350126,
+      "vs_v1": 1.0045924225028702
+     },
+     "macbook": {
+      "vs_v0": 0.9780123131046614,
+      "vs_v1": 1.034058656575213
+     }
+    },
+    "v3": {
+     "mini": {
+      "vs_v0": 2.738064516129032,
+      "vs_v1": 2.4935370152761456
+     },
+     "macbook": {
+      "vs_v0": 2.3663883089770357,
+      "vs_v1": 2.2864789387945077
+     }
+    },
+    "v4": {
+     "mini": {
+      "vs_v0": 2.7419354838709675,
+      "vs_v1": 2.4970622796709754
+     },
+     "macbook": {
+      "vs_v0": 2.3789144050104385,
+      "vs_v1": 2.3123507203944835
+     }
+    },
+    "v5": {
+     "mini": {
+      "vs_v0": 1.068062827225131,
+      "vs_v1": 0.9788484136310223
+     },
+     "macbook": {
+      "vs_v0": 1.0705080043923019,
+      "vs_v1": 1.0874825500232668
+     }
+    }
+   },
+   "obs-search": {
+    "v0": {
+     "mini": {
+      "vs_v0": 1.0,
+      "vs_v1": 1.2838650627615065
+     },
+     "macbook": {
+      "vs_v0": 1.0,
+      "vs_v1": 1.3697488408578353
+     }
+    },
+    "v1": {
+     "mini": {
+      "vs_v0": 0.7788980547917302,
+      "vs_v1": 1.0
+     },
+     "macbook": {
+      "vs_v0": 0.7300608477782891,
+      "vs_v1": 1.0
+     }
+    },
+    "v2": {
+     "mini": {
+      "vs_v0": 0.7923458540042524,
+      "vs_v1": 0.993336294980009
+     },
+     "macbook": {
+      "vs_v0": 0.7274100952111424,
+      "vs_v1": 0.9985994397759103
+     }
+    },
+    "v3": {
+     "mini": {
+      "vs_v0": 0.9334962827171809,
+      "vs_v1": 1.2283648881239242
+     },
+     "macbook": {
+      "vs_v0": 0.8094108596704916,
+      "vs_v1": 1.1788982259570493
+     }
+    },
+    "v4": {
+     "mini": {
+      "vs_v0": 0.9322253208708721,
+      "vs_v1": 1.2307056798623064
+     },
+     "macbook": {
+      "vs_v0": 0.8285339455559201,
+      "vs_v1": 1.182677902621723
+     }
+    },
+    "v5": {
+     "mini": {
+      "vs_v0": 1.022609257184099,
+      "vs_v1": 1.3105301041149215
+     },
+     "macbook": {
+      "vs_v0": 1.0247451759728188,
+      "vs_v1": 1.409041273878307
+     }
+    }
+   }
+  }
+ }
+}
